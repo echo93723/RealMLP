@@ -13,7 +13,9 @@
 | 环境文件 | 依赖版本 | `requirements.txt`、`pyproject.toml` | ✅ + `docs/environment.md` |
 | 配置文件 | 每个正式实验独立 | `configs/{default,smoke,ablation,e5}.yaml` | ✅ |
 | 原始结果 | CSV/JSON/日志，不筛选 | `results/raw/`、`results/ablation/raw/`、`results/e5/raw/` | ✅ 80 + 18 + 6 条，含逐样本预测 |
-| 图表生成脚本 | 可重建 | `scripts/{make_figures,make_ablation,make_e5,make_method_figure,make_report_tables}.py` | ✅ |
+| 图表生成脚本 | 可重建 | `scripts/` 下 8 个：`make_figures`、`make_ablation`、`make_e5`、`make_method_figure`、`make_report_tables`、`make_error_analysis`、`extract_paper_reference`、`make_comparison` | ✅ |
+| 误差分析（5.3） | 混淆矩阵、每类指标、误差分箱 | `results/summary/error_analysis.md` + `confusion_matrices.png`、`error_by_bin.png` | ✅ 由 80 条运行记录自动汇总 |
+| 原文数值对照（6.2） | 逐项绝对差与趋势 | `results/summary/paper_vs_repro.md` | ✅ 取自作者 DaRUS 归档，非估读 |
 | 复现卡 | 论文/代码/数据/目标/差异/命令 | `REPRODUCTION.md` | ✅ 已回填实测状态 |
 | 分工与 AI 声明 | 按 12.4 模板 | `DECLARATION.md` | ✅ |
 

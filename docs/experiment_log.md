@@ -128,6 +128,24 @@
 > **补登说明**：本条仍是运行后补登（21:46 运行，21:50 登记）。E5 是临时追加的可选扩展，
 > 启动前未在 `experiments.md` 之外单独登记；此处按事实记录，不改时间戳。
 
+## E6 原文归档逐数据集数值核对（非训练实验）
+
+| 编号 | E6 |
+| 日期 | 2026-12-09 22:30–22:56（下载 22:42 完成，校验通过后提取） |
+| 目的 | 补上 6.2 缺失的"原文侧数值"。此前依据"论文只给聚合 SGM"判定绝对差不可计算，本次核查发现作者归档含逐数据集结果，需重新判定 |
+| 唯一变化 | 不训练任何模型；只增加一份外部数据与两个提取/对照脚本 |
+| 命令 | `curl -L -o data/external/grinsztajn_results.csv.gz "https://darus.uni-stuttgart.de/api/access/datafile/321928"`；`python scripts/extract_paper_reference.py`；`python scripts/make_comparison.py` |
+| 数据与划分 | 作者归档 `grinsztajn_results.csv.gz`（91,446,250 B，gzip 校验通过，解压 350,572,008 B，sha256 `603e7671…92b4d74`）。官方描述："Results on the old version of the Grinsztajn et al. (2022) benchmark"，43 个数据集。取 `sweep_name` 以 `_default_0` 结尾的行 = TD 默认配置直接评估，**每数据集 3 个划分**；原文划分为 70/9/21（`train_prop=0.7`、`val_test_prop=0.3`），`model__device=cuda:0` |
+| 关键超参 | 不适用（无训练）。口径换算：`error = 1 − accuracy`、`nRMSE = √(1 − R²)`；回归的 √(1−R²) 与归档自带 RMSE 列表自洽（四个模型反推 `std(y) ≈ 18.59` 一致） |
+| 代码版本 | `a3136b0`（main）+ 工作区未提交的 `extract_paper_reference.py`、`make_comparison.py` |
+| 结果摘要 | 分类：四模型排名 **4/4 一致**，三个 GBDT 绝对差 ≤ 0.0004，RealMLP 复现比原文低 0.0068。回归：RealMLP 原文 0.1273 vs 复现 0.1279（+0.0006），CatBoost 垫底两侧一致，前三名互换但最大差 0.0117 < 10 划分 std。TD/D 方向：**4/4 一致**，含 cpu_act CatBoost 反转（原文 D 低 0.0442、复现低 0.0370） |
+| 异常与处理 | ① 首次下载中断（EOFError），断点续传后与元数据 `filesize=91446250` 完全一致，gzip 全量解压通过才使用。<br>② `std_test_score` 在回归里是**原始 RMSE 的标准差**（不是 R² 的），首版脚本按 R² 传播得出 ±0.18 的荒谬区间，已改为从 `test_scores` 的 RMSE 列表按 `std(y)` 归一。<br>③ `david_xgboost_regressor` 在 cpu_act 有两条 `_default_0`（2024-02 与 2024-03 两批），脚本按 `_timestamp` 取较晚一条并记录 `n_duplicate_defaults`。<br>④ 归档 `david_not_simple` 为 RealMLP 的作者内部代号（超参空间含 `[256,256,256]`、`pbld`、`add_front_scale`、`ls_eps=0.1`），非猜测；pytabkit 1.8.0 源码中已无此名。<br>⑤ **不改变 C1–C4 的判定**：冻结标准只看本项目 10 划分结果，原文值只用于解释负结果是否合理 |
+| 产物 | `data/external/grinsztajn_results.csv.gz`（不入库）、`results/summary/paper_reference.csv`、`results/summary/paper_vs_repro.csv`、`results/summary/paper_vs_repro.md`、`scripts/extract_paper_reference.py`、`scripts/make_comparison.py` |
+
+> **更正声明**：`docs/diagnosis.md` 阶段 7 与 `docs/reproduction_comparison.md` 旧版 6.2
+> 曾判定"原文未公开单数据集数值 → 绝对差不可计算"。该结论**有误**，已在本条与 6.2 一并更正；
+> 原始判断保留在修订记录里，不删档。
+
 ## 模板（后续实验照此登记）
 
 | 项目 | 内容 |

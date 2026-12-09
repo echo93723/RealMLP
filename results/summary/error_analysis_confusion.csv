@@ -1,0 +1,17 @@
+dataset,model,true_label,pred_label,count,row_fraction
+bank-marketing,catboost,0,0,8444,0.7981096408317581
+bank-marketing,catboost,0,1,2136,0.20189035916824197
+bank-marketing,catboost,1,0,2041,0.19291115311909263
+bank-marketing,catboost,1,1,8539,0.8070888468809073
+bank-marketing,lgbm,0,0,8496,0.8030245746691872
+bank-marketing,lgbm,0,1,2084,0.19697542533081286
+bank-marketing,lgbm,1,0,2081,0.19669187145557657
+bank-marketing,lgbm,1,1,8499,0.8033081285444235
+bank-marketing,realmlp,0,0,8278,0.7824196597353498
+bank-marketing,realmlp,0,1,2302,0.21758034026465028
+bank-marketing,realmlp,1,0,2113,0.1997164461247637
+bank-marketing,realmlp,1,1,8467,0.8002835538752363
+bank-marketing,xgb,0,0,8496,0.8030245746691872
+bank-marketing,xgb,0,1,2084,0.19697542533081286
+bank-marketing,xgb,1,0,2100,0.19848771266540643
+bank-marketing,xgb,1,1,8480,0.8015122873345936
