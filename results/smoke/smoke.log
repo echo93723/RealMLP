@@ -1,0 +1,52 @@
+# E0 冒烟测试完整日志
+# 命令: python -m realmlp_repro.cli train --config configs/smoke.yaml --model <M> --dataset bank-marketing --seed 0 --results-dir results/smoke
+# 配置: configs/smoke.yaml (4 epochs, batch 256, cpu, 14 threads)
+# 时间: 2026-12-09 17:08:44
+
+===== 模型: realmlp =====
+2026-12-09 17:08:50,352 | INFO    | Run smoke/bank-marketing/realmlp/full/s0
+2026-12-09 17:08:58,608 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 17:08:58,617 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 17:08:58,695 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+2026-12-09 17:09:01,462 | INFO    | Building RealMLP_TD_Classifier with {'device': 'cpu', 'random_state': 0, 'n_epochs': 4, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 17:09:11,783 | INFO    | Finished smoke/bank-marketing/realmlp/full/s0 in 10.3s (train segment 9.4s)
+Matrix: 1 datasets x 1 models x 1 splits = 1 runs
+Done. failures=0
+===== 模型: xgb =====
+2026-12-09 17:09:19,812 | INFO    | Run smoke/bank-marketing/xgb/full/s0
+2026-12-09 17:09:28,387 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 17:09:28,398 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 17:09:28,479 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+2026-12-09 17:09:31,214 | INFO    | Building XGB_TD_Classifier with {'device': 'cpu', 'random_state': 0, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 17:09:44,324 | INFO    | Finished smoke/bank-marketing/xgb/full/s0 in 13.1s (train segment 12.9s)
+Matrix: 1 datasets x 1 models x 1 splits = 1 runs
+Done. failures=0
+===== 模型: lgbm =====
+2026-12-09 17:09:52,711 | INFO    | Run smoke/bank-marketing/lgbm/full/s0
+2026-12-09 17:10:01,226 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 17:10:01,236 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 17:10:01,316 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+2026-12-09 17:10:03,739 | INFO    | Building LGBM_TD_Classifier with {'device': 'cpu', 'random_state': 0, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 17:10:10,921 | INFO    | Finished smoke/bank-marketing/lgbm/full/s0 in 7.2s (train segment 7.1s)
+Matrix: 1 datasets x 1 models x 1 splits = 1 runs
+Done. failures=0
+===== 模型: catboost =====
+2026-12-09 17:10:17,038 | INFO    | Run smoke/bank-marketing/catboost/full/s0
+2026-12-09 17:10:28,677 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 17:10:28,693 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 17:10:28,811 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+2026-12-09 17:10:32,546 | INFO    | Building CatBoost_TD_Classifier with {'device': 'cpu', 'random_state': 0, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 17:10:36,472 | INFO    | Finished smoke/bank-marketing/catboost/full/s0 in 3.9s (train segment 3.9s)
+Matrix: 1 datasets x 1 models x 1 splits = 1 runs
+Done. failures=0

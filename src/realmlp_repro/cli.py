@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 
 from .config import ExperimentConfig
-from .data import load_frame
+from .data import load_frame, prepare_splits, save_split_indices
 from .evaluate import load_runs, summarize
 from .train import run_one
 from .utils import configure_logging, file_sha256
@@ -50,6 +50,14 @@ def build_parser() -> argparse.ArgumentParser:
     )
     train.set_defaults(func=cmd_train)
 
+    splits = subparsers.add_parser(
+        "splits", help="write the 60/20/20 row indices for every seed"
+    )
+    splits.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    splits.add_argument("--raw-dir", type=Path, default=REPO_ROOT / "data" / "raw")
+    splits.add_argument("--out", type=Path, default=REPO_ROOT / "data" / "splits")
+    splits.set_defaults(func=cmd_splits)
+
     summary = subparsers.add_parser("summary", help="aggregate raw runs into tables")
     summary.add_argument(
         "--runs", type=Path, default=REPO_ROOT / "results/raw/runs.csv"
@@ -62,7 +70,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     smoke.add_argument("--config", type=Path, default=SMOKE_CONFIG)
     smoke.add_argument("--raw-dir", type=Path, default=REPO_ROOT / "data" / "raw")
-    smoke.add_argument("--results-dir", type=Path, default=REPO_ROOT / "results")
+    smoke.add_argument(
+        "--results-dir", type=Path, default=REPO_ROOT / "results" / "smoke"
+    )
     smoke.set_defaults(func=cmd_smoke)
 
     ablation = subparsers.add_parser(
@@ -135,6 +145,28 @@ def cmd_summary(args: argparse.Namespace) -> int:
     paths = summarize(runs, Path(args.out))
     for name, path in paths.items():
         print(f"{name}: {path}")
+    return 0
+
+
+def cmd_splits(args: argparse.Namespace) -> int:
+    """Persist split indices so the partition is auditable, not just repeatable.
+
+    Guide section 4.4 asks the data card to name fixed split positions; guide
+    5.2 requires every method to see the same partition. Both are only provable
+    if the indices exist on disk.
+    """
+    config = ExperimentConfig.from_file(args.config)
+    raw_dir = Path(args.raw_dir)
+    out_dir = Path(args.out)
+    written = 0
+    for spec in config.datasets:
+        dataset = load_frame(spec, raw_dir)
+        for seed in config.seeds:
+            frames = prepare_splits(dataset, config.split, seed)
+            path = save_split_indices(frames, out_dir, spec.name, seed)
+            print(f"{spec.name} seed={seed} -> {path}")
+            written += 1
+    print(f"Wrote {written} split index files to {out_dir}")
     return 0
 
 

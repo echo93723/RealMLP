@@ -7,14 +7,30 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+import pandas as pd
+
 from .config import ExperimentConfig
 from .data import load_frame, prepare_splits
-from .metrics import accuracy, log_loss, mae, nrmse, r2, rmse
+from .metrics import (
+    accuracy,
+    binned_error,
+    confusion_matrix,
+    error_quantiles,
+    log_loss,
+    macro_f1,
+    mae,
+    nrmse,
+    per_class_scores,
+    r2,
+    rmse,
+)
 from .models import build_estimator
 from .utils import (
     append_result,
     configure_logging,
     experiment_id,
+    file_sha256,
     git_commit,
     seed_everything,
     timestamp,
@@ -23,7 +39,15 @@ from .utils import (
 
 LOGGER = configure_logging()
 
-RESULT_COLUMNS = ("accuracy", "cross_entropy", "rmse", "mae", "r2", "nrmse")
+RESULT_COLUMNS = (
+    "accuracy",
+    "cross_entropy",
+    "macro_f1",
+    "rmse",
+    "mae",
+    "r2",
+    "nrmse",
+)
 
 
 def _set_threads(n_threads: int) -> None:
@@ -44,24 +68,76 @@ def _fit(estimator: Any, x_train: Any, y_train: Any, x_val: Any, y_val: Any) -> 
         estimator.fit(x_train, y_train)
 
 
+def _peak_memory_mb() -> float | None:
+    """Peak resident memory of this process, when psutil is available.
+
+    Guide section 5.4 asks each run to record resource usage next to the score,
+    so an "efficient" model cannot be one that silently swapped to disk.
+    """
+    try:
+        import psutil
+    except ImportError:
+        return None
+    info = psutil.Process().memory_info()
+    peak = getattr(info, "peak_wset", info.rss)
+    return round(float(peak) / (1024**2), 1)
+
+
+def _save_predictions(
+    dest: Path, y_true: Any, y_pred: Any, proba: Any | None = None
+) -> Path:
+    """Store raw test-set predictions (guide 5.1: E3 must keep them)."""
+    frame = pd.DataFrame(
+        {
+            "y_true": np.asarray(y_true).ravel(),
+            "y_pred": np.asarray(y_pred).ravel(),
+        }
+    )
+    if proba is not None:
+        array = np.asarray(proba)
+        if array.ndim == 2:
+            for column in range(array.shape[1]):
+                frame[f"proba_{column}"] = array[:, column]
+        else:
+            frame["proba"] = array.ravel()
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    frame.to_csv(dest, index=False)
+    return dest
+
+
 def _classification_scores(
+    estimator: Any, x_test: Any, y_test: Any, n_classes: int | None
+) -> tuple[dict[str, float], dict[str, Any], Any, Any]:
+    predictions = estimator.predict(x_test)
+    proba = (
+        estimator.predict_proba(x_test) if hasattr(estimator, "predict_proba") else None
+    )
+    scores = {
+        "accuracy": accuracy(y_test, predictions),
+        "macro_f1": macro_f1(y_test, predictions),
+    }
+    if proba is not None:
+        scores["cross_entropy"] = log_loss(y_test, proba)
+    details = {
+        "confusion_matrix": confusion_matrix(y_test, predictions, n_classes).tolist(),
+        "per_class": per_class_scores(y_test, predictions),
+    }
+    return scores, details, predictions, proba
+
+
+def _regression_scores(
     estimator: Any, x_test: Any, y_test: Any
-) -> dict[str, float]:
+) -> tuple[dict[str, float], dict[str, Any], Any, Any]:
     predictions = estimator.predict(x_test)
-    scores = {"accuracy": accuracy(y_test, predictions)}
-    if hasattr(estimator, "predict_proba"):
-        scores["cross_entropy"] = log_loss(y_test, estimator.predict_proba(x_test))
-    return scores
-
-
-def _regression_scores(estimator: Any, x_test: Any, y_test: Any) -> dict[str, float]:
-    predictions = estimator.predict(x_test)
-    return {
+    scores = {
         "rmse": rmse(y_test, predictions),
         "mae": mae(y_test, predictions),
         "r2": r2(y_test, predictions),
         "nrmse": nrmse(y_test, predictions),
     }
+    scores.update(error_quantiles(y_test, predictions))
+    details = {"error_bins": binned_error(y_test, predictions)}
+    return scores, details, predictions, None
 
 
 def run_one(
@@ -99,6 +175,9 @@ def run_one(
         _set_threads(config.train.n_threads)
 
         dataset = load_frame(spec, raw_dir)
+        data_path = Path(raw_dir) / f"{dataset_name}.csv"
+        if data_path.exists():
+            row["data_sha256"] = file_sha256(data_path)[:16]
         splits = prepare_splits(dataset, config.split, seed)
         row.update(
             n_train=len(splits.x_train),
@@ -112,6 +191,7 @@ def run_one(
             model_name, spec.task, seed, config.train, overrides=overrides
         )
 
+        cpu_start = time.process_time()
         start = time.perf_counter()
         _fit(
             estimator,
@@ -121,13 +201,37 @@ def run_one(
             splits.y_val,
         )
         row["train_time_s"] = round(time.perf_counter() - start, 3)
+        row["cpu_time_s"] = round(time.process_time() - cpu_start, 3)
+        row["cpu_util_pct"] = round(row["cpu_time_s"] / row["train_time_s"] * 100, 1)
+        row["peak_memory_mb"] = _peak_memory_mb()
 
         start = time.perf_counter()
         if spec.task == "classification":
-            row.update(_classification_scores(estimator, splits.x_test, splits.y_test))
+            scores, details, predictions, proba = _classification_scores(
+                estimator, splits.x_test, splits.y_test, splits.n_classes
+            )
         else:
-            row.update(_regression_scores(estimator, splits.x_test, splits.y_test))
+            scores, details, predictions, proba = _regression_scores(
+                estimator, splits.x_test, splits.y_test
+            )
+        row.update(scores)
         row["predict_time_s"] = round(time.perf_counter() - start, 3)
+        row.update(details)
+
+        predictions_path = _save_predictions(
+            Path(results_dir)
+            / "raw"
+            / "predictions"
+            / f"{run_id.replace('/', '_')}.csv",
+            splits.y_test,
+            predictions,
+            proba,
+        )
+        try:
+            shown = predictions_path.resolve().relative_to(Path(repo_root).resolve())
+        except ValueError:
+            shown = predictions_path
+        row["predictions_path"] = shown.as_posix()
 
         LOGGER.info(
             "Finished %s in %.1fs (train segment %.1fs)",

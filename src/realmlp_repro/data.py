@@ -45,7 +45,12 @@ class DatasetFrame:
 
 @dataclass(frozen=True)
 class SplitFrames:
-    """The three disjoint splits, already feature-ready."""
+    """The three disjoint splits, already feature-ready.
+
+    The row indices are kept alongside the frames so the exact partition can be
+    written to disk (guide section 4.4: fixed split positions, not "recompute
+    it from the same seed and hope the library never changes").
+    """
 
     x_train: pd.DataFrame
     y_train: NDArray
@@ -55,6 +60,9 @@ class SplitFrames:
     y_test: NDArray
     cat_cols: list[str]
     n_classes: int | None
+    idx_train: NDArray | None = None
+    idx_val: NDArray | None = None
+    idx_test: NDArray | None = None
 
 
 def _resolve_file_id(data_id: int) -> int:
@@ -221,4 +229,34 @@ def prepare_splits(dataset: DatasetFrame, split: SplitSpec, seed: int) -> SplitF
         y_test=y_test,
         cat_cols=cat_cols,
         n_classes=n_classes,
+        idx_train=idx_train,
+        idx_val=idx_val,
+        idx_test=idx_test,
     )
+
+
+def save_split_indices(
+    splits: SplitFrames, dest_dir: Path, dataset_name: str, seed: int
+) -> Path:
+    """Persist the row indices of one split as CSV.
+
+    Guide section 4.4 asks the data card to name fixed split positions. Storing
+    the indices makes the partition verifiable years later even if a
+    scikit-learn upgrade changes ``train_test_split`` internals.
+    """
+    if splits.idx_train is None or splits.idx_val is None or splits.idx_test is None:
+        raise ValueError(
+            "SplitFrames carries no indices; rebuild it with prepare_splits()"
+        )
+    dest_dir = Path(dest_dir)
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    path = dest_dir / f"{dataset_name}_s{seed}.csv"
+    parts = [
+        pd.DataFrame({"row_index": splits.idx_train, "split": "train"}),
+        pd.DataFrame({"row_index": splits.idx_val, "split": "val"}),
+        pd.DataFrame({"row_index": splits.idx_test, "split": "test"}),
+    ]
+    table = pd.concat(parts, ignore_index=True).sort_values("row_index")
+    table.to_csv(path, index=False)
+    LOGGER.info("Saved %d split indices to %s", len(table), path)
+    return path
