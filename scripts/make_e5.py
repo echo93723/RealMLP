@@ -91,7 +91,7 @@ def write_csv(table: list[dict[str, object]], target: Path) -> None:
     ]
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for row in table:
             writer.writerow(
@@ -133,7 +133,7 @@ def write_markdown(table: list[dict[str, object]], target: Path) -> None:
         f"覆盖 {len(datasets)} 个数据集、{n_models} 个 GBDT。"
     )
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    target.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def plot(table: list[dict[str, object]], out_dir: Path) -> Path:

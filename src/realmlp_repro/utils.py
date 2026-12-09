@@ -125,7 +125,7 @@ def experiment_id(
 def write_json(path: Path, payload: dict[str, Any]) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8") as handle:
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
         json.dump(payload, handle, indent=2, ensure_ascii=False)
 
 
@@ -135,7 +135,9 @@ def append_result(path: Path, row: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     is_new = not path.exists()
     with path.open("a", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=RESULT_FIELDS, extrasaction="ignore")
+        writer = csv.DictWriter(
+            handle, fieldnames=RESULT_FIELDS, extrasaction="ignore", lineterminator="\n"
+        )
         if is_new:
             writer.writeheader()
         writer.writerow({key: row.get(key, "") for key in RESULT_FIELDS})

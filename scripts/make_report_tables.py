@@ -239,7 +239,7 @@ def main() -> int:
         ]
     )
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(document, encoding="utf-8")
+    args.out.write_text(document, encoding="utf-8", newline="\n")
     print(f"written -> {args.out}")
     return 0
 
