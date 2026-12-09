@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "realmlp-repro"
+version = "0.1.0"
+description = "Course reproduction of 'Better by Default' (RealMLP, NeurIPS 2024) on tabular data"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "echo93723" }]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "scikit-learn>=1.4",
+    "scipy>=1.11",
+    "pyyaml>=6.0",
+    "torch>=2.2",
+    "pytabkit>=1.4",
+    "catboost>=1.2",
+    "lightgbm>=4.0",
+    "xgboost>=2.0",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "ruff>=0.8",
+]
+
+[project.scripts]
+realmlp-repro = "realmlp_repro.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/realmlp_repro"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers --strict-config"
+testpaths = ["tests"]
+markers = [
+    "integration: end-to-end run that trains a small model (a few seconds)",
+    "slow: long-running experiment, not executed in CI",
+]
+
+[tool.coverage.run]
+source = ["realmlp_repro"]
+branch = true

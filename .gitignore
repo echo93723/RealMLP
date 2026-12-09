@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Environments and tools
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.idea/
+.vscode/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Data and generated artifacts
+# 注意：results/raw 是复现证据，必须入库；只忽略体积大的缓存与模型权重。
+data/raw/
+data/processed/
+runs/
+outputs/
+artifacts/
+*.pt
+*.pth
+*.ckpt
+
+# Notebook checkpoints and OS files
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
