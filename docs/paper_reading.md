@@ -90,6 +90,12 @@ flowchart TD
     N --> O["不做早停：训练满 256 轮后<br/>回选验证误差最低的 epoch（并列取最后一个）"]
 ```
 
+> **报告中使用的自绘图**：`results/figures/method_flow.png`，由 `scripts/make_method_figure.py`
+> 生成（10 个节点 + 右侧参数旁注），内容与上面这张 mermaid 图一致，**不是**截取原论文 Figure 1。
+> 实测确认「不做早停、跑满 256 轮」属实：一次完整训练的验证日志到 `Epoch 256/256` 为止，
+> 最佳 epoch 出现在中途（例如 bank-marketing 的 s0 在第 67 轮取到最低验证错误），
+> 之后继续训练到 256 轮再回选。
+
 ### 2.2 符号表
 
 | 符号 | 含义 | 出处 | 本项目对应实现 |
