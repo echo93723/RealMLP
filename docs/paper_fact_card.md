@@ -5,6 +5,7 @@
 | 研究问题 | 表格数据上 GBDT 长期占优，深度方法往往需要大量调参且训练更慢。作者要回答：能否用**预调优的默认超参**让 MLP 与 GBDT 直接可比，而不必逐数据集调参？ |
 | 输入与输出 | 输入：一张表格（数值列 + 类别列），样本量 1K–500K；输出：分类标签或回归目标。缺失数值行被删除，缺失类别编码为单独一类。 |
 | 核心方法 | RealMLP：3×256 隐藏层的 MLP，加上（a）稳健缩放 + 平滑裁剪的预处理，（b）PBLD 数值嵌入，（c）对角缩放层，（d）神经正切参数化与参数化激活，（e）数据依赖初始化，（f）coslog₄ 学习率调度与 flat-cos 正则调度，（g）β₂=0.95 的 AdamW、label smoothing 0.1、256 epochs、按验证集选最佳 epoch。另有 RealMLP-TD-S 简化版。 |
+| 哪部分是作者新提出、哪部分是已有组件 | **新提出/非标准**（作者自述 "novel or nonstandard"，§1）：稳健缩放 + 平滑裁剪的组合预处理、PBLD 数值嵌入（PL 的变体，加偏置）、对角缩放层、coslog_k 与 flat_cos 两条调度、数据依赖初始化（权重按预激活方差重标定、偏置用 he+5）。**沿用已有**：类别嵌入 [19]、PReLU 启发的参数化激活 [21]、SELU [35] / Mish [45]、dropout、AdamW [34,40]、β₂=0.95（借自 fastai 表格 MLP [25]）、label smoothing [62]、NTP [28]、按验证误差回选 epoch（沿用 Gorishniy et al. [15] 的 last-best-epoch）。 |
 | 损失与优化 | 分类：softmax + 交叉熵 + label smoothing；回归：MSE + 目标标准化。AdamW（β₁=0.9，β₂=0.95），batch 256，256 epochs，不做 early stopping 而是回选验证最优 epoch。 |
 | 三项主要贡献 | ① 提出 RealMLP，一套可复用的表格 MLP 结构与训练技巧；② 给出在 118 个元训练数据集上元调优的 RealMLP 与 GBDT 默认超参，在 90 个元测试数据集上验证其可迁移；③ 证明"默认方法的选择/集成"比单方法 HPO 具有更好的时间-性能权衡，且部分技巧可迁移到 TabR（RealTabR-D）。 |
 | 一项核心主张 | 在固定 60/20/20 划分协议下，RealMLP-TD 的 SGM 误差不高于默认 GBDT、与调优后的 CatBoost 相当，并且在 CPU 上给出更优的时间-精度位置。 |
