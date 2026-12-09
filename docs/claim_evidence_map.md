@@ -26,13 +26,37 @@
 
 | 编号 | 最终状态 | 读数依据 |
 |---|---|---|
-| C1 | **部分支持** | bank-marketing：RealMLP 0.2086±0.0072，LGBM 0.1968、CatBoost 0.1974、XGB 0.1977 → 两家都没低于 → 本数据集**不支持**。cpu_act：RealMLP 0.1279±0.0070，XGB 0.1321、LGBM 0.1330 均更高，与 CatBoost（0.1645）差 0.0366，远大于 1 个 std → 本数据集**支持**。合并 → 部分支持 |
+| C1 | **部分支持** | bank-marketing：RealMLP 0.2086±0.0072，LGBM 0.1968、CatBoost 0.1974、XGB 0.1977 → 两家都没低于 → 本数据集**不支持**。cpu_act：RealMLP 0.1279±0.0070，XGB 0.1321、LGBM 0.1330 均更高，与 CatBoost（0.1645）差 0.0366，远大于 1 个 std → 本数据集**支持**。合并 → 部分支持。**原文归档同向**：该数据集上 RealMLP 0.2154 亦排第四（LGBM 0.1970 最好），差 0.0184，大于本复现的 0.0118 → 负结果可重复，非实现错误 |
 | C2 | **部分支持** | `results/summary/ablation_table.csv`：完整版 bank 0.2100±0.0050 / cpu_act 0.1228±0.0062。去 PBLD：bank 0.2075（−0.0025，0/3 上升）、cpu_act 0.1276（+0.0048，3/3 上升）→ 只在 cpu_act 成立。去缩放层：bank 0.2152（+0.0052，3/3 上升）、cpu_act 0.1202（−0.0026，0/3 上升）→ 只在 bank 成立。按"只有一个数据集成立 → 部分支持" |
 | C3 | **部分支持** | bank-marketing：LGBM / CatBoost / XGB 同时满足误差更低（0.1968–0.1977 < 0.2086）且更快（0.75–2.05 s < 73.7 s）→ 被**严格支配**。cpu_act：RealMLP 误差最低，不存在同时更快且更准的 GBDT → **不被支配**。合并 → 部分支持 |
-| C4 | **部分支持** | E5（单划分 seed 0）：bank-marketing TD 更优 1/3（XGB 0.1975→0.1971、LGBM 0.1990→0.2013、CatBoost 0.2013→0.1985），cpu_act TD 更优 2/3（XGB 0.1553→0.1607、LGBM 0.1552→0.1580、CatBoost 0.1526→0.1156）。合计 3/6：按"三个 GBDT 中至少两个 TD 更低"的冻结标准，cpu_act 满足、bank-marketing 不满足 → 部分支持。例外是 cpu_act 的 CatBoost（D 低 0.0370，−24.2 %），与主矩阵"CatBoost-TD 在该数据集四模型中误差最高"方向一致，非新异常。限制：单划分无标准差；pytabkit 无 `RealMLP_D`，C4 只对三个 GBDT 成立 |
+| C4 | **部分支持** | E5（单划分 seed 0）：bank-marketing TD 更优 1/3（XGB 0.1975→0.1971、LGBM 0.1990→0.2013、CatBoost 0.2013→0.1985），cpu_act TD 更优 2/3（XGB 0.1553→0.1607、LGBM 0.1552→0.1580、CatBoost 0.1526→0.1156）。合计 3/6：按"三个 GBDT 中至少两个 TD 更低"的冻结标准，cpu_act 满足、bank-marketing 不满足 → 部分支持。例外是 cpu_act 的 CatBoost（D 低 0.0370，−24.2 %），与主矩阵"CatBoost-TD 在该数据集四模型中误差最高"方向一致，非新异常。**原文归档的 TD/D 方向 4/4 与本复现一致**（LGBM 两个数据集均 TD 更优、CatBoost 两个数据集均 D 更优，cpu_act 上原文 D 亦低 0.0442）→ 该反转是 CatBoost-TD 的固有问题，不是参数配置错误。限制：单划分无标准差；pytabkit 无 `RealMLP_D`，C4 只对三个 GBDT 成立 |
 
 **三条措辞约束**（由读数直接推出，报告中必须遵守）：
 
 1. 回归上 RealMLP 领先 XGB 仅 0.0042，约为其自身 std（0.0070）的 **0.6 倍**，落在噪声量级内 → 只能写"相当或略优"。
 2. 分类上 RealMLP 落后 LGBM 0.0118，约为其自身 std 的 **1.6 倍** → 超出噪声，可以写"落后"，但仍不做显著性检验（10 个划分不是独立样本）。
 3. 消融的效应量为 0.0025–0.0052，配对差 std 为 0.0018–0.0026，约 1.1–2.1 倍；n=3，方向上 3/3 一致，但只能写"在该数据集上方向一致"，**不得写"显著"**。同理，去组件后误差**下降**也要如实写，不能只报上升的那一半。
+
+## 2026-12-09 补充核对：原文归档的逐数据集数值
+
+早期判断"原文未公开单数据集数值，绝对差不可计算"有误。作者在 DaRUS 归档
+（doi:10.18419/DARUS-4555，数据集标题即本论文）中提供 `grinsztajn_results.csv.gz`，
+官方描述为 "Results on the old version of the Grinsztajn et al. (2022) benchmark"。
+其中 `sweep_name` 以 `_default_0` 结尾的行即"TD 默认配置直接评估"，每数据集 3 个划分。
+
+- 提取脚本：`scripts/extract_paper_reference.py` → `results/summary/paper_reference.csv`
+- 对照脚本：`scripts/make_comparison.py` → `results/summary/paper_vs_repro.csv`
+- 归档体积 91 MB，不入库，置于 `data/external/`（已加入 `.gitignore`），sha256 `603e7671…92b4d74`
+
+核对结果（详见 `docs/reproduction_comparison.md` §二）：
+
+| 维度 | 结果 |
+|---|---|
+| 分类四模型排名 | 原文与本复现 **4/4 一致**；三个 GBDT 绝对差 ≤ 0.0004 |
+| 回归 RealMLP | 原文 0.1273 vs 复现 0.1279，差 **+0.0006** |
+| 回归 CatBoost 垫底 | 两侧一致（原文 0.1701、复现 0.1645） |
+| TD/D 方向 | **4/4 一致**，含 cpu_act CatBoost 的大幅反转（原文 D 低 0.0442、复现低 0.0370） |
+
+**对判定的影响**：C1–C4 的状态**均不变**（冻结标准只看本项目 10 划分结果）。
+新证据的作用是解释"负结果是否合理"——分类上弱于全部 GBDT 在原文同样出现，故属可重复现象，
+不是实现错误；这一条已同步写入 `docs/reproduction_comparison.md` 的 6.1 / 6.2 / Q5。
