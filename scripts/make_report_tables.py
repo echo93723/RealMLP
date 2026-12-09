@@ -1,16 +1,18 @@
 """Render the report tables that the guide (section 8.4) requires verbatim.
 
-The three result tables -- main results, ablation, efficiency -- are rebuilt from
-``results/summary/*.csv`` and ``results/raw/runs.csv`` so that every number in the
-report can be traced back.  The remaining three tables (environment, data,
-configuration, differences) live in ``docs/`` and are linked from the output.
+The four result tables -- main results, efficiency, ablation and the optional E5
+extension -- are rebuilt from ``results/summary/*.csv`` and ``results/raw/runs.csv``
+so that every number in the report can be traced back.  The remaining tables
+(environment, data, configuration, differences) live in ``docs/`` and are linked
+from the output.
 
 Marking rule, applied identically in every table:
 
 * ``**bold**`` -- best value in the column group (lowest error, shortest time)
 * ``*italic*`` -- second best
 
-Run order: ``cli summary`` -> ``make_figures.py`` -> ``make_ablation.py``.
+Run order: ``cli summary`` -> ``make_figures.py`` -> ``make_ablation.py`` ->
+``make_e5.py``.
 """
 
 from __future__ import annotations
@@ -32,6 +34,7 @@ VARIANT_LABEL = {
     "no_scale_layer": "去缩放层",
 }
 METRIC_LABEL = {"classification": "错误率", "regression": "nRMSE"}
+E5_LABEL = {"xgb": "XGB", "lgbm": "LGBM", "catboost": "CatBoost"}
 
 
 def read(path: Path) -> list[dict[str, str]]:
@@ -114,6 +117,35 @@ def ablation_table(rows: list[dict[str, str]]) -> str:
     return "\n".join(lines)
 
 
+def e5_table(rows: list[dict[str, str]]) -> str:
+    lines = [
+        "### 表 5-3 E5 扩展：调优默认值（TD）与库默认值（D）",
+        "",
+        "> 单划分（seed 0），因此没有标准差，只作方向性核对，不作显著性判断。"
+        "TD 误差取自主结果表同一切分；D 误差为 `XGB_D` / `LGBM_D` / `CatBoost_D`。"
+        "pytabkit 1.8.0 没有 `RealMLP_D` 接口，故本表只覆盖三个 GBDT。",
+        "",
+        "| 数据集 | 模型 | TD 误差 | D 误差 | D − TD | 相对变化 | "
+        "TD 耗时 (s) | D 耗时 (s) |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for dataset in sorted({row["dataset"] for row in rows}):
+        subset = [row for row in rows if row["dataset"] == dataset]
+        subset.sort(key=lambda row: ["xgb", "lgbm", "catboost"].index(row["model"]))
+        for row in subset:
+            lines.append(
+                f"| {dataset} | {E5_LABEL[row['model']]} | "
+                f"{float(row['td_error']):.4f} | {float(row['d_error']):.4f} | "
+                f"{float(row['delta_d_minus_td']):+.4f} | "
+                f"{float(row['relative_pct']):+.1f}% | "
+                f"{float(row['td_time_s']):.2f} | {float(row['d_time_s']):.2f} |"
+            )
+    lines.append("")
+    better = sum(1 for row in rows if row["td_better"] == "True")
+    lines.append(f"TD 更优的组合：{better} / {len(rows)}。")
+    return "\n".join(lines)
+
+
 def efficiency_table(rows: list[dict[str, str]]) -> str:
     lines = [
         "### 表 5-2 效率分析（复用主结果表，0 次新增拟合）",
@@ -165,7 +197,17 @@ def main() -> int:
 
     main_rows = read(args.summary / "main_table.csv")
     ablation_rows = read(args.summary / "ablation_table.csv")
+    e5_path = args.summary / "e5_table.csv"
+    e5_rows = read(e5_path) if e5_path.exists() else []
     raw_rows = [row for row in read(args.raw) if row["status"] == "ok"]
+
+    sections = [
+        main_table(main_rows),
+        efficiency_table(raw_rows),
+        ablation_table(ablation_rows),
+    ]
+    if e5_rows:
+        sections.append(e5_table(e5_rows))
 
     document = "\n".join(
         [
@@ -181,9 +223,7 @@ def main() -> int:
             "> | 配置表 | `docs/config_table.md` |",
             "> | 差异表 | `docs/differences.md` |",
             "",
-            main_table(main_rows),
-            efficiency_table(raw_rows),
-            ablation_table(ablation_rows),
+            *sections,
             "## 图表清单",
             "",
             "| 编号 | 文件 | 内容 | 方向 |",
@@ -192,6 +232,8 @@ def main() -> int:
             "| 图 4-1 | `figures/main_error.png` | 误差均值 ± 标准差 | 越低越好 |",
             "| 图 4-2 | `figures/time_vs_error.png` | 误差 vs 训练时间 | 左下为优 |",
             "| 图 5-1 | `figures/ablation_error.png` | 消融与配对差 | 越低越好 |",
+            "| 图 5-2 | `figures/e5_td_vs_default.png` | TD 与库默认值对比 "
+            "| 越低越好 |",
             "",
             "> 文件均在 `results/figures/` 下，由 `scripts/` 内的脚本重建。",
         ]

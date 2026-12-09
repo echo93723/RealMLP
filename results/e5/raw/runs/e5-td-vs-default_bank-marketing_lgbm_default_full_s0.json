@@ -1,0 +1,55 @@
+{
+  "experiment_id": "e5-td-vs-default/bank-marketing/lgbm_default/full/s0",
+  "timestamp": "2026-12-09T21:46:25",
+  "config": "e5-td-vs-default",
+  "config_hash": "3e586eb76fb0",
+  "git_commit": "273dd27",
+  "dataset": "bank-marketing",
+  "model": "lgbm_default",
+  "variant": "full",
+  "seed": 0,
+  "status": "ok",
+  "error": "",
+  "task": "classification",
+  "data_sha256": "2a6d7032a5e03e84",
+  "n_train": 6346,
+  "n_val": 2116,
+  "n_test": 2116,
+  "n_features": 7,
+  "n_classes": 2,
+  "train_time_s": 0.266,
+  "cpu_time_s": 2.734,
+  "cpu_util_pct": 1027.8,
+  "peak_memory_mb": 452.3,
+  "accuracy": 0.7986767485822306,
+  "macro_f1": 0.7986184586788676,
+  "cross_entropy": 0.4443466668596907,
+  "predict_time_s": 0.016,
+  "confusion_matrix": [
+    [
+      827,
+      231
+    ],
+    [
+      195,
+      863
+    ]
+  ],
+  "per_class": [
+    {
+      "label": 0,
+      "precision": 0.8091976516634051,
+      "recall": 0.781663516068053,
+      "f1": 0.7951923076923078,
+      "support": 1058
+    },
+    {
+      "label": 1,
+      "precision": 0.7888482632541134,
+      "recall": 0.8156899810964083,
+      "f1": 0.8020446096654275,
+      "support": 1058
+    }
+  ],
+  "predictions_path": "results/e5/raw/predictions/e5-td-vs-default_bank-marketing_lgbm_default_full_s0.csv"
+}

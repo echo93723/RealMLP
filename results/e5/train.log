@@ -1,0 +1,42 @@
+2026-12-09 21:46:19,467 | INFO    | Run e5-td-vs-default/bank-marketing/xgb_default/full/s0
+2026-12-09 21:46:23,148 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 21:46:23,153 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 21:46:23,188 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+2026-12-09 21:46:24,445 | INFO    | Building XGB_D_Classifier with {'device': 'cpu', 'random_state': 0, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 21:46:25,444 | INFO    | Finished e5-td-vs-default/bank-marketing/xgb_default/full/s0 in 1.0s (train segment 0.9s)
+2026-12-09 21:46:25,577 | INFO    | Run e5-td-vs-default/bank-marketing/lgbm_default/full/s0
+2026-12-09 21:46:25,579 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 21:46:25,586 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 21:46:25,619 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 21:46:25,619 | INFO    | Building LGBM_D_Classifier with {'device': 'cpu', 'random_state': 0, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 21:46:25,917 | INFO    | Finished e5-td-vs-default/bank-marketing/lgbm_default/full/s0 in 0.3s (train segment 0.3s)
+2026-12-09 21:46:26,039 | INFO    | Run e5-td-vs-default/bank-marketing/catboost_default/full/s0
+2026-12-09 21:46:26,040 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 21:46:26,047 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 21:46:26,080 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 21:46:26,080 | INFO    | Building CatBoost_D_Classifier with {'device': 'cpu', 'random_state': 0, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 21:46:29,300 | INFO    | Finished e5-td-vs-default/bank-marketing/catboost_default/full/s0 in 3.2s (train segment 3.2s)
+2026-12-09 21:46:29,416 | INFO    | Run e5-td-vs-default/cpu_act/xgb_default/full/s0
+2026-12-09 21:46:29,417 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 21:46:29,430 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 21:46:29,442 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 21:46:29,442 | INFO    | Building XGB_D_Regressor with {'device': 'cpu', 'random_state': 0, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytabkit\models\sklearn\sklearn_base.py:283: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:214.)
+  y_ds = DictDataset(tensors={'y': torch.as_tensor(y_tfmd, dtype=torch.float32)},
+2026-12-09 21:46:30,204 | INFO    | Finished e5-td-vs-default/cpu_act/xgb_default/full/s0 in 0.7s (train segment 0.7s)
+2026-12-09 21:46:30,317 | INFO    | Run e5-td-vs-default/cpu_act/lgbm_default/full/s0
+2026-12-09 21:46:30,318 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 21:46:30,331 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 21:46:30,343 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 21:46:30,343 | INFO    | Building LGBM_D_Regressor with {'device': 'cpu', 'random_state': 0, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 21:46:30,612 | INFO    | Finished e5-td-vs-default/cpu_act/lgbm_default/full/s0 in 0.3s (train segment 0.2s)
+2026-12-09 21:46:30,738 | INFO    | Run e5-td-vs-default/cpu_act/catboost_default/full/s0
+2026-12-09 21:46:30,740 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 21:46:30,752 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 21:46:30,766 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 21:46:30,766 | INFO    | Building CatBoost_D_Regressor with {'device': 'cpu', 'random_state': 0, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 21:46:33,471 | INFO    | Finished e5-td-vs-default/cpu_act/catboost_default/full/s0 in 2.7s (train segment 2.7s)
+Matrix: 2 datasets x 3 models x 1 splits = 6 runs
+Done. failures=0
