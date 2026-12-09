@@ -1,7 +1,7 @@
 # 最终提交自查表（指导书附录 F + 规范第十一章）
 
 > 提交前逐项自查，答辩时由教师复核。状态列：✅ 满足 / ⏳ 待完成 / ❌ 不满足（须说明补救）。
-> 最后更新：2026-12-09（G2 阶段）
+> 最后更新：2026-12-09（第 4 章素材与表述审计完成）
 
 ## 一、必备材料（指导书 9.1）
 
@@ -13,10 +13,13 @@
 | 环境文件 | 依赖版本 | `requirements.txt`、`pyproject.toml` | ✅ + `docs/environment.md` |
 | 配置文件 | 每个正式实验独立 | `configs/{default,smoke,ablation,e5}.yaml` | ✅ |
 | 原始结果 | CSV/JSON/日志，不筛选 | `results/raw/`、`results/ablation/raw/`、`results/e5/raw/` | ✅ 80 + 18 + 6 条，含逐样本预测 |
-| 图表生成脚本 | 可重建 | `scripts/` 下 8 个：`make_figures`、`make_ablation`、`make_e5`、`make_method_figure`、`make_report_tables`、`make_error_analysis`、`extract_paper_reference`、`make_comparison` | ✅ |
+| 图表生成脚本 | 可重建 | `scripts/` 下 9 个：`make_figures`、`make_ablation`、`make_e5`、`make_method_figure`、`make_report_tables`、`make_error_analysis`、`extract_paper_reference`、`make_comparison`、`make_chapter4_numbers` | ✅ |
 | 误差分析（5.3） | 混淆矩阵、每类指标、误差分箱 | `results/summary/error_analysis.md` + `confusion_matrices.png`、`error_by_bin.png` | ✅ 由 80 条运行记录自动汇总 |
 | 原文数值对照（6.2） | 逐项绝对差与趋势 | `results/summary/paper_vs_repro.md` | ✅ 取自作者 DaRUS 归档，非估读 |
 | 复现卡 | 论文/代码/数据/目标/差异/命令 | `REPRODUCTION.md` | ✅ 已回填实测状态 |
+| 第 4 章数字清单 | 正文每个数字带公式与字段级出处 | `results/summary/chapter4_numbers.md` | ✅ 从 80 份 JSON 重算，与 `main_table.csv` 偏差 4.6e-07 |
+| 第 4 章写作素材 | 分节素材、论证顺序、禁止写法 | `docs/chapter4_materials.md` | ✅ 供本人撰写，非成稿 |
+| 表述审计 | 推断/口径/出处/措辞四类逐条核对 | `docs/statement_audit.md` | ✅ 11 项已修，7 项限制已声明 |
 | 分工与 AI 声明 | 按 12.4 模板 | `DECLARATION.md` | ✅ |
 
 ## 二、规范第十一章验收清单
