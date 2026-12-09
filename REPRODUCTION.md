@@ -1,0 +1,81 @@
+# 复现卡（REPRODUCTION）
+
+> 指导书 9.1 要求的"复现卡"：论文、代码版本、数据、目标、差异与关键命令摘要。
+> 每完成一次阶段闸门，更新对应字段。
+
+## 1. 论文
+
+- 题目：Better by Default: Strong Pre-Tuned MLPs and Boosted Trees on Tabular Data
+- 作者：David Holzmüller, Léo Grinsztajn, Ingo Steinwart
+- 发表：NeurIPS 2024；arXiv:2407.04491（v3, 2025-01-15）
+- DOI：10.48550/arXiv.2407.04491
+
+## 2. 代码版本
+
+| 项目 | 值 |
+|---|---|
+| 官方仓库 | <https://github.com/dholzmueller/pytabkit> |
+| 许可证 | Apache-2.0 |
+| 上游最新提交（记录时） | `d232eecd47b1`（2026-11-01） |
+| 本项目实际使用的版本 | 【E0 后回填 `pytabkit.__version__` 与 `pip freeze` 快照】 |
+| 本项目仓库 | <https://github.com/echo93723/RealMLP> |
+| 本项目 commit | 【首提交后回填】 |
+
+> 本项目**不修改**作者源码；所有模型通过 `pytabkit` 的 scikit-learn 接口调用。
+
+## 3. 数据
+
+| 数据集 | OpenML data_id | 任务 | 目标列 | 实际规模（清洗后） |
+|---|---|---|---|---|
+| bank-marketing | 44126 | 分类 | `Class` | 【E0 后回填】 |
+| cpu_act | 44132 | 回归 | `usr` | 【E0 后回填】 |
+
+- 获取命令：`python -m realmlp_repro.cli download --config configs/default.yaml`
+- 校验值：`data/raw/*.csv` 的 sha256 由 `download` 命令打印并记录到 `data/README.md`
+- 预处理：删除数值缺失行；类别缺失编码为 `__missing__`；不跨划分拟合统计量
+
+## 4. 复现目标
+
+一句话：在与论文一致的 60/20/20 随机划分（10 次）下，检验 **RealMLP-TD 的误差不高于默认
+GBDT 且与 CatBoost-TD 相当**（C1），并检验**组件贡献**（C2）与**CPU 时间-精度位置**（C3）。
+
+- 主方法：RealMLP-TD
+- 基线：XGB-TD、LGBM-TD、CatBoost-TD
+- 指标：分类错误率、nRMSE、SGM₀.₀₁
+- 判定标准：见 `docs/claim_evidence_map.md`（实验前冻结）
+
+## 5. 关键命令
+
+```bash
+# 0. 环境
+python -m venv .venv && .venv\Scripts\Activate.ps1
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -e ".[dev]"
+
+# 1. 冒烟（E0）
+python -m realmlp_repro.cli smoke --config configs/smoke.yaml
+
+# 2. 正式矩阵（E2 + E3，80 次）
+python -m realmlp_repro.cli train --config configs/default.yaml
+
+# 3. 汇总与出图
+python -m realmlp_repro.cli summary --runs results/raw/runs.csv --out results/summary
+python scripts/make_figures.py
+```
+
+## 6. 与原文的差异（摘要）
+
+完整表见 `docs/differences.md`。最关键的三条：
+
+1. 只覆盖 **2 个数据集**（原文 Grinsztajn 基准 46 个），因此不宣称复现"平均排名"。
+2. 报时为**本机 CPU 相对比较**，不与原文绝对秒数对比。
+3. 消融为**逐项移除**，非 Figure 1(c) 的累积消融。
+
+## 7. 当前状态
+
+| 阶段 | 状态 |
+|---|---|
+| G1 选题 | 材料已备（`docs/G1_选题审批表.md`），待教师审批 |
+| G2 环境与冒烟 | 进行中 |
+| G3 证据 | 未开始 |
+| G4 交付 | 未开始 |
