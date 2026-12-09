@@ -17,9 +17,10 @@
 | 官方仓库 | <https://github.com/dholzmueller/pytabkit> |
 | 许可证 | Apache-2.0 |
 | 上游最新提交（记录时） | `d232eecd47b1`（2026-11-01） |
-| 本项目实际使用的版本 | 【E0 后回填 `pytabkit.__version__` 与 `pip freeze` 快照】 |
+| 本项目实际使用的版本 | `pytabkit==1.8.0`（完整快照见 `requirements.txt`） |
+| 运行环境 | Python 3.12.5 / torch 2.15.0+cpu / scikit-learn 1.9.1 / pandas 3.1.2 |
 | 本项目仓库 | <https://github.com/echo93723/RealMLP> |
-| 本项目 commit | 【首提交后回填】 |
+| 本项目 commit | 每次运行写入 `results/raw/runs.csv` 的 `git_commit` 列，不在此处硬编码 |
 
 > 本项目**不修改**作者源码；所有模型通过 `pytabkit` 的 scikit-learn 接口调用。
 
@@ -27,8 +28,8 @@
 
 | 数据集 | OpenML data_id | 任务 | 目标列 | 实际规模（清洗后） |
 |---|---|---|---|---|
-| bank-marketing | 44126 | 分类 | `Class` | 【E0 后回填】 |
-| cpu_act | 44132 | 回归 | `usr` | 【E0 后回填】 |
+| bank-marketing | 44126 | 分类 | `Class` | 10578 × 8（7 数值特征 + 目标，无缺失无重复） |
+| cpu_act | 44132 | 回归 | `usr` | 8192 × 22（21 数值特征 + 目标，无缺失无重复） |
 
 - 获取命令：`python -m realmlp_repro.cli download --config configs/default.yaml`
 - 校验值：`data/raw/*.csv` 的 sha256 由 `download` 命令打印并记录到 `data/README.md`

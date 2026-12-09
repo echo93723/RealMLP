@@ -6,8 +6,8 @@
 
 | 数据集 | 来源 | OpenML data_id | 版本 | 下载日期 |
 |---|---|---|---|---|
-| bank-marketing | <https://www.openml.org/d/44126> | 44126 | v8 | 【E0 后回填】 |
-| cpu_act | <https://www.openml.org/d/44132> | 44132 | v8 | 【E0 后回填】 |
+| bank-marketing | <https://www.openml.org/d/44126> | 44126 | v8（`status=active`，`format=arff`） | 2026-12-09 |
+| cpu_act | <https://www.openml.org/d/44132> | 44132 | v8（`status=active`，`format=arff`） | 2026-12-09 |
 
 两个数据集均为 Grinsztajn et al. (2022) 基准所使用的版本，与论文附录 C.3.3
 "使用 OpenML 上较新版本"的规则一致。
@@ -22,8 +22,16 @@
 
 | 数据集 | 原始行数 | 清洗后行数 | 数值特征 | 类别特征 | 类别数 | 目标列 |
 |---|---|---|---|---|---|---|
-| bank-marketing | 【E0 后回填】 | 【E0 后回填】 | 【E0 后回填】 | 【E0 后回填】 | 【E0 后回填】 | `Class` |
-| cpu_act | 【E0 后回填】 | 【E0 后回填】 | 【E0 后回填】 | 0 | — | `usr` |
+| bank-marketing | 10578 | 10578 | 7 | **0** | 2 | `Class` |
+| cpu_act | 8192 | 8192 | 21 | **0** | — | `usr` |
+
+说明：
+
+- 两个数据集**都没有缺失数值**，因此"原始行数 = 清洗后行数"，`drop_missing_numeric`
+  删除 0 行。这一点与论文 §2 的"基准不含缺失数值"一致。
+- **两个数据集都不含类别列**。Grinsztajn et al. (2022) 发布的是已做过编码的纯数值版本，
+  因此 RealMLP 的**类别嵌入分支在本复现中不会被触发**，PBLD 数值嵌入与缩放层则正常生效。
+  这是理解消融结果时必须记住的前提，已写入 `docs/differences.md`。
 
 ## 4. 划分
 
@@ -46,8 +54,8 @@
 
 | 检查项 | 方法 | 结果 |
 |---|---|---|
-| 缺失数值 | `drop_missing_numeric` 统计被删行数并写日志 | 【E0 后回填】 |
-| 重复行 | `DataFrame.duplicated().sum()` | 【E0 后回填】 |
-| 标签分布 | 训练集类别计数与比例 | 【E0 后回填】 |
-| 潜在泄漏 | 检查是否存在与目标近似等价的列（如 ID、时间戳） | 【E1 后回填】 |
+| 缺失数值 | `drop_missing_numeric` 统计被删行数并写日志 | 两个数据集均删除 **0 行** |
+| 重复行 | `DataFrame.duplicated().sum()` | bank-marketing **0**，cpu_act **0** |
+| 标签分布 | 训练集类别计数与比例 | bank-marketing：`{1: 5289, 2: 5289}`，**完全平衡**（各 50%）；cpu_act：`usr` 取 56 个离散值，范围 0–99，均值 83.97，中位数 100（分布明显左偏，低值样本少） |
+| 潜在泄漏 | 检查是否存在与目标近似等价的列（如 ID、时间戳） | 未发现：两表均无 ID/时间戳列；7 / 21 个特征全部为数值型业务量，与目标无确定性函数关系 |
 | 划分泄漏 | 单元测试 `test_train_rows_and_test_rows_do_not_overlap` 保证索引不相交 | 已覆盖 |
