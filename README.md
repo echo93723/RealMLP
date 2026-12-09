@@ -95,8 +95,8 @@ python -m realmlp_repro.cli train --config configs/default.yaml --model realmlp 
   - 冒烟 4 epoch：RealMLP 1.59 s，XGB 3.46 s，LGBM 3.35 s，CatBoost 2.44 s（bank-marketing，1 划分）
   - 正式 256 epoch，单次 `fit()` 墙钟（10 个划分均值）：RealMLP **73.7 s**（bank-marketing）/
     **58.8 s**（cpu_act）；XGB 2.05 / 5.43 s，LGBM 0.75 / 1.90 s，CatBoost 1.28 / 8.12 s
-  - 80 次正式矩阵墙钟约 **25 分钟**；18 次消融约 **18 分钟**。逐次实测值见
-    `results/raw/runs.csv` 与 `results/ablation/raw/runs.csv` 的 `train_time_s` 列
+  - 80 次正式矩阵墙钟约 **25 分钟**；18 次消融约 **18 分钟**；6 次 E5 扩展约 **18 秒**。逐次实测值见
+    `results/raw/runs.csv`、`results/ablation/raw/runs.csv` 与 `results/e5/raw/runs.csv` 的 `train_time_s` 列
 - 每次运行都会把 commit、config 哈希、随机种子、训练/预测耗时写入 `results/raw/runs.csv`，
   失败运行也会记录原因。
 

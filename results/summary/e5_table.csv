@@ -1,0 +1,7 @@
+dataset,task,model,seed,td_error,d_error,delta_d_minus_td,relative_pct,td_time_s,d_time_s,td_better
+bank-marketing,classification,xgb,0,0.197543,0.197070,-0.000473,-0.239234,2.371000,0.928000,False
+bank-marketing,classification,lgbm,0,0.198960,0.201323,0.002363,1.187648,0.825000,0.266000,True
+bank-marketing,classification,catboost,0,0.201323,0.198488,-0.002836,-1.408451,1.568000,3.191000,False
+cpu_act,regression,xgb,0,0.155334,0.160694,0.005360,3.450820,8.216000,0.723000,True
+cpu_act,regression,lgbm,0,0.155168,0.158040,0.002872,1.851093,1.823000,0.243000,True
+cpu_act,regression,catboost,0,0.152625,0.115645,-0.036980,-24.229173,7.234000,2.685000,False

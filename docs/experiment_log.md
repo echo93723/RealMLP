@@ -111,6 +111,23 @@
 > **补登说明**：本条同样为运行结束后补登（启动 19:10，登记 19:30）。上文"自 E4-b 起改为启动前登记"
 > 的承诺**未做到**，此处保留事实而非修改时间戳。
 
+## E5 TD 调优默认值 vs 库默认值（可选扩展）
+
+| 编号 | E5 |
+| 日期 | 2026-12-09 21:46:19–21:46:30（6 条，共 18 s） |
+| 目的 | 回答 C4：论文 §4 的"调优默认值优于库默认值"在本项目两个数据集上是否成立 |
+| 唯一变化 | 参数集（TD 调优默认值 vs 各库默认值 D），数据、划分、指标、线程数全同 |
+| 命令 | `python -m realmlp_repro.cli train --config configs/e5.yaml --results-dir results/e5`；汇总 `python scripts/make_e5.py` |
+| 数据与划分 | bank-marketing、cpu_act，**seed 0**（单划分），60/20/20；TD 侧不重跑，直接取 E3-1 主矩阵 s0 的同一切分 |
+| 关键超参 | 3 个 GBDT × 2 数据集 × 1 划分 = **6 次**。D 版只设 `n_estimators=1000`（XGB 另有 `tree_method=hist`），其余走库默认：XGB/LGBM 的 `lr`、`max_depth`、正则全部为库默认；CatBoost 为 `lr=0.03`、`depth=6`、`l2_leaf_reg=3`，**无早停**。TD 版沿用 `XGB_TD_CLASS` / `LGBM_TD_CLASS` / `CB_TD_*`（lr 0.08/0.04/0.09、`early_stopping_rounds=300` 等） |
+| 代码版本 | `273dd27` + 工作区未提交的 E5 代码（`DEFAULT_REGISTRY`、`configs/e5.yaml`、`scripts/make_e5.py`） |
+| 结果摘要 | bank-marketing：XGB 0.1975→0.1971、LGBM 0.1990→0.2013、CatBoost 0.2013→0.1985（TD 更优 1/3）。cpu_act：XGB 0.1553→0.1607、LGBM 0.1552→0.1580、CatBoost 0.1526→**0.1156**（TD 更优 2/3）。合计 TD 更优 **3/6** |
+| 异常与处理 | ① 6 条全部 `status=ok`，`cpu_util_pct` 860–1087 %，耗时 0.24–3.19 s，与主矩阵同量级。<br>② **CatBoost 在 cpu_act 上 D 比 TD 好 0.0370（−24.2 %）**，方向与主矩阵一致（CatBoost-TD 在该数据集四模型中误差最高 0.1645），不是新异常；原因是 `CB_TD_REG` 的 `depth=9, lr=0.09, l2_leaf_reg=1e-5` 在该数据上过拟合，而库默认 `depth=6, lr=0.03, l2=3` 反而更稳。<br>③ **pytabkit 1.8.0 无 `RealMLP_D` 接口**（RealMLP 只发布 TD 版本），故 E5 只覆盖三个 GBDT；这条限制写入 `differences.md`，不以"RealMLP 也验证过"糊过去。<br>④ 单划分、无标准差，只作方向核对，不写"显著"。 |
+| 产物 | `results/e5/raw/runs.csv`（6 条）、`results/e5/raw/runs/*.json`（6 份）、`results/e5/raw/predictions/*.csv`（6 份）、`results/e5/train.log`、`results/summary/e5_table.csv`、`results/summary/e5_table.md`、`results/figures/e5_td_vs_default.png` |
+
+> **补登说明**：本条仍是运行后补登（21:46 运行，21:50 登记）。E5 是临时追加的可选扩展，
+> 启动前未在 `experiments.md` 之外单独登记；此处按事实记录，不改时间戳。
+
 ## 模板（后续实验照此登记）
 
 | 项目 | 内容 |

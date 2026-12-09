@@ -1,0 +1,32 @@
+# Optional extension E5 (guide section 7.2): TD defaults vs library defaults.
+#
+# The paper's section 4 claims the tuned defaults (TD) beat each library's own
+# defaults (D). E5 checks that direction on the two datasets used here, with one
+# split, exactly as preregistered in docs/experiments.md.
+#
+# pytabkit 1.8.0 has no ``RealMLP_D_*`` interface (RealMLP is TD-only), so the
+# comparison covers the three GBDTs. This limitation is recorded in
+# docs/differences.md rather than hidden.
+name: e5-td-vs-default
+seeds: [0]
+split:
+  test_size: 0.2
+  val_size: 0.2
+train:
+  n_epochs: 256
+  batch_size: 256
+  device: cpu
+  n_threads: 14
+datasets:
+  - name: bank-marketing
+    data_id: 44126
+    task: classification
+    target: Class
+  - name: cpu_act
+    data_id: 44132
+    task: regression
+    target: usr
+# "D" models only; the TD counterparts come from results/raw/runs.csv (seed 0),
+# so E5 adds 6 fits instead of re-running the tuned side.
+models: [xgb_default, lgbm_default, catboost_default]
+output_dir: results/e5

@@ -11,9 +11,9 @@
 | 源代码 | 完整可运行 | `src/realmlp_repro/` | ✅ |
 | README | 环境、数据、一键复跑、耗时、预期输出、已知问题、修改清单 | `README.md` | ✅ 耗时已回填实测值 |
 | 环境文件 | 依赖版本 | `requirements.txt`、`pyproject.toml` | ✅ + `docs/environment.md` |
-| 配置文件 | 每个正式实验独立 | `configs/{default,smoke,ablation}.yaml` | ✅ |
-| 原始结果 | CSV/JSON/日志，不筛选 | `results/raw/`、`results/ablation/raw/` | ✅ 80 + 18 条，含逐样本预测 |
-| 图表生成脚本 | 可重建 | `scripts/{make_figures,make_ablation,make_method_figure,make_report_tables}.py` | ✅ |
+| 配置文件 | 每个正式实验独立 | `configs/{default,smoke,ablation,e5}.yaml` | ✅ |
+| 原始结果 | CSV/JSON/日志，不筛选 | `results/raw/`、`results/ablation/raw/`、`results/e5/raw/` | ✅ 80 + 18 + 6 条，含逐样本预测 |
+| 图表生成脚本 | 可重建 | `scripts/{make_figures,make_ablation,make_e5,make_method_figure,make_report_tables}.py` | ✅ |
 | 复现卡 | 论文/代码/数据/目标/差异/命令 | `REPRODUCTION.md` | ✅ 已回填实测状态 |
 | 分工与 AI 声明 | 按 12.4 模板 | `DECLARATION.md` | ✅ |
 
@@ -26,7 +26,7 @@
 | 环境 | 干净环境可按文档安装，Python 与依赖范围明确 | ✅ `requirements.txt` + `pyproject.toml` |
 | 运行 | 最小示例、训练、评估入口可执行 | ✅ 5 个子命令，均支持 `--help` |
 | 质量 | Ruff 格式与检查通过，无死代码与调试残留 | ✅ `All checks passed!` |
-| 测试 | pytest 通过，关键逻辑与主流程有测试 | ✅ 39 个测试 |
+| 测试 | pytest 通过，关键逻辑与主流程有测试 | ✅ 44 个测试 |
 | 复现 | 数据、种子、配置、环境、指标、结果可追溯 | ✅ `runs.csv` 记 commit/指纹/种子/耗时 |
 | 数据合规 | 来源、许可证、划分、隐私已说明 | ✅ `docs/data_card.md` |
 | 安全 | 无密钥、隐私、绝对路径、大文件 | ✅ `SECURITY.md` + `.gitignore` |
@@ -50,7 +50,7 @@
 |---|---|---|
 | G1 选题 | 7 个问题答完，评分 ≥11/14；代码、数据、计算三项均不为 0 | ✅ 14/14 |
 | G2 链路 | 数据下载成功、预处理完成、E0 冒烟通过、固定 commit/版本 | ✅ 见 `docs/experiment_log.md` |
-| G3 证据 | 主方法 + ≥2 基线、≥3 种子、差异表、`results/raw` 完整 | ✅ 4 方法 × 2 数据集 × 10 划分 = 80 次 |
+| G3 证据 | 主方法 + ≥2 基线、≥3 种子、差异表、`results/raw` 完整 | ✅ 主矩阵 80 次 + 消融 18 次 + E5 扩展 6 次 |
 | G4 交付 | 六张表、三层汇报、复跑核对、AI 声明、诚信声明 | ⏳ 六表已备（`results/summary/report_tables.md` + `docs/`），报告正文待本人撰写 |
 
 ## 五、复跑核对（提交前执行一遍）
@@ -71,6 +71,7 @@ python -m realmlp_repro.cli smoke --config configs/smoke.yaml
 python -m realmlp_repro.cli summary --runs results/raw/runs.csv --out results/summary
 python scripts/make_figures.py
 python scripts/make_ablation.py
+python scripts/make_e5.py
 python scripts/make_report_tables.py
 
 # 5. 核对报告中的每个数字与 results/summary/*.csv 一致

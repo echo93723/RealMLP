@@ -33,8 +33,36 @@ MODEL_REGISTRY: dict[str, dict[str, str]] = {
 }
 
 
+#: Library-default counterparts, used only by the optional E5 extension
+#: (guide 7.2). ``pytabkit`` 1.8.0 ships no ``RealMLP_D_*`` class -- the
+#: RealMLP interfaces are TD-only -- so E5 can only compare the three GBDTs.
+DEFAULT_REGISTRY: dict[str, dict[str, str]] = {
+    "xgb_default": {
+        "classification": "XGB_D_Classifier",
+        "regression": "XGB_D_Regressor",
+    },
+    "lgbm_default": {
+        "classification": "LGBM_D_Classifier",
+        "regression": "LGBM_D_Regressor",
+    },
+    "catboost_default": {
+        "classification": "CatBoost_D_Classifier",
+        "regression": "CatBoost_D_Regressor",
+    },
+}
+
+
 def available_models() -> tuple[str, ...]:
     return tuple(MODEL_REGISTRY)
+
+
+def _class_names(model: str) -> dict[str, str]:
+    """Resolve both the main matrix and the E5 default-parameter models."""
+    for registry in (MODEL_REGISTRY, DEFAULT_REGISTRY):
+        if model in registry:
+            return registry[model]
+    known = sorted({*MODEL_REGISTRY, *DEFAULT_REGISTRY})
+    raise ValueError(f"Unknown model {model!r}; choose from {known}")
 
 
 def build_estimator(
@@ -49,12 +77,8 @@ def build_estimator(
     ``overrides`` carries ablation settings (for example ``num_emb_type``) that
     the official interface already exposes, so no source code is patched.
     """
-    if model not in MODEL_REGISTRY:
-        raise ValueError(
-            f"Unknown model {model!r}; choose from {sorted(MODEL_REGISTRY)}"
-        )
     try:
-        class_name = MODEL_REGISTRY[model][task]
+        class_name = _class_names(model)[task]
     except KeyError as exc:
         raise ValueError(f"Model {model!r} does not support task {task!r}") from exc
 
