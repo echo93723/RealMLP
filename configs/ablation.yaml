@@ -1,0 +1,27 @@
+name: ablation
+seeds: [0, 1, 2]
+split:
+  test_size: 0.2
+  val_size: 0.2
+train:
+  n_epochs: 256
+  batch_size: 256
+  device: cpu
+  n_threads: 14
+datasets:
+  - name: bank-marketing
+    data_id: 44126
+    task: classification
+    target: Class
+  - name: cpu_act
+    data_id: 44132
+    task: regression
+    target: usr
+models: [realmlp]
+variants:
+  full: {}
+  no_num_emb:
+    num_emb_type: none
+  no_scale_layer:
+    add_front_scale: false
+output_dir: results/ablation

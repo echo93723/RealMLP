@@ -1,0 +1,17 @@
+name: smoke
+seeds: [0]
+split:
+  test_size: 0.2
+  val_size: 0.2
+train:
+  n_epochs: 4
+  batch_size: 256
+  device: cpu
+  n_threads: 14
+datasets:
+  - name: bank-marketing
+    data_id: 44126
+    task: classification
+    target: Class
+models: [realmlp]
+output_dir: results
