@@ -24,6 +24,8 @@ htmlcov/
 # 注意：results/raw 是复现证据，必须入库；只忽略体积大的缓存与模型权重。
 data/raw/
 data/processed/
+# 作者归档的原始结果表（91 MB），按需下载，不入库；提取后的小表在 results/summary/
+data/external/
 /outputs/
 /artifacts/
 *.pt
