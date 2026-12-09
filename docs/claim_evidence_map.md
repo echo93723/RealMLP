@@ -9,7 +9,7 @@
 | C1 | 在与论文一致的 60/20/20 划分下，RealMLP-TD 的误差（分类错误率 / nRMSE）**不高于默认 GBDT**，且与 CatBoost-TD 相当 | Figure 2；§5 正文 | E3（realmlp × 2 数据集 × 10 划分）+ E2（xgb / lgbm / catboost 同协议） | 误差均值同时低于 XGB 与 LGBM，且与 CatBoost 的差值 ≤ 1 个标准差 → **支持**；只低于其中一家 → **部分支持**；两家都不低于 → **不支持** | **部分支持**（分类不支持、回归支持） |
 | C2 | RealMLP 的组件（PBLD 数值嵌入、缩放层）**各自贡献**性能：移除后误差上升 | Figure 1(c) 累积消融 | E4-b（2 数据集 × 3 划分 × {完整, 去 PBLD, 去缩放层}） | 两个数据集上，移除组的误差均值都高于完整组 → **支持**；只有一个数据集成立 → **部分支持**；均不升高 → **不支持** | **部分支持**（两个移除组各自只在 1 个数据集上使误差上升） |
 | C3 | RealMLP-TD 在 CPU 上具有**更优的时间-精度位置**：不存在"误差更低且训练更快"的 GBDT 严格支配它 | Figure 2 横轴（CPU 训练时间） | E4-a（复用 E2/E3 的 `train_time_s`，同机同线程同计时口径） | 任一数据集上若存在 GBDT 同时满足 error 更低且 time 更短，则记为被支配；全部数据集均不被支配 → **支持**；部分被支配 → **部分支持** | **部分支持**（分类被三个 GBDT 同时支配、回归不被支配） |
-| C4 | 调优默认值（TD）优于库默认值（D）：同一 GBDT 的 TD 版本误差不高于 D 版本 | §4 "outperform the library defaults on the meta-test benchmark" | E5（可选：2 数据集 × 1 划分 × 3 模型的 D 版本，仅作 sanity check） | 三个 GBDT 中至少两个的 TD 误差低于 D → **支持**；否则 **部分支持 / 不支持** | **证据不足**（E5 未执行，属可选） |
+| C4 | 调优默认值（TD）优于库默认值（D）：同一 GBDT 的 TD 版本误差不高于 D 版本 | §4 "outperform the library defaults on the meta-test benchmark" | E5（可选：2 数据集 × 1 划分 × 3 模型的 D 版本，仅作 sanity check） | 三个 GBDT 中至少两个的 TD 误差低于 D → **支持**；否则 **部分支持 / 不支持** | **部分支持**（合计 3/6；按数据集看 cpu_act 2/3 满足、bank-marketing 1/3 不满足） |
 
 ## 与"良好"档的对应
 
@@ -29,7 +29,7 @@
 | C1 | **部分支持** | bank-marketing：RealMLP 0.2086±0.0072，LGBM 0.1968、CatBoost 0.1974、XGB 0.1977 → 两家都没低于 → 本数据集**不支持**。cpu_act：RealMLP 0.1279±0.0070，XGB 0.1321、LGBM 0.1330 均更高，与 CatBoost（0.1645）差 0.0366，远大于 1 个 std → 本数据集**支持**。合并 → 部分支持 |
 | C2 | **部分支持** | `results/summary/ablation_table.csv`：完整版 bank 0.2100±0.0050 / cpu_act 0.1228±0.0062。去 PBLD：bank 0.2075（−0.0025，0/3 上升）、cpu_act 0.1276（+0.0048，3/3 上升）→ 只在 cpu_act 成立。去缩放层：bank 0.2152（+0.0052，3/3 上升）、cpu_act 0.1202（−0.0026，0/3 上升）→ 只在 bank 成立。按"只有一个数据集成立 → 部分支持" |
 | C3 | **部分支持** | bank-marketing：LGBM / CatBoost / XGB 同时满足误差更低（0.1968–0.1977 < 0.2086）且更快（0.75–2.05 s < 73.7 s）→ 被**严格支配**。cpu_act：RealMLP 误差最低，不存在同时更快且更准的 GBDT → **不被支配**。合并 → 部分支持 |
-| C4 | **证据不足** | E5（TD vs 库默认 D）未执行，属可选项；按指导书 6.1 说明"已完成的排查与不能跨越的限制"，不用推断代替结果 |
+| C4 | **部分支持** | E5（单划分 seed 0）：bank-marketing TD 更优 1/3（XGB 0.1975→0.1971、LGBM 0.1990→0.2013、CatBoost 0.2013→0.1985），cpu_act TD 更优 2/3（XGB 0.1553→0.1607、LGBM 0.1552→0.1580、CatBoost 0.1526→0.1156）。合计 3/6：按"三个 GBDT 中至少两个 TD 更低"的冻结标准，cpu_act 满足、bank-marketing 不满足 → 部分支持。例外是 cpu_act 的 CatBoost（D 低 0.0370，−24.2 %），与主矩阵"CatBoost-TD 在该数据集四模型中误差最高"方向一致，非新异常。限制：单划分无标准差；pytabkit 无 `RealMLP_D`，C4 只对三个 GBDT 成立 |
 
 **三条措辞约束**（由读数直接推出，报告中必须遵守）：
 

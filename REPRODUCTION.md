@@ -68,7 +68,11 @@ python scripts/make_method_figure.py    # 方法流程图
 python -m realmlp_repro.cli ablation --config configs/ablation.yaml --keep-going
 python scripts/make_ablation.py
 
-# 5. 报告用表（含最好值标记）
+# 5. 可选扩展 E5（TD vs 库默认，6 次）
+python -m realmlp_repro.cli train --config configs/e5.yaml --results-dir results/e5
+python scripts/make_e5.py
+
+# 6. 报告用表（含最好值标记）
 python scripts/make_report_tables.py
 ```
 
