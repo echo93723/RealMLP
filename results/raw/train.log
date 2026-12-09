@@ -1,0 +1,503 @@
+2026-12-09 18:32:52,265 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/realmlp/full/s0
+2026-12-09 18:32:59,611 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:32:59,620 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:32:59,715 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+2026-12-09 18:33:01,480 | INFO    | Building RealMLP_TD_Classifier with {'device': 'cpu', 'random_state': 0, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 18:36:09,806 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/realmlp/full/s0 in 188.3s (train segment 188.1s)
+2026-12-09 18:36:09,974 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/realmlp/full/s1
+2026-12-09 18:36:09,978 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:36:09,985 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:36:10,009 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:36:10,009 | INFO    | Building RealMLP_TD_Classifier with {'device': 'cpu', 'random_state': 1, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 18:37:31,279 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/realmlp/full/s1 in 81.3s (train segment 81.2s)
+2026-12-09 18:37:31,387 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/realmlp/full/s2
+2026-12-09 18:37:31,389 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:37:31,394 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:37:31,415 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:37:31,415 | INFO    | Building RealMLP_TD_Classifier with {'device': 'cpu', 'random_state': 2, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 18:38:46,517 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/realmlp/full/s2 in 75.1s (train segment 75.0s)
+2026-12-09 18:38:46,647 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/realmlp/full/s3
+2026-12-09 18:38:46,652 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:38:46,661 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:38:46,689 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:38:46,689 | INFO    | Building RealMLP_TD_Classifier with {'device': 'cpu', 'random_state': 3, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 18:40:13,609 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/realmlp/full/s3 in 86.9s (train segment 86.8s)
+2026-12-09 18:40:13,721 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/realmlp/full/s4
+2026-12-09 18:40:13,723 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:40:13,729 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:40:13,753 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:40:13,754 | INFO    | Building RealMLP_TD_Classifier with {'device': 'cpu', 'random_state': 4, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 18:41:20,081 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/realmlp/full/s4 in 66.3s (train segment 66.2s)
+2026-12-09 18:41:20,198 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/realmlp/full/s5
+2026-12-09 18:41:20,200 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:41:20,205 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:41:20,237 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:41:20,237 | INFO    | Building RealMLP_TD_Classifier with {'device': 'cpu', 'random_state': 5, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 18:42:28,391 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/realmlp/full/s5 in 68.1s (train segment 68.0s)
+2026-12-09 18:42:28,492 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/realmlp/full/s6
+2026-12-09 18:42:28,494 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:42:28,501 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:42:28,529 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:42:28,529 | INFO    | Building RealMLP_TD_Classifier with {'device': 'cpu', 'random_state': 6, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 18:43:40,794 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/realmlp/full/s6 in 72.2s (train segment 72.2s)
+2026-12-09 18:43:40,922 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/realmlp/full/s7
+2026-12-09 18:43:40,924 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:43:40,929 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:43:40,953 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:43:40,954 | INFO    | Building RealMLP_TD_Classifier with {'device': 'cpu', 'random_state': 7, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 18:44:52,014 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/realmlp/full/s7 in 71.0s (train segment 71.0s)
+2026-12-09 18:44:52,137 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/realmlp/full/s8
+2026-12-09 18:44:52,141 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:44:52,150 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:44:52,180 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:44:52,180 | INFO    | Building RealMLP_TD_Classifier with {'device': 'cpu', 'random_state': 8, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 18:46:05,124 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/realmlp/full/s8 in 72.9s (train segment 72.8s)
+2026-12-09 18:46:05,248 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/realmlp/full/s9
+2026-12-09 18:46:05,249 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:46:05,254 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:46:05,273 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:46:05,273 | INFO    | Building RealMLP_TD_Classifier with {'device': 'cpu', 'random_state': 9, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 18:47:08,128 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/realmlp/full/s9 in 62.8s (train segment 62.8s)
+2026-12-09 18:47:08,243 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/xgb/full/s0
+2026-12-09 18:47:08,244 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:08,248 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:08,266 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:08,267 | INFO    | Building XGB_TD_Classifier with {'device': 'cpu', 'random_state': 0, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:10,690 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/xgb/full/s0 in 2.4s (train segment 2.4s)
+2026-12-09 18:47:10,818 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/xgb/full/s1
+2026-12-09 18:47:10,819 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:10,825 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:10,854 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:10,855 | INFO    | Building XGB_TD_Classifier with {'device': 'cpu', 'random_state': 1, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:12,561 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/xgb/full/s1 in 1.7s (train segment 1.7s)
+2026-12-09 18:47:12,673 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/xgb/full/s2
+2026-12-09 18:47:12,675 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:12,681 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:12,710 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:12,711 | INFO    | Building XGB_TD_Classifier with {'device': 'cpu', 'random_state': 2, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:14,970 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/xgb/full/s2 in 2.2s (train segment 2.2s)
+2026-12-09 18:47:15,085 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/xgb/full/s3
+2026-12-09 18:47:15,087 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:15,093 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:15,126 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:15,127 | INFO    | Building XGB_TD_Classifier with {'device': 'cpu', 'random_state': 3, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:17,784 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/xgb/full/s3 in 2.6s (train segment 2.6s)
+2026-12-09 18:47:17,902 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/xgb/full/s4
+2026-12-09 18:47:17,903 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:17,908 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:17,925 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:17,926 | INFO    | Building XGB_TD_Classifier with {'device': 'cpu', 'random_state': 4, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:20,205 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/xgb/full/s4 in 2.3s (train segment 2.2s)
+2026-12-09 18:47:20,325 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/xgb/full/s5
+2026-12-09 18:47:20,326 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:20,330 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:20,358 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:20,359 | INFO    | Building XGB_TD_Classifier with {'device': 'cpu', 'random_state': 5, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:22,356 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/xgb/full/s5 in 2.0s (train segment 1.9s)
+2026-12-09 18:47:22,474 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/xgb/full/s6
+2026-12-09 18:47:22,475 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:22,482 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:22,501 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:22,501 | INFO    | Building XGB_TD_Classifier with {'device': 'cpu', 'random_state': 6, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:24,492 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/xgb/full/s6 in 2.0s (train segment 1.9s)
+2026-12-09 18:47:24,606 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/xgb/full/s7
+2026-12-09 18:47:24,608 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:24,615 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:24,646 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:24,647 | INFO    | Building XGB_TD_Classifier with {'device': 'cpu', 'random_state': 7, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:26,496 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/xgb/full/s7 in 1.8s (train segment 1.8s)
+2026-12-09 18:47:26,606 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/xgb/full/s8
+2026-12-09 18:47:26,608 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:26,615 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:26,645 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:26,646 | INFO    | Building XGB_TD_Classifier with {'device': 'cpu', 'random_state': 8, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:28,290 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/xgb/full/s8 in 1.6s (train segment 1.6s)
+2026-12-09 18:47:28,412 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/xgb/full/s9
+2026-12-09 18:47:28,413 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:28,420 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:28,451 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:28,451 | INFO    | Building XGB_TD_Classifier with {'device': 'cpu', 'random_state': 9, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:30,628 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/xgb/full/s9 in 2.2s (train segment 2.1s)
+2026-12-09 18:47:30,742 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/lgbm/full/s0
+2026-12-09 18:47:30,743 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:30,747 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:30,764 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:30,764 | INFO    | Building LGBM_TD_Classifier with {'device': 'cpu', 'random_state': 0, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:31,622 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/lgbm/full/s0 in 0.8s (train segment 0.8s)
+2026-12-09 18:47:31,729 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/lgbm/full/s1
+2026-12-09 18:47:31,730 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:31,737 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:31,767 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:31,767 | INFO    | Building LGBM_TD_Classifier with {'device': 'cpu', 'random_state': 1, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:32,398 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/lgbm/full/s1 in 0.6s (train segment 0.6s)
+2026-12-09 18:47:32,509 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/lgbm/full/s2
+2026-12-09 18:47:32,510 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:32,516 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:32,546 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:32,547 | INFO    | Building LGBM_TD_Classifier with {'device': 'cpu', 'random_state': 2, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:33,337 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/lgbm/full/s2 in 0.8s (train segment 0.8s)
+2026-12-09 18:47:33,453 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/lgbm/full/s3
+2026-12-09 18:47:33,454 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:33,461 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:33,490 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:33,491 | INFO    | Building LGBM_TD_Classifier with {'device': 'cpu', 'random_state': 3, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:34,114 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/lgbm/full/s3 in 0.6s (train segment 0.6s)
+2026-12-09 18:47:34,230 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/lgbm/full/s4
+2026-12-09 18:47:34,232 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:34,239 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:34,258 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:34,259 | INFO    | Building LGBM_TD_Classifier with {'device': 'cpu', 'random_state': 4, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:35,076 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/lgbm/full/s4 in 0.8s (train segment 0.8s)
+2026-12-09 18:47:35,193 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/lgbm/full/s5
+2026-12-09 18:47:35,195 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:35,203 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:35,234 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:35,234 | INFO    | Building LGBM_TD_Classifier with {'device': 'cpu', 'random_state': 5, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:36,265 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/lgbm/full/s5 in 1.0s (train segment 1.0s)
+2026-12-09 18:47:36,377 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/lgbm/full/s6
+2026-12-09 18:47:36,378 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:36,385 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:36,415 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:36,416 | INFO    | Building LGBM_TD_Classifier with {'device': 'cpu', 'random_state': 6, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:37,552 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/lgbm/full/s6 in 1.1s (train segment 1.1s)
+2026-12-09 18:47:37,661 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/lgbm/full/s7
+2026-12-09 18:47:37,663 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:37,670 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:37,700 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:37,701 | INFO    | Building LGBM_TD_Classifier with {'device': 'cpu', 'random_state': 7, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:38,365 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/lgbm/full/s7 in 0.7s (train segment 0.6s)
+2026-12-09 18:47:38,481 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/lgbm/full/s8
+2026-12-09 18:47:38,482 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:38,489 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:38,519 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:38,519 | INFO    | Building LGBM_TD_Classifier with {'device': 'cpu', 'random_state': 8, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:39,100 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/lgbm/full/s8 in 0.6s (train segment 0.6s)
+2026-12-09 18:47:39,208 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/lgbm/full/s9
+2026-12-09 18:47:39,209 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:39,213 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:39,232 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:39,233 | INFO    | Building LGBM_TD_Classifier with {'device': 'cpu', 'random_state': 9, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:39,952 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/lgbm/full/s9 in 0.7s (train segment 0.7s)
+2026-12-09 18:47:40,069 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/catboost/full/s0
+2026-12-09 18:47:40,070 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:40,078 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:40,108 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:40,109 | INFO    | Building CatBoost_TD_Classifier with {'device': 'cpu', 'random_state': 0, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:41,701 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/catboost/full/s0 in 1.6s (train segment 1.6s)
+2026-12-09 18:47:41,809 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/catboost/full/s1
+2026-12-09 18:47:41,810 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:41,814 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:41,833 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:41,834 | INFO    | Building CatBoost_TD_Classifier with {'device': 'cpu', 'random_state': 1, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:43,263 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/catboost/full/s1 in 1.4s (train segment 1.4s)
+2026-12-09 18:47:43,374 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/catboost/full/s2
+2026-12-09 18:47:43,375 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:43,381 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:43,407 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:43,408 | INFO    | Building CatBoost_TD_Classifier with {'device': 'cpu', 'random_state': 2, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:44,882 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/catboost/full/s2 in 1.5s (train segment 1.5s)
+2026-12-09 18:47:44,980 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/catboost/full/s3
+2026-12-09 18:47:44,982 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:44,988 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:45,019 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:45,020 | INFO    | Building CatBoost_TD_Classifier with {'device': 'cpu', 'random_state': 3, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:46,393 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/catboost/full/s3 in 1.4s (train segment 1.4s)
+2026-12-09 18:47:46,490 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/catboost/full/s4
+2026-12-09 18:47:46,491 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:46,499 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:46,529 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:46,529 | INFO    | Building CatBoost_TD_Classifier with {'device': 'cpu', 'random_state': 4, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:47,764 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/catboost/full/s4 in 1.2s (train segment 1.2s)
+2026-12-09 18:47:47,867 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/catboost/full/s5
+2026-12-09 18:47:47,869 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:47,875 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:47,904 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:47,905 | INFO    | Building CatBoost_TD_Classifier with {'device': 'cpu', 'random_state': 5, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:48,994 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/catboost/full/s5 in 1.1s (train segment 1.1s)
+2026-12-09 18:47:49,100 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/catboost/full/s6
+2026-12-09 18:47:49,102 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:49,108 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:49,134 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:49,135 | INFO    | Building CatBoost_TD_Classifier with {'device': 'cpu', 'random_state': 6, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:50,266 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/catboost/full/s6 in 1.1s (train segment 1.1s)
+2026-12-09 18:47:50,371 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/catboost/full/s7
+2026-12-09 18:47:50,373 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:50,379 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:50,403 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:50,404 | INFO    | Building CatBoost_TD_Classifier with {'device': 'cpu', 'random_state': 7, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:51,625 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/catboost/full/s7 in 1.2s (train segment 1.2s)
+2026-12-09 18:47:51,729 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/catboost/full/s8
+2026-12-09 18:47:51,730 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:51,737 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:51,766 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:51,767 | INFO    | Building CatBoost_TD_Classifier with {'device': 'cpu', 'random_state': 8, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:52,953 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/catboost/full/s8 in 1.2s (train segment 1.2s)
+2026-12-09 18:47:53,049 | INFO    | Run realmlp-grinsztajn-10splits/bank-marketing/catboost/full/s9
+2026-12-09 18:47:53,051 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 18:47:53,057 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 18:47:53,074 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 18:47:53,075 | INFO    | Building CatBoost_TD_Classifier with {'device': 'cpu', 'random_state': 9, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:47:54,356 | INFO    | Finished realmlp-grinsztajn-10splits/bank-marketing/catboost/full/s9 in 1.3s (train segment 1.3s)
+2026-12-09 18:47:54,479 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/realmlp/full/s0
+2026-12-09 18:47:54,480 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:47:54,493 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:47:54,506 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:47:54,507 | INFO    | Building RealMLP_TD_Regressor with {'device': 'cpu', 'random_state': 0, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytabkit\models\sklearn\sklearn_base.py:283: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:214.)
+  y_ds = DictDataset(tensors={'y': torch.as_tensor(y_tfmd, dtype=torch.float32)},
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 18:48:59,783 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/realmlp/full/s0 in 65.3s (train segment 65.2s)
+2026-12-09 18:48:59,909 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/realmlp/full/s1
+2026-12-09 18:48:59,911 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:48:59,926 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:48:59,944 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:48:59,944 | INFO    | Building RealMLP_TD_Regressor with {'device': 'cpu', 'random_state': 1, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 18:49:53,508 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/realmlp/full/s1 in 53.5s (train segment 53.5s)
+2026-12-09 18:49:53,629 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/realmlp/full/s2
+2026-12-09 18:49:53,630 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:49:53,641 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:49:53,652 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:49:53,652 | INFO    | Building RealMLP_TD_Regressor with {'device': 'cpu', 'random_state': 2, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 18:50:53,542 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/realmlp/full/s2 in 59.9s (train segment 59.8s)
+2026-12-09 18:50:53,653 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/realmlp/full/s3
+2026-12-09 18:50:53,654 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:50:53,666 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:50:53,677 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:50:53,678 | INFO    | Building RealMLP_TD_Regressor with {'device': 'cpu', 'random_state': 3, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 18:51:49,855 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/realmlp/full/s3 in 56.2s (train segment 56.1s)
+2026-12-09 18:51:49,992 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/realmlp/full/s4
+2026-12-09 18:51:49,993 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:51:50,003 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:51:50,014 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:51:50,014 | INFO    | Building RealMLP_TD_Regressor with {'device': 'cpu', 'random_state': 4, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 18:52:48,479 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/realmlp/full/s4 in 58.5s (train segment 58.4s)
+2026-12-09 18:52:48,590 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/realmlp/full/s5
+2026-12-09 18:52:48,592 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:52:48,600 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:52:48,607 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:52:48,607 | INFO    | Building RealMLP_TD_Regressor with {'device': 'cpu', 'random_state': 5, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 18:53:45,917 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/realmlp/full/s5 in 57.3s (train segment 57.3s)
+2026-12-09 18:53:46,021 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/realmlp/full/s6
+2026-12-09 18:53:46,022 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:53:46,034 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:53:46,047 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:53:46,047 | INFO    | Building RealMLP_TD_Regressor with {'device': 'cpu', 'random_state': 6, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 18:54:46,676 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/realmlp/full/s6 in 60.6s (train segment 60.6s)
+2026-12-09 18:54:46,788 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/realmlp/full/s7
+2026-12-09 18:54:46,790 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:54:46,805 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:54:46,820 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:54:46,821 | INFO    | Building RealMLP_TD_Regressor with {'device': 'cpu', 'random_state': 7, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 18:55:43,186 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/realmlp/full/s7 in 56.4s (train segment 56.3s)
+2026-12-09 18:55:43,288 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/realmlp/full/s8
+2026-12-09 18:55:43,290 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:55:43,301 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:55:43,314 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:55:43,314 | INFO    | Building RealMLP_TD_Regressor with {'device': 'cpu', 'random_state': 8, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 18:56:43,639 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/realmlp/full/s8 in 60.3s (train segment 60.3s)
+2026-12-09 18:56:43,762 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/realmlp/full/s9
+2026-12-09 18:56:43,764 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:56:43,776 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:56:43,789 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:56:43,789 | INFO    | Building RealMLP_TD_Regressor with {'device': 'cpu', 'random_state': 9, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 18:57:44,468 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/realmlp/full/s9 in 60.7s (train segment 60.6s)
+2026-12-09 18:57:44,597 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/xgb/full/s0
+2026-12-09 18:57:44,598 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:57:44,606 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:57:44,615 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:57:44,615 | INFO    | Building XGB_TD_Regressor with {'device': 'cpu', 'random_state': 0, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:57:52,872 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/xgb/full/s0 in 8.2s (train segment 8.2s)
+2026-12-09 18:57:53,007 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/xgb/full/s1
+2026-12-09 18:57:53,009 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:57:53,023 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:57:53,036 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:57:53,037 | INFO    | Building XGB_TD_Regressor with {'device': 'cpu', 'random_state': 1, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:57:57,454 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/xgb/full/s1 in 4.4s (train segment 4.4s)
+2026-12-09 18:57:57,586 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/xgb/full/s2
+2026-12-09 18:57:57,588 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:57:57,601 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:57:57,614 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:57:57,615 | INFO    | Building XGB_TD_Regressor with {'device': 'cpu', 'random_state': 2, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:58:02,998 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/xgb/full/s2 in 5.4s (train segment 5.3s)
+2026-12-09 18:58:03,127 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/xgb/full/s3
+2026-12-09 18:58:03,128 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:58:03,141 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:58:03,157 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:58:03,158 | INFO    | Building XGB_TD_Regressor with {'device': 'cpu', 'random_state': 3, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:58:07,904 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/xgb/full/s3 in 4.7s (train segment 4.7s)
+2026-12-09 18:58:08,022 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/xgb/full/s4
+2026-12-09 18:58:08,024 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:58:08,036 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:58:08,044 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:58:08,045 | INFO    | Building XGB_TD_Regressor with {'device': 'cpu', 'random_state': 4, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:58:12,955 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/xgb/full/s4 in 4.9s (train segment 4.9s)
+2026-12-09 18:58:13,082 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/xgb/full/s5
+2026-12-09 18:58:13,083 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:58:13,091 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:58:13,100 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:58:13,100 | INFO    | Building XGB_TD_Regressor with {'device': 'cpu', 'random_state': 5, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:58:17,857 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/xgb/full/s5 in 4.7s (train segment 4.7s)
+2026-12-09 18:58:17,978 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/xgb/full/s6
+2026-12-09 18:58:17,980 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:58:17,990 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:58:17,998 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:58:17,999 | INFO    | Building XGB_TD_Regressor with {'device': 'cpu', 'random_state': 6, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:58:24,034 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/xgb/full/s6 in 6.0s (train segment 6.0s)
+2026-12-09 18:58:24,156 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/xgb/full/s7
+2026-12-09 18:58:24,157 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:58:24,170 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:58:24,185 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:58:24,185 | INFO    | Building XGB_TD_Regressor with {'device': 'cpu', 'random_state': 7, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:58:28,803 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/xgb/full/s7 in 4.6s (train segment 4.6s)
+2026-12-09 18:58:28,927 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/xgb/full/s8
+2026-12-09 18:58:28,928 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:58:28,940 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:58:28,953 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:58:28,954 | INFO    | Building XGB_TD_Regressor with {'device': 'cpu', 'random_state': 8, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:58:34,898 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/xgb/full/s8 in 5.9s (train segment 5.9s)
+2026-12-09 18:58:35,023 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/xgb/full/s9
+2026-12-09 18:58:35,024 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:58:35,032 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:58:35,041 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:58:35,042 | INFO    | Building XGB_TD_Regressor with {'device': 'cpu', 'random_state': 9, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:58:40,662 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/xgb/full/s9 in 5.6s (train segment 5.6s)
+2026-12-09 18:58:40,786 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/lgbm/full/s0
+2026-12-09 18:58:40,787 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:58:40,801 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:58:40,816 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:58:40,817 | INFO    | Building LGBM_TD_Regressor with {'device': 'cpu', 'random_state': 0, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:58:42,671 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/lgbm/full/s0 in 1.8s (train segment 1.8s)
+2026-12-09 18:58:42,782 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/lgbm/full/s1
+2026-12-09 18:58:42,783 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:58:42,795 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:58:42,808 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:58:42,808 | INFO    | Building LGBM_TD_Regressor with {'device': 'cpu', 'random_state': 1, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:58:44,265 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/lgbm/full/s1 in 1.4s (train segment 1.4s)
+2026-12-09 18:58:44,387 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/lgbm/full/s2
+2026-12-09 18:58:44,388 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:58:44,399 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:58:44,407 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:58:44,407 | INFO    | Building LGBM_TD_Regressor with {'device': 'cpu', 'random_state': 2, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:58:46,100 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/lgbm/full/s2 in 1.7s (train segment 1.7s)
+2026-12-09 18:58:46,217 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/lgbm/full/s3
+2026-12-09 18:58:46,218 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:58:46,230 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:58:46,243 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:58:46,244 | INFO    | Building LGBM_TD_Regressor with {'device': 'cpu', 'random_state': 3, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:58:47,873 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/lgbm/full/s3 in 1.6s (train segment 1.6s)
+2026-12-09 18:58:47,997 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/lgbm/full/s4
+2026-12-09 18:58:47,998 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:58:48,011 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:58:48,023 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:58:48,024 | INFO    | Building LGBM_TD_Regressor with {'device': 'cpu', 'random_state': 4, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:58:49,711 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/lgbm/full/s4 in 1.7s (train segment 1.7s)
+2026-12-09 18:58:49,829 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/lgbm/full/s5
+2026-12-09 18:58:49,830 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:58:49,842 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:58:49,855 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:58:49,856 | INFO    | Building LGBM_TD_Regressor with {'device': 'cpu', 'random_state': 5, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:58:51,540 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/lgbm/full/s5 in 1.7s (train segment 1.7s)
+2026-12-09 18:58:51,651 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/lgbm/full/s6
+2026-12-09 18:58:51,652 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:58:51,664 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:58:51,677 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:58:51,677 | INFO    | Building LGBM_TD_Regressor with {'device': 'cpu', 'random_state': 6, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:58:53,359 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/lgbm/full/s6 in 1.7s (train segment 1.7s)
+2026-12-09 18:58:53,517 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/lgbm/full/s7
+2026-12-09 18:58:53,518 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:58:53,532 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:58:53,545 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:58:53,546 | INFO    | Building LGBM_TD_Regressor with {'device': 'cpu', 'random_state': 7, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:58:55,209 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/lgbm/full/s7 in 1.6s (train segment 1.6s)
+2026-12-09 18:58:55,331 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/lgbm/full/s8
+2026-12-09 18:58:55,333 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:58:55,345 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:58:55,358 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:58:55,358 | INFO    | Building LGBM_TD_Regressor with {'device': 'cpu', 'random_state': 8, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:58:58,854 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/lgbm/full/s8 in 3.5s (train segment 3.4s)
+2026-12-09 18:58:58,981 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/lgbm/full/s9
+2026-12-09 18:58:58,982 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:58:58,990 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:58:58,999 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:58:58,999 | INFO    | Building LGBM_TD_Regressor with {'device': 'cpu', 'random_state': 9, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:59:01,502 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/lgbm/full/s9 in 2.5s (train segment 2.5s)
+2026-12-09 18:59:01,642 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/catboost/full/s0
+2026-12-09 18:59:01,643 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:59:01,656 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:59:01,666 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:59:01,667 | INFO    | Building CatBoost_TD_Regressor with {'device': 'cpu', 'random_state': 0, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:59:08,945 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/catboost/full/s0 in 7.3s (train segment 7.2s)
+2026-12-09 18:59:09,071 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/catboost/full/s1
+2026-12-09 18:59:09,074 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:59:09,088 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:59:09,104 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:59:09,105 | INFO    | Building CatBoost_TD_Regressor with {'device': 'cpu', 'random_state': 1, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:59:15,520 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/catboost/full/s1 in 6.4s (train segment 6.4s)
+2026-12-09 18:59:15,648 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/catboost/full/s2
+2026-12-09 18:59:15,649 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:59:15,658 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:59:15,666 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:59:15,667 | INFO    | Building CatBoost_TD_Regressor with {'device': 'cpu', 'random_state': 2, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:59:27,836 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/catboost/full/s2 in 12.2s (train segment 12.1s)
+2026-12-09 18:59:27,972 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/catboost/full/s3
+2026-12-09 18:59:27,973 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:59:27,986 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:59:27,996 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:59:27,996 | INFO    | Building CatBoost_TD_Regressor with {'device': 'cpu', 'random_state': 3, 'n_threads': 14, 'verbosity': 0}
+2026-12-09 18:59:39,183 | INFO    | Finished realmlp-grinsztajn-10splits/cpu_act/catboost/full/s3 in 11.2s (train segment 11.2s)
+2026-12-09 18:59:39,324 | INFO    | Run realmlp-grinsztajn-10splits/cpu_act/catboost/full/s4
+2026-12-09 18:59:39,327 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 18:59:39,343 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 18:59:39,362 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 18:59:39,362 | INFO    | Building CatBoost_TD_Regressor with {'device': 'cpu', 'random_state': 4, 'n_threads': 14, 'verbosity': 0}
