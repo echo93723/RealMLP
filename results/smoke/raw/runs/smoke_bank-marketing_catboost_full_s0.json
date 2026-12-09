@@ -1,0 +1,55 @@
+{
+  "experiment_id": "smoke/bank-marketing/catboost/full/s0",
+  "timestamp": "2026-12-09T17:10:16",
+  "config": "smoke",
+  "config_hash": "8e8f18deca8e",
+  "git_commit": "1573998",
+  "dataset": "bank-marketing",
+  "model": "catboost",
+  "variant": "full",
+  "seed": 0,
+  "status": "ok",
+  "error": "",
+  "task": "classification",
+  "data_sha256": "2a6d7032a5e03e84",
+  "n_train": 6346,
+  "n_val": 2116,
+  "n_test": 2116,
+  "n_features": 7,
+  "n_classes": 2,
+  "train_time_s": 3.871,
+  "cpu_time_s": 21.969,
+  "cpu_util_pct": 567.5,
+  "peak_memory_mb": 463.5,
+  "accuracy": 0.7986767485822306,
+  "macro_f1": 0.7985356434050315,
+  "cross_entropy": 0.4330018369050325,
+  "predict_time_s": 0.029,
+  "confusion_matrix": [
+    [
+      817,
+      241
+    ],
+    [
+      185,
+      873
+    ]
+  ],
+  "per_class": [
+    {
+      "label": 0,
+      "precision": 0.8153692614770459,
+      "recall": 0.7722117202268431,
+      "f1": 0.7932038834951457,
+      "support": 1058
+    },
+    {
+      "label": 1,
+      "precision": 0.7836624775583483,
+      "recall": 0.8251417769376181,
+      "f1": 0.8038674033149171,
+      "support": 1058
+    }
+  ],
+  "predictions_path": "results/smoke/raw/predictions/smoke_bank-marketing_catboost_full_s0.csv"
+}

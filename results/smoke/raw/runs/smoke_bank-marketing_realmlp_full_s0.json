@@ -1,0 +1,55 @@
+{
+  "experiment_id": "smoke/bank-marketing/realmlp/full/s0",
+  "timestamp": "2026-12-09T17:08:50",
+  "config": "smoke",
+  "config_hash": "8e8f18deca8e",
+  "git_commit": "1573998",
+  "dataset": "bank-marketing",
+  "model": "realmlp",
+  "variant": "full",
+  "seed": 0,
+  "status": "ok",
+  "error": "",
+  "task": "classification",
+  "data_sha256": "2a6d7032a5e03e84",
+  "n_train": 6346,
+  "n_val": 2116,
+  "n_test": 2116,
+  "n_features": 7,
+  "n_classes": 2,
+  "train_time_s": 9.391,
+  "cpu_time_s": 43.062,
+  "cpu_util_pct": 458.5,
+  "peak_memory_mb": 476.0,
+  "accuracy": 0.7821361058601134,
+  "macro_f1": 0.782130218087322,
+  "cross_entropy": 0.4670303687962896,
+  "predict_time_s": 0.891,
+  "confusion_matrix": [
+    [
+      822,
+      236
+    ],
+    [
+      225,
+      833
+    ]
+  ],
+  "per_class": [
+    {
+      "label": 0,
+      "precision": 0.7851002865329513,
+      "recall": 0.776937618147448,
+      "f1": 0.7809976247030879,
+      "support": 1058
+    },
+    {
+      "label": 1,
+      "precision": 0.7792329279700655,
+      "recall": 0.7873345935727788,
+      "f1": 0.7832628114715561,
+      "support": 1058
+    }
+  ],
+  "predictions_path": "results/smoke/raw/predictions/smoke_bank-marketing_realmlp_full_s0.csv"
+}
