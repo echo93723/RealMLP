@@ -93,9 +93,9 @@ def read_arff(path: Path) -> pd.DataFrame:
     for column in frame.columns:
         if frame[column].dtype == object:
             frame[column] = frame[column].map(
-                lambda value: value.decode("utf-8")
-                if isinstance(value, bytes)
-                else value
+                lambda value: (
+                    value.decode("utf-8") if isinstance(value, bytes) else value
+                )
             )
             frame[column] = frame[column].replace(MISSING_MARKER, np.nan)
     return frame
