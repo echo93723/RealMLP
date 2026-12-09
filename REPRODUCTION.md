@@ -61,22 +61,32 @@ python -m realmlp_repro.cli train --config configs/default.yaml
 
 # 3. 汇总与出图
 python -m realmlp_repro.cli summary --runs results/raw/runs.csv --out results/summary
-python scripts/make_figures.py
+python scripts/make_figures.py          # 主结果图 2 张
+python scripts/make_method_figure.py    # 方法流程图
+
+# 4. 组件消融（E4-b，18 次）与消融图
+python -m realmlp_repro.cli ablation --config configs/ablation.yaml --keep-going
+python scripts/make_ablation.py
+
+# 5. 报告用表（含最好值标记）
+python scripts/make_report_tables.py
 ```
 
 ## 6. 与原文的差异（摘要）
 
-完整表见 `docs/differences.md`。最关键的三条：
+完整表见 `docs/differences.md`。最关键的四条：
 
 1. 只覆盖 **2 个数据集**（原文 Grinsztajn 基准 46 个），因此不宣称复现"平均排名"。
 2. 报时为**本机 CPU 相对比较**，不与原文绝对秒数对比。
 3. 消融为**逐项移除**，非 Figure 1(c) 的累积消融。
+4. 计时前对每个 `(数据集, 模型)` 组合的**首条**做 1 epoch 预热并丢弃，避免进程首条
+   线程池未铺开导致计时偏大（详见 `docs/experiment_log.md` 的 E2-1 异常③）。
 
 ## 7. 当前状态
 
 | 阶段 | 状态 |
 |---|---|
-| G1 选题 | 材料已备（`docs/G1_选题审批表.md`），待教师审批 |
-| G2 环境与冒烟 | 进行中 |
-| G3 证据 | 未开始 |
-| G4 交付 | 未开始 |
+| G1 选题 | ✅ 14/14（`docs/G1_选题审批表.md`） |
+| G2 环境与冒烟 | ✅ E0 冒烟 + 环境表 `docs/environment.md` |
+| G3 证据 | ✅ 主方法 + 3 基线 × 2 数据集 × 10 划分 = 80 次；消融 18 次；差异表与七阶段诊断齐备 |
+| G4 交付 | ⏳ 报告正文（本人撰写）、`v1.0.0` 标签 |
