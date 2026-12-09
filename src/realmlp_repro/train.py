@@ -68,6 +68,46 @@ def _fit(estimator: Any, x_train: Any, y_train: Any, x_val: Any, y_val: Any) -> 
         estimator.fit(x_train, y_train)
 
 
+_WARMED: set[tuple[str, str]] = set()
+
+
+def _warmup(
+    key: tuple[str, str],
+    model_name: str,
+    task: str,
+    seed: int,
+    train_spec: Any,
+    splits: Any,
+) -> bool:
+    """Burn one throwaway epoch so the first timed fit is not a cold start.
+
+    On Windows the first ``fit`` of a fresh process runs with a partially
+    initialised OpenMP pool: ``bank-marketing/realmlp/s0`` took 188 s at
+    197 % CPU utilisation, while the other nine splits took 63-87 s at
+    1100-1340 %.  One untimed epoch triggers the same initialisation; the
+    caller resets the seed afterwards so the timed fit starts from an
+    identical random state.  Only neural models need this - GBDT fits take
+    seconds and show no cold-start effect.
+
+    Returns ``True`` when a warm-up fit actually ran.
+    """
+    if key in _WARMED:
+        return False
+    _WARMED.add(key)
+    warm = build_estimator(
+        model_name, task, seed, train_spec, overrides={"n_epochs": 1}
+    )
+    _fit(
+        warm,
+        splits.x_train.copy(),
+        splits.y_train.copy(),
+        splits.x_val.copy(),
+        splits.y_val.copy(),
+    )
+    del warm
+    return True
+
+
 def _peak_memory_mb() -> float | None:
     """Peak resident memory of this process, when psutil is available.
 
@@ -186,6 +226,16 @@ def run_one(
             n_features=splits.x_train.shape[1],
             n_classes=splits.n_classes,
         )
+
+        if model_name == "realmlp" and _warmup(
+            (dataset_name, model_name),
+            model_name,
+            spec.task,
+            seed,
+            config.train,
+            splits,
+        ):
+            seed_everything(seed)
 
         estimator = build_estimator(
             model_name, spec.task, seed, config.train, overrides=overrides
