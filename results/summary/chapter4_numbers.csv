@@ -1,0 +1,71 @@
+key,section,item,value_text,value_numeric,unit,formula,source,note
+main/bank-marketing/realmlp/error,4.1,bank-marketing（二分类） · RealMLP-TD · 错误率,0.2086 ± 0.0072,0.208648,错误率,mean_{s=0..9}(1 − accuracy_s)；± 为样本标准差 std(ddof=1),results/raw/runs/*.json 字段 accuracy,10 个划分；原始记录逐条可查
+main/bank-marketing/realmlp/time,4.1,bank-marketing（二分类） · RealMLP-TD · 训练耗时,73.73,73.731,s,mean_{s=0..9}(train_time_s_s)，单次 fit() 墙钟,results/raw/runs/*.json 字段 train_time_s,同机同进程；每个组合首条已丢弃 warm-up
+main/bank-marketing/xgb/error,4.1,bank-marketing（二分类） · XGB-TD · 错误率,0.1977 ± 0.0058,0.197732,错误率,mean_{s=0..9}(1 − accuracy_s)；± 为样本标准差 std(ddof=1),results/raw/runs/*.json 字段 accuracy,10 个划分；原始记录逐条可查
+main/bank-marketing/xgb/time,4.1,bank-marketing（二分类） · XGB-TD · 训练耗时,2.05,2.047,s,mean_{s=0..9}(train_time_s_s)，单次 fit() 墙钟,results/raw/runs/*.json 字段 train_time_s,同机同进程；每个组合首条已丢弃 warm-up
+main/bank-marketing/lgbm/error,4.1,bank-marketing（二分类） · LGBM-TD · 错误率,0.1968 ± 0.0052,0.196834,错误率,mean_{s=0..9}(1 − accuracy_s)；± 为样本标准差 std(ddof=1),results/raw/runs/*.json 字段 accuracy,10 个划分；原始记录逐条可查
+main/bank-marketing/lgbm/time,4.1,bank-marketing（二分类） · LGBM-TD · 训练耗时,0.75,0.751,s,mean_{s=0..9}(train_time_s_s)，单次 fit() 墙钟,results/raw/runs/*.json 字段 train_time_s,同机同进程；每个组合首条已丢弃 warm-up
+main/bank-marketing/catboost/error,4.1,bank-marketing（二分类） · CatBoost-TD · 错误率,0.1974 ± 0.0052,0.197401,错误率,mean_{s=0..9}(1 − accuracy_s)；± 为样本标准差 std(ddof=1),results/raw/runs/*.json 字段 accuracy,10 个划分；原始记录逐条可查
+main/bank-marketing/catboost/time,4.1,bank-marketing（二分类） · CatBoost-TD · 训练耗时,1.28,1.28,s,mean_{s=0..9}(train_time_s_s)，单次 fit() 墙钟,results/raw/runs/*.json 字段 train_time_s,同机同进程；每个组合首条已丢弃 warm-up
+main/cpu_act/realmlp/error,4.1,cpu_act（回归） · RealMLP-TD · nRMSE,0.1279 ± 0.0070,0.127852,nRMSE,mean_{s=0..9}(nRMSE_s)；± 为样本标准差 std(ddof=1),results/raw/runs/*.json 字段 nrmse,10 个划分；原始记录逐条可查
+main/cpu_act/realmlp/time,4.1,cpu_act（回归） · RealMLP-TD · 训练耗时,58.81,58.814,s,mean_{s=0..9}(train_time_s_s)，单次 fit() 墙钟,results/raw/runs/*.json 字段 train_time_s,同机同进程；每个组合首条已丢弃 warm-up
+main/cpu_act/xgb/error,4.1,cpu_act（回归） · XGB-TD · nRMSE,0.1321 ± 0.0134,0.132084,nRMSE,mean_{s=0..9}(nRMSE_s)；± 为样本标准差 std(ddof=1),results/raw/runs/*.json 字段 nrmse,10 个划分；原始记录逐条可查
+main/cpu_act/xgb/time,4.1,cpu_act（回归） · XGB-TD · 训练耗时,5.43,5.432,s,mean_{s=0..9}(train_time_s_s)，单次 fit() 墙钟,results/raw/runs/*.json 字段 train_time_s,同机同进程；每个组合首条已丢弃 warm-up
+main/cpu_act/lgbm/error,4.1,cpu_act（回归） · LGBM-TD · nRMSE,0.1330 ± 0.0126,0.132978,nRMSE,mean_{s=0..9}(nRMSE_s)；± 为样本标准差 std(ddof=1),results/raw/runs/*.json 字段 nrmse,10 个划分；原始记录逐条可查
+main/cpu_act/lgbm/time,4.1,cpu_act（回归） · LGBM-TD · 训练耗时,1.90,1.901,s,mean_{s=0..9}(train_time_s_s)，单次 fit() 墙钟,results/raw/runs/*.json 字段 train_time_s,同机同进程；每个组合首条已丢弃 warm-up
+main/cpu_act/catboost/error,4.1,cpu_act（回归） · CatBoost-TD · nRMSE,0.1645 ± 0.0151,0.164452,nRMSE,mean_{s=0..9}(nRMSE_s)；± 为样本标准差 std(ddof=1),results/raw/runs/*.json 字段 nrmse,10 个划分；原始记录逐条可查
+main/cpu_act/catboost/time,4.1,cpu_act（回归） · CatBoost-TD · 训练耗时,8.12,8.123,s,mean_{s=0..9}(train_time_s_s)，单次 fit() 墙钟,results/raw/runs/*.json 字段 train_time_s,同机同进程；每个组合首条已丢弃 warm-up
+gap/bank-marketing/vs-best-gbdt/rel,4.1,bank-marketing（二分类） · LGBM-TD · RealMLP 相对该模型,+6.0 %,6.002,%,100 × (e_RealMLP − e_bestGBDT) / e_bestGBDT,本表 main/*/error 两行相减,绝对差 +0.0118，相当于 RealMLP 标准差的 1.65 倍
+gap/cpu_act/vs-best-gbdt/rel,4.1,cpu_act（回归） · XGB-TD · RealMLP 相对该模型,-3.2 %,-3.204,%,100 × (e_RealMLP − e_bestGBDT) / e_bestGBDT,本表 main/*/error 两行相减,绝对差 -0.0042，相当于 RealMLP 标准差的 0.61 倍
+wins/bank-marketing/xgb,4.3,bank-marketing（二分类） · XGB-TD · RealMLP 逐划分胜场,0 / 10,0,个划分,"count_s(e_RealMLP,s < e_GBDT,s)，同一划分配对比较",本表 main/*/error 的 10 条逐划分记录,共 10 个公共划分；按划分配对，非均值比较
+wins/bank-marketing/lgbm,4.3,bank-marketing（二分类） · LGBM-TD · RealMLP 逐划分胜场,0 / 10,0,个划分,"count_s(e_RealMLP,s < e_GBDT,s)，同一划分配对比较",本表 main/*/error 的 10 条逐划分记录,共 10 个公共划分；按划分配对，非均值比较
+wins/bank-marketing/catboost,4.3,bank-marketing（二分类） · CatBoost-TD · RealMLP 逐划分胜场,0 / 10,0,个划分,"count_s(e_RealMLP,s < e_GBDT,s)，同一划分配对比较",本表 main/*/error 的 10 条逐划分记录,共 10 个公共划分；按划分配对，非均值比较
+wins/cpu_act/xgb,4.3,cpu_act（回归） · XGB-TD · RealMLP 逐划分胜场,4 / 10,4,个划分,"count_s(e_RealMLP,s < e_GBDT,s)，同一划分配对比较",本表 main/*/error 的 10 条逐划分记录,共 10 个公共划分；按划分配对，非均值比较
+wins/cpu_act/lgbm,4.3,cpu_act（回归） · LGBM-TD · RealMLP 逐划分胜场,6 / 10,6,个划分,"count_s(e_RealMLP,s < e_GBDT,s)，同一划分配对比较",本表 main/*/error 的 10 条逐划分记录,共 10 个公共划分；按划分配对，非均值比较
+wins/cpu_act/catboost,4.3,cpu_act（回归） · CatBoost-TD · RealMLP 逐划分胜场,10 / 10,10,个划分,"count_s(e_RealMLP,s < e_GBDT,s)，同一划分配对比较",本表 main/*/error 的 10 条逐划分记录,共 10 个公共划分；按划分配对，非均值比较
+paper/bank-marketing/realmlp/paper,4.2,bank-marketing（二分类） · RealMLP-TD · 原文,0.2154 ± 0.0041,0.215422,错误率,1 − accuracy，原文存 accuracy,results/summary/paper_reference.csv 字段 value_mean（源自 DaRUS datafile 321928）,原文 3 个划分；协议 70/9/21、GPU
+paper/bank-marketing/realmlp/diff,4.2,bank-marketing（二分类） · RealMLP-TD · 绝对差,-0.0068,-0.006773,错误率,e_复现(10 划分) − e_原文(3 划分),本表 main/*/error 减 paper/*/paper,相对差 -3.1 %；两侧划分协议不同，差值含协议差异
+paper/bank-marketing/xgb/paper,4.2,bank-marketing（二分类） · XGB-TD · 原文,0.1982 ± 0.0042,0.19817,错误率,1 − accuracy，原文存 accuracy,results/summary/paper_reference.csv 字段 value_mean（源自 DaRUS datafile 321928）,原文 3 个划分；协议 70/9/21、GPU
+paper/bank-marketing/xgb/diff,4.2,bank-marketing（二分类） · XGB-TD · 绝对差,-0.0004,-0.000438,错误率,e_复现(10 划分) − e_原文(3 划分),本表 main/*/error 减 paper/*/paper,相对差 -0.2 %；两侧划分协议不同，差值含协议差异
+paper/bank-marketing/lgbm/paper,4.2,bank-marketing（二分类） · LGBM-TD · 原文,0.1970 ± 0.0039,0.19697,错误率,1 − accuracy，原文存 accuracy,results/summary/paper_reference.csv 字段 value_mean（源自 DaRUS datafile 321928）,原文 3 个划分；协议 70/9/21、GPU
+paper/bank-marketing/lgbm/diff,4.2,bank-marketing（二分类） · LGBM-TD · 绝对差,-0.0001,-0.000136,错误率,e_复现(10 划分) − e_原文(3 划分),本表 main/*/error 减 paper/*/paper,相对差 -0.1 %；两侧划分协议不同，差值含协议差异
+paper/bank-marketing/catboost/paper,4.2,bank-marketing（二分类） · CatBoost-TD · 原文,0.1973 ± 0.0065,0.19727,错误率,1 − accuracy，原文存 accuracy,results/summary/paper_reference.csv 字段 value_mean（源自 DaRUS datafile 321928）,原文 3 个划分；协议 70/9/21、GPU
+paper/bank-marketing/catboost/diff,4.2,bank-marketing（二分类） · CatBoost-TD · 绝对差,+0.0001,0.000131,错误率,e_复现(10 划分) − e_原文(3 划分),本表 main/*/error 减 paper/*/paper,相对差 +0.1 %；两侧划分协议不同，差值含协议差异
+paper/bank-marketing/lgbm/rank-repro,4.2,bank-marketing（二分类） · LGBM-TD · 复现排名,1,1,名次,按 e_复现 升序排名,本表 main/*/error 排序,共 4 个模型，1 为最优
+paper/bank-marketing/lgbm/rank-paper,4.2,bank-marketing（二分类） · LGBM-TD · 原文排名,1,1,名次,按 e_原文 升序排名,results/summary/paper_reference.csv 排序,共 4 个模型；与复现排名相同记 1 次一致
+paper/bank-marketing/catboost/rank-repro,4.2,bank-marketing（二分类） · CatBoost-TD · 复现排名,2,2,名次,按 e_复现 升序排名,本表 main/*/error 排序,共 4 个模型，1 为最优
+paper/bank-marketing/catboost/rank-paper,4.2,bank-marketing（二分类） · CatBoost-TD · 原文排名,2,2,名次,按 e_原文 升序排名,results/summary/paper_reference.csv 排序,共 4 个模型；与复现排名相同记 1 次一致
+paper/bank-marketing/xgb/rank-repro,4.2,bank-marketing（二分类） · XGB-TD · 复现排名,3,3,名次,按 e_复现 升序排名,本表 main/*/error 排序,共 4 个模型，1 为最优
+paper/bank-marketing/xgb/rank-paper,4.2,bank-marketing（二分类） · XGB-TD · 原文排名,3,3,名次,按 e_原文 升序排名,results/summary/paper_reference.csv 排序,共 4 个模型；与复现排名相同记 1 次一致
+paper/bank-marketing/realmlp/rank-repro,4.2,bank-marketing（二分类） · RealMLP-TD · 复现排名,4,4,名次,按 e_复现 升序排名,本表 main/*/error 排序,共 4 个模型，1 为最优
+paper/bank-marketing/realmlp/rank-paper,4.2,bank-marketing（二分类） · RealMLP-TD · 原文排名,4,4,名次,按 e_原文 升序排名,results/summary/paper_reference.csv 排序,共 4 个模型；与复现排名相同记 1 次一致
+paper/cpu_act/realmlp/paper,4.2,cpu_act（回归） · RealMLP-TD · 原文,0.1273 ± 0.0006,0.12728,nRMSE,√(1 − R²)，原文存 R²,results/summary/paper_reference.csv 字段 value_mean（源自 DaRUS datafile 321928）,原文 3 个划分；协议 70/9/21、GPU
+paper/cpu_act/realmlp/diff,4.2,cpu_act（回归） · RealMLP-TD · 绝对差,+0.0006,0.000572,nRMSE,e_复现(10 划分) − e_原文(3 划分),本表 main/*/error 减 paper/*/paper,相对差 +0.4 %；两侧划分协议不同，差值含协议差异
+paper/cpu_act/xgb/paper,4.2,cpu_act（回归） · XGB-TD · 原文,0.1413 ± 0.0164,0.141308,nRMSE,√(1 − R²)，原文存 R²,results/summary/paper_reference.csv 字段 value_mean（源自 DaRUS datafile 321928）,原文 3 个划分；协议 70/9/21、GPU
+paper/cpu_act/xgb/diff,4.2,cpu_act（回归） · XGB-TD · 绝对差,-0.0092,-0.009224,nRMSE,e_复现(10 划分) − e_原文(3 划分),本表 main/*/error 减 paper/*/paper,相对差 -6.5 %；两侧划分协议不同，差值含协议差异
+paper/cpu_act/lgbm/paper,4.2,cpu_act（回归） · LGBM-TD · 原文,0.1213 ± 0.0031,0.121305,nRMSE,√(1 − R²)，原文存 R²,results/summary/paper_reference.csv 字段 value_mean（源自 DaRUS datafile 321928）,原文 3 个划分；协议 70/9/21、GPU
+paper/cpu_act/lgbm/diff,4.2,cpu_act（回归） · LGBM-TD · 绝对差,+0.0117,0.011673,nRMSE,e_复现(10 划分) − e_原文(3 划分),本表 main/*/error 减 paper/*/paper,相对差 +9.6 %；两侧划分协议不同，差值含协议差异
+paper/cpu_act/catboost/paper,4.2,cpu_act（回归） · CatBoost-TD · 原文,0.1701 ± 0.0115,0.170094,nRMSE,√(1 − R²)，原文存 R²,results/summary/paper_reference.csv 字段 value_mean（源自 DaRUS datafile 321928）,原文 3 个划分；协议 70/9/21、GPU
+paper/cpu_act/catboost/diff,4.2,cpu_act（回归） · CatBoost-TD · 绝对差,-0.0056,-0.005642,nRMSE,e_复现(10 划分) − e_原文(3 划分),本表 main/*/error 减 paper/*/paper,相对差 -3.3 %；两侧划分协议不同，差值含协议差异
+paper/cpu_act/realmlp/rank-repro,4.2,cpu_act（回归） · RealMLP-TD · 复现排名,1,1,名次,按 e_复现 升序排名,本表 main/*/error 排序,共 4 个模型，1 为最优
+paper/cpu_act/realmlp/rank-paper,4.2,cpu_act（回归） · RealMLP-TD · 原文排名,2,2,名次,按 e_原文 升序排名,results/summary/paper_reference.csv 排序,共 4 个模型；与复现排名相同记 1 次一致
+paper/cpu_act/xgb/rank-repro,4.2,cpu_act（回归） · XGB-TD · 复现排名,2,2,名次,按 e_复现 升序排名,本表 main/*/error 排序,共 4 个模型，1 为最优
+paper/cpu_act/xgb/rank-paper,4.2,cpu_act（回归） · XGB-TD · 原文排名,3,3,名次,按 e_原文 升序排名,results/summary/paper_reference.csv 排序,共 4 个模型；与复现排名相同记 1 次一致
+paper/cpu_act/lgbm/rank-repro,4.2,cpu_act（回归） · LGBM-TD · 复现排名,3,3,名次,按 e_复现 升序排名,本表 main/*/error 排序,共 4 个模型，1 为最优
+paper/cpu_act/lgbm/rank-paper,4.2,cpu_act（回归） · LGBM-TD · 原文排名,1,1,名次,按 e_原文 升序排名,results/summary/paper_reference.csv 排序,共 4 个模型；与复现排名相同记 1 次一致
+paper/cpu_act/catboost/rank-repro,4.2,cpu_act（回归） · CatBoost-TD · 复现排名,4,4,名次,按 e_复现 升序排名,本表 main/*/error 排序,共 4 个模型，1 为最优
+paper/cpu_act/catboost/rank-paper,4.2,cpu_act（回归） · CatBoost-TD · 原文排名,4,4,名次,按 e_原文 升序排名,results/summary/paper_reference.csv 排序,共 4 个模型；与复现排名相同记 1 次一致
+speed/bank-marketing/xgb,4.4,bank-marketing（二分类） · XGB-TD · RealMLP 慢多少倍,36.0×,36.01,倍,t_RealMLP / t_GBDT（同一台机器、同一进程口径）,本表 main/*/time 两行相除,仅同机比值可比，绝对秒数不可与原文比较
+speed/bank-marketing/lgbm,4.4,bank-marketing（二分类） · LGBM-TD · RealMLP 慢多少倍,98.2×,98.2,倍,t_RealMLP / t_GBDT（同一台机器、同一进程口径）,本表 main/*/time 两行相除,仅同机比值可比，绝对秒数不可与原文比较
+speed/bank-marketing/catboost,4.4,bank-marketing（二分类） · CatBoost-TD · RealMLP 慢多少倍,57.6×,57.58,倍,t_RealMLP / t_GBDT（同一台机器、同一进程口径）,本表 main/*/time 两行相除,仅同机比值可比，绝对秒数不可与原文比较
+speed/cpu_act/xgb,4.4,cpu_act（回归） · XGB-TD · RealMLP 慢多少倍,10.8×,10.83,倍,t_RealMLP / t_GBDT（同一台机器、同一进程口径）,本表 main/*/time 两行相除,仅同机比值可比，绝对秒数不可与原文比较
+speed/cpu_act/lgbm,4.4,cpu_act（回归） · LGBM-TD · RealMLP 慢多少倍,30.9×,30.94,倍,t_RealMLP / t_GBDT（同一台机器、同一进程口径）,本表 main/*/time 两行相除,仅同机比值可比，绝对秒数不可与原文比较
+speed/cpu_act/catboost,4.4,cpu_act（回归） · CatBoost-TD · RealMLP 慢多少倍,7.2×,7.24,倍,t_RealMLP / t_GBDT（同一台机器、同一进程口径）,本表 main/*/time 两行相除,仅同机比值可比，绝对秒数不可与原文比较
+sgm/realmlp/classification,4.5,错误率 · RealMLP-TD · SGM₀.₀₁,0.2086,0.208648,错误率,exp(mean(ln(e + 0.01))) − 0.01,results/summary/sgm_table.csv 字段 sgm_error,n_datasets = 1：本项目每个任务只有 1 个数据集，SGM 退化为该数据集误差本身，不可当作基准级聚合值
+sgm/xgb/classification,4.5,错误率 · XGB-TD · SGM₀.₀₁,0.1977,0.197732,错误率,exp(mean(ln(e + 0.01))) − 0.01,results/summary/sgm_table.csv 字段 sgm_error,n_datasets = 1：本项目每个任务只有 1 个数据集，SGM 退化为该数据集误差本身，不可当作基准级聚合值
+sgm/lgbm/classification,4.5,错误率 · LGBM-TD · SGM₀.₀₁,0.1968,0.196834,错误率,exp(mean(ln(e + 0.01))) − 0.01,results/summary/sgm_table.csv 字段 sgm_error,n_datasets = 1：本项目每个任务只有 1 个数据集，SGM 退化为该数据集误差本身，不可当作基准级聚合值
+sgm/catboost/classification,4.5,错误率 · CatBoost-TD · SGM₀.₀₁,0.1974,0.197401,错误率,exp(mean(ln(e + 0.01))) − 0.01,results/summary/sgm_table.csv 字段 sgm_error,n_datasets = 1：本项目每个任务只有 1 个数据集，SGM 退化为该数据集误差本身，不可当作基准级聚合值
+sgm/realmlp/regression,4.5,nRMSE · RealMLP-TD · SGM₀.₀₁,0.1279,0.127852,nRMSE,exp(mean(ln(e + 0.01))) − 0.01,results/summary/sgm_table.csv 字段 sgm_error,n_datasets = 1：本项目每个任务只有 1 个数据集，SGM 退化为该数据集误差本身，不可当作基准级聚合值
+sgm/xgb/regression,4.5,nRMSE · XGB-TD · SGM₀.₀₁,0.1321,0.132084,nRMSE,exp(mean(ln(e + 0.01))) − 0.01,results/summary/sgm_table.csv 字段 sgm_error,n_datasets = 1：本项目每个任务只有 1 个数据集，SGM 退化为该数据集误差本身，不可当作基准级聚合值
+sgm/lgbm/regression,4.5,nRMSE · LGBM-TD · SGM₀.₀₁,0.1330,0.132978,nRMSE,exp(mean(ln(e + 0.01))) − 0.01,results/summary/sgm_table.csv 字段 sgm_error,n_datasets = 1：本项目每个任务只有 1 个数据集，SGM 退化为该数据集误差本身，不可当作基准级聚合值
+sgm/catboost/regression,4.5,nRMSE · CatBoost-TD · SGM₀.₀₁,0.1645,0.164452,nRMSE,exp(mean(ln(e + 0.01))) − 0.01,results/summary/sgm_table.csv 字段 sgm_error,n_datasets = 1：本项目每个任务只有 1 个数据集，SGM 退化为该数据集误差本身，不可当作基准级聚合值
