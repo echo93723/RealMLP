@@ -149,9 +149,9 @@ def confidence_bins(
     records: list[dict[str, object]],
 ) -> list[dict[str, object]]:
     """Error rate inside each confidence bin, averaged over splits."""
-    grouped: dict[
-        tuple[str, str], list[tuple[np.ndarray, np.ndarray, np.ndarray]]
-    ] = defaultdict(list)
+    grouped: dict[tuple[str, str], list[tuple[np.ndarray, np.ndarray, np.ndarray]]] = (
+        defaultdict(list)
+    )
     for record in records:
         if record["task"] != "classification":
             continue
@@ -194,8 +194,8 @@ def confidence_bins(
 
 def target_bins(records: list[dict[str, object]]) -> list[dict[str, object]]:
     """RMSE inside each quintile of the true target, averaged over splits."""
-    grouped: dict[tuple[str, str], list[tuple[np.ndarray, np.ndarray]]] = (
-        defaultdict(list)
+    grouped: dict[tuple[str, str], list[tuple[np.ndarray, np.ndarray]]] = defaultdict(
+        list
     )
     for record in records:
         if record["task"] != "regression":
@@ -265,7 +265,7 @@ def write_csv(
 ) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=field_order)
+        writer = csv.DictWriter(handle, fieldnames=field_order, lineterminator="\n")
         writer.writeheader()
         for row in rows:
             writer.writerow({key: row.get(key, "") for key in field_order})
@@ -369,10 +369,7 @@ def render_markdown(
                     f"{fmt(float(row['recall_mean']))} ± "
                     f"{fmt(float(row['recall_std']))}"
                 )
-                f1 = (
-                    f"{fmt(float(row['f1_mean']))} ± "
-                    f"{fmt(float(row['f1_std']))}"
-                )
+                f1 = f"{fmt(float(row['f1_mean']))} ± {fmt(float(row['f1_std']))}"
                 lines.append(
                     f"| {MODEL_LABEL.get(model, model)} | {label} | "
                     f"{int(row['support'])} | {precision} | {recall} | {f1} |"
@@ -392,9 +389,7 @@ def render_markdown(
         bins = sorted({(float(row["bin_low"]), float(row["bin_high"])) for row in rows})
         lines.append(f"**{dataset}**")
         lines.append("")
-        bin_labels = " | ".join(
-            f"[{low:.1f}, {high:.1f})" for low, high in bins
-        )
+        bin_labels = " | ".join(f"[{low:.1f}, {high:.1f})" for low, high in bins)
         lines.append(f"| 模型 | {bin_labels} |")
         lines.append("|" + "---|" * (len(bins) + 1))
         for model in MODEL_ORDER:
@@ -715,7 +710,9 @@ def main() -> None:
     )
 
     markdown = render_markdown(per_class, confusion, confidence, targets, residuals)
-    (args.summary_dir / "error_analysis.md").write_text(markdown, encoding="utf-8")
+    (args.summary_dir / "error_analysis.md").write_text(
+        markdown, encoding="utf-8", newline="\n"
+    )
 
     plot_confusion(confusion, args.figure_dir / "confusion_matrices.png")
     plot_error_by_bin(confidence, targets, args.figure_dir / "error_by_bin.png")

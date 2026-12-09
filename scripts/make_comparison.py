@@ -152,7 +152,7 @@ def main() -> None:
 
     target_csv = summary / "paper_vs_repro.csv"
     with target_csv.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=COLUMNS)
+        writer = csv.DictWriter(handle, fieldnames=COLUMNS, lineterminator="\n")
         writer.writeheader()
         for row in comparison:
             writer.writerow({key: row.get(key, "") for key in COLUMNS})
@@ -238,7 +238,7 @@ def main() -> None:
     lines.append("")
 
     target_md = summary / "paper_vs_repro.md"
-    target_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    target_md.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
     for row in comparison:
         print(
