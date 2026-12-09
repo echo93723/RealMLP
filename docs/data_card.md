@@ -40,6 +40,30 @@
 - 分类任务在划分时按标签分层，回归任务不分层。
 - 划分由 `SplitSpec` + 种子唯一确定，任何人可用同一命令复现同一划分。
 
+### 4.1 划分索引的位置（固定索引，不靠重算）
+
+指导书 4.4 要求"划分固定索引位置"。因此**每个划分的行号都已落盘**，不是"同一种子重新算一遍"：
+
+| 项 | 内容 |
+|---|---|
+| 生成命令 | `python -m realmlp_repro.cli splits --config configs/default.yaml` |
+| 存放目录 | `data/splits/` |
+| 文件命名 | `<数据集>_s<种子>.csv`，共 **20 个**（2 数据集 × 10 种子） |
+| 列定义 | `row_index`（清洗后表格的行号，0 起）、`split`（`train` / `val` / `test`） |
+| 覆盖性校验 | 每个文件的行号恰为 `0..n-1` 各出现一次，无重复、无遗漏 |
+
+实测规模（2026-12-09，`configs/default.yaml`）：
+
+| 数据集 | 总行数 | train | val | test |
+|---|---|---|---|---|
+| bank-marketing | 10578 | 6346 | 2116 | 2116 |
+| cpu_act | 8192 | 4914 | 1639 | 1639 |
+
+这样即便将来 `scikit-learn` 升级改变了 `train_test_split` 的内部实现，本报告的划分依然可被第三方
+逐行核对：把 CSV 的 `row_index` 与原始数据对齐即可。单元测试
+`test_save_split_indices_matches_the_frames_it_came_from` 与
+`test_save_split_indices_writes_every_row_exactly_once` 保证落盘内容与内存中的划分一致。
+
 ## 5. 预处理
 
 | 步骤 | 规则 | 依据 |

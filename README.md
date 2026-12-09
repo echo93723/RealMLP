@@ -58,11 +58,17 @@ python -m pip install -e ".[dev]"
 ## 数据准备
 
 ```bash
+# 1) 下载并解析为 CSV（data/raw/，不入库）
 python -m realmlp_repro.cli download --config configs/default.yaml
+
+# 2) 落盘 10 个划分的行号索引（data/splits/，入库，供第三方逐行核对）
+python -m realmlp_repro.cli splits --config configs/default.yaml
 ```
 
-- 预计耗时：首次约 1–3 分钟（视网络），之后命中 `data/raw/*.csv` 缓存为秒级。
-- 输出：`data/raw/bank-marketing.csv`、`data/raw/cpu_act.csv`（不入库）。
+- 下载预计耗时：首次约 1–3 分钟（视网络），之后命中 `data/raw/*.csv` 缓存为秒级。
+- 下载输出：`data/raw/bank-marketing.csv`、`data/raw/cpu_act.csv`（不入库）。
+- 划分索引输出：`data/splits/<数据集>_s<种子>.csv`，共 20 个文件，列 `row_index,split`。
+  这是指导书 4.4"划分固定索引位置"的落地物，**必须入库**。
 - 若网络不可用，可手动从 OpenML 下载同版本数据放入 `data/raw/`。
 
 ## 快速开始（冒烟测试）
@@ -72,7 +78,8 @@ python -m realmlp_repro.cli smoke --config configs/smoke.yaml
 ```
 
 - 预计耗时：约 1–3 分钟（4 个 epoch、单数据集、单划分）。
-- 预期输出：打印 JSON 记录，末尾 `Smoke test PASSED`；结果写入 `results/raw/runs.csv`。
+- 预期输出：打印 JSON 记录，末尾 `Smoke test PASSED`。
+- 结果写入 `results/smoke/`（**独立目录**，不会与正式实验的 `results/raw/` 混淆）。
 
 ## 训练
 
