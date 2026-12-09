@@ -1,0 +1,9 @@
+config,model,variant,task,sgm_error,n_datasets
+realmlp-grinsztajn-10splits,lgbm,full,classification,0.196834,1
+realmlp-grinsztajn-10splits,catboost,full,classification,0.197401,1
+realmlp-grinsztajn-10splits,xgb,full,classification,0.197732,1
+realmlp-grinsztajn-10splits,realmlp,full,classification,0.208648,1
+realmlp-grinsztajn-10splits,realmlp,full,regression,0.127852,1
+realmlp-grinsztajn-10splits,xgb,full,regression,0.132084,1
+realmlp-grinsztajn-10splits,lgbm,full,regression,0.132978,1
+realmlp-grinsztajn-10splits,catboost,full,regression,0.164452,1

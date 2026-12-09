@@ -1,0 +1,163 @@
+2026-12-09 19:10:19,121 | INFO    | Run ablation/bank-marketing/realmlp/full/s0
+2026-12-09 19:10:22,778 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 19:10:22,782 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 19:10:22,815 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+2026-12-09 19:10:23,950 | INFO    | Building RealMLP_TD_Classifier with {'device': 'cpu', 'random_state': 0, 'n_epochs': 1, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 19:10:24,578 | INFO    | Building RealMLP_TD_Classifier with {'device': 'cpu', 'random_state': 0, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 19:11:45,986 | INFO    | Finished ablation/bank-marketing/realmlp/full/s0 in 81.4s (train segment 81.3s)
+2026-12-09 19:11:46,109 | INFO    | Run ablation/bank-marketing/realmlp/full/s1
+2026-12-09 19:11:46,110 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 19:11:46,115 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 19:11:46,133 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 19:11:46,133 | INFO    | Building RealMLP_TD_Classifier with {'device': 'cpu', 'random_state': 1, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 19:13:04,817 | INFO    | Finished ablation/bank-marketing/realmlp/full/s1 in 78.7s (train segment 78.6s)
+2026-12-09 19:13:04,933 | INFO    | Run ablation/bank-marketing/realmlp/full/s2
+2026-12-09 19:13:04,935 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 19:13:04,941 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 19:13:04,970 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 19:13:04,971 | INFO    | Building RealMLP_TD_Classifier with {'device': 'cpu', 'random_state': 2, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 19:14:23,317 | INFO    | Finished ablation/bank-marketing/realmlp/full/s2 in 78.3s (train segment 78.3s)
+2026-12-09 19:14:23,425 | INFO    | Run ablation/bank-marketing/realmlp/no_num_emb/s0
+2026-12-09 19:14:23,426 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 19:14:23,432 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 19:14:23,464 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 19:14:23,464 | INFO    | Building RealMLP_TD_Classifier with {'device': 'cpu', 'random_state': 0, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0, 'num_emb_type': 'none'}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 19:15:32,099 | INFO    | Finished ablation/bank-marketing/realmlp/no_num_emb/s0 in 68.6s (train segment 68.5s)
+2026-12-09 19:15:32,208 | INFO    | Run ablation/bank-marketing/realmlp/no_num_emb/s1
+2026-12-09 19:15:32,209 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 19:15:32,212 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 19:15:32,231 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 19:15:32,232 | INFO    | Building RealMLP_TD_Classifier with {'device': 'cpu', 'random_state': 1, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0, 'num_emb_type': 'none'}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 19:16:28,165 | INFO    | Finished ablation/bank-marketing/realmlp/no_num_emb/s1 in 55.9s (train segment 55.8s)
+2026-12-09 19:16:28,275 | INFO    | Run ablation/bank-marketing/realmlp/no_num_emb/s2
+2026-12-09 19:16:28,276 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 19:16:28,280 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 19:16:28,296 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 19:16:28,297 | INFO    | Building RealMLP_TD_Classifier with {'device': 'cpu', 'random_state': 2, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0, 'num_emb_type': 'none'}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 19:17:23,380 | INFO    | Finished ablation/bank-marketing/realmlp/no_num_emb/s2 in 55.1s (train segment 55.0s)
+2026-12-09 19:17:23,471 | INFO    | Run ablation/bank-marketing/realmlp/no_scale_layer/s0
+2026-12-09 19:17:23,472 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 19:17:23,476 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 19:17:23,504 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 19:17:23,505 | INFO    | Building RealMLP_TD_Classifier with {'device': 'cpu', 'random_state': 0, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0, 'add_front_scale': False}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 19:18:26,324 | INFO    | Finished ablation/bank-marketing/realmlp/no_scale_layer/s0 in 62.8s (train segment 62.7s)
+2026-12-09 19:18:26,454 | INFO    | Run ablation/bank-marketing/realmlp/no_scale_layer/s1
+2026-12-09 19:18:26,455 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 19:18:26,462 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 19:18:26,491 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 19:18:26,492 | INFO    | Building RealMLP_TD_Classifier with {'device': 'cpu', 'random_state': 1, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0, 'add_front_scale': False}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 19:19:32,626 | INFO    | Finished ablation/bank-marketing/realmlp/no_scale_layer/s1 in 66.1s (train segment 66.1s)
+2026-12-09 19:19:32,731 | INFO    | Run ablation/bank-marketing/realmlp/no_scale_layer/s2
+2026-12-09 19:19:32,732 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\bank-marketing.csv
+2026-12-09 19:19:32,738 | INFO    | Loaded bank-marketing with shape (10578, 8)
+2026-12-09 19:19:32,767 | INFO    | Split: train=6346 val=2116 test=2116 features=7 categorical=0 classes=2
+2026-12-09 19:19:32,768 | INFO    | Building RealMLP_TD_Classifier with {'device': 'cpu', 'random_state': 2, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0, 'add_front_scale': False}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 19:20:37,105 | INFO    | Finished ablation/bank-marketing/realmlp/no_scale_layer/s2 in 64.3s (train segment 64.3s)
+2026-12-09 19:20:37,232 | INFO    | Run ablation/cpu_act/realmlp/full/s0
+2026-12-09 19:20:37,233 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 19:20:37,244 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 19:20:37,256 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 19:20:37,257 | INFO    | Building RealMLP_TD_Regressor with {'device': 'cpu', 'random_state': 0, 'n_epochs': 1, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytabkit\models\sklearn\sklearn_base.py:283: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:214.)
+  y_ds = DictDataset(tensors={'y': torch.as_tensor(y_tfmd, dtype=torch.float32)},
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 19:20:37,557 | INFO    | Building RealMLP_TD_Regressor with {'device': 'cpu', 'random_state': 0, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 19:21:38,780 | INFO    | Finished ablation/cpu_act/realmlp/full/s0 in 61.2s (train segment 61.2s)
+2026-12-09 19:21:38,891 | INFO    | Run ablation/cpu_act/realmlp/full/s1
+2026-12-09 19:21:38,892 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 19:21:38,903 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 19:21:38,914 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 19:21:38,915 | INFO    | Building RealMLP_TD_Regressor with {'device': 'cpu', 'random_state': 1, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 19:22:38,552 | INFO    | Finished ablation/cpu_act/realmlp/full/s1 in 59.6s (train segment 59.6s)
+2026-12-09 19:22:38,654 | INFO    | Run ablation/cpu_act/realmlp/full/s2
+2026-12-09 19:22:38,655 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 19:22:38,665 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 19:22:38,674 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 19:22:38,674 | INFO    | Building RealMLP_TD_Regressor with {'device': 'cpu', 'random_state': 2, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 19:23:35,266 | INFO    | Finished ablation/cpu_act/realmlp/full/s2 in 56.6s (train segment 56.6s)
+2026-12-09 19:23:35,380 | INFO    | Run ablation/cpu_act/realmlp/no_num_emb/s0
+2026-12-09 19:23:35,382 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 19:23:35,394 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 19:23:35,403 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 19:23:35,403 | INFO    | Building RealMLP_TD_Regressor with {'device': 'cpu', 'random_state': 0, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0, 'num_emb_type': 'none'}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 19:24:25,540 | INFO    | Finished ablation/cpu_act/realmlp/no_num_emb/s0 in 50.1s (train segment 50.1s)
+2026-12-09 19:24:25,671 | INFO    | Run ablation/cpu_act/realmlp/no_num_emb/s1
+2026-12-09 19:24:25,672 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 19:24:25,684 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 19:24:25,697 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 19:24:25,697 | INFO    | Building RealMLP_TD_Regressor with {'device': 'cpu', 'random_state': 1, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0, 'num_emb_type': 'none'}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 19:25:15,465 | INFO    | Finished ablation/cpu_act/realmlp/no_num_emb/s1 in 49.8s (train segment 49.7s)
+2026-12-09 19:25:15,591 | INFO    | Run ablation/cpu_act/realmlp/no_num_emb/s2
+2026-12-09 19:25:15,593 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 19:25:15,604 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 19:25:15,616 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 19:25:15,617 | INFO    | Building RealMLP_TD_Regressor with {'device': 'cpu', 'random_state': 2, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0, 'num_emb_type': 'none'}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 19:26:08,671 | INFO    | Finished ablation/cpu_act/realmlp/no_num_emb/s2 in 53.0s (train segment 53.0s)
+2026-12-09 19:26:08,800 | INFO    | Run ablation/cpu_act/realmlp/no_scale_layer/s0
+2026-12-09 19:26:08,801 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 19:26:08,814 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 19:26:08,827 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 19:26:08,828 | INFO    | Building RealMLP_TD_Regressor with {'device': 'cpu', 'random_state': 0, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0, 'add_front_scale': False}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 19:27:08,252 | INFO    | Finished ablation/cpu_act/realmlp/no_scale_layer/s0 in 59.4s (train segment 59.4s)
+2026-12-09 19:27:08,366 | INFO    | Run ablation/cpu_act/realmlp/no_scale_layer/s1
+2026-12-09 19:27:08,368 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 19:27:08,381 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 19:27:08,394 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 19:27:08,394 | INFO    | Building RealMLP_TD_Regressor with {'device': 'cpu', 'random_state': 1, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0, 'add_front_scale': False}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 19:28:05,422 | INFO    | Finished ablation/cpu_act/realmlp/no_scale_layer/s1 in 57.0s (train segment 57.0s)
+2026-12-09 19:28:05,542 | INFO    | Run ablation/cpu_act/realmlp/no_scale_layer/s2
+2026-12-09 19:28:05,543 | INFO    | Loading cached dataset from D:\homework\数据分析课设\realmlp-repro\data\raw\cpu_act.csv
+2026-12-09 19:28:05,554 | INFO    | Loaded cpu_act with shape (8192, 22)
+2026-12-09 19:28:05,566 | INFO    | Split: train=4914 val=1639 test=1639 features=21 categorical=0 classes=None
+2026-12-09 19:28:05,566 | INFO    | Building RealMLP_TD_Regressor with {'device': 'cpu', 'random_state': 2, 'n_epochs': 256, 'batch_size': 256, 'n_threads': 14, 'verbosity': 0, 'add_front_scale': False}
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+D:\homework\数据分析课设\realmlp-repro\.venv\Lib\site-packages\pytorch_lightning\utilities\_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+2026-12-09 19:29:03,518 | INFO    | Finished ablation/cpu_act/realmlp/no_scale_layer/s2 in 57.9s (train segment 57.9s)
+Ablation: 2 datasets x 3 variants x 3 splits = 18 runs
+Done. failures=0

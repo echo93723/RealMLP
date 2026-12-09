@@ -1,0 +1,9 @@
+config,dataset,model,variant,task,error_mean,error_std,train_time_s_mean,n_splits
+realmlp-grinsztajn-10splits,bank-marketing,lgbm,full,classification,0.196834,0.005178,0.751,10
+realmlp-grinsztajn-10splits,bank-marketing,catboost,full,classification,0.197401,0.005187,1.28,10
+realmlp-grinsztajn-10splits,bank-marketing,xgb,full,classification,0.197732,0.005763,2.047,10
+realmlp-grinsztajn-10splits,bank-marketing,realmlp,full,classification,0.208648,0.007178,73.731,10
+realmlp-grinsztajn-10splits,cpu_act,realmlp,full,regression,0.127852,0.006961,58.814,10
+realmlp-grinsztajn-10splits,cpu_act,xgb,full,regression,0.132084,0.013376,5.432,10
+realmlp-grinsztajn-10splits,cpu_act,lgbm,full,regression,0.132978,0.012589,1.901,10
+realmlp-grinsztajn-10splits,cpu_act,catboost,full,regression,0.164452,0.015143,8.123,10
