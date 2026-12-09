@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this reproduction code, please cite both this repository and the original paper."
+title: "realmlp-repro: 复现 Better by Default: Strong Pre-Tuned MLPs and Boosted Trees on Tabular Data"
+abstract: >-
+  课程项目，复现 Holzmüller, Grinsztajn & Steinwart (NeurIPS 2024) 提出的 RealMLP-TD
+  在表格数据上与默认 GBDT 的比较结论。覆盖 bank-marketing 与 cpu_act 两个
+  Grinsztajn 基准数据集，每个 10 个随机 60/20/20 划分，对比 XGB-TD / LGBM-TD /
+  CatBoost-TD，并做效率分析与组件消融。
+authors:
+  - family-names: "区"
+    given-names: "颖欣"
+    affiliation: "课程项目（个人独立完成）"
+    note: "学号 202425330217"
+version: 0.1.0
+date-released: "2026-12-09"
+license: MIT
+repository-code: "https://github.com/echo93723/RealMLP"
+keywords:
+  - tabular data
+  - deep learning
+  - gradient boosting
+  - reproduction
+  - RealMLP
+references:
+  - type: article
+    title: "Better by Default: Strong Pre-Tuned MLPs and Boosted Trees on Tabular Data"
+    authors:
+      - family-names: "Holzmüller"
+        given-names: "David"
+      - family-names: "Grinsztajn"
+        given-names: "Léo"
+      - family-names: "Steinwart"
+        given-names: "Ingo"
+    year: 2024
+    conference:
+      name: "Advances in Neural Information Processing Systems (NeurIPS)"
+    doi: "10.48550/arXiv.2407.04491"
+    url: "https://arxiv.org/abs/2407.04491"
+    notes: "arXiv:2407.04491v3；官方代码 https://github.com/dholzmueller/pytabkit（Apache-2.0）"

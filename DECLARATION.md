@@ -1,5 +1,12 @@
 # 分工与 AI 使用声明（DECLARATION）
 
+| 项目 | 内容 |
+|---|---|
+| 姓名 | 区颖欣 |
+| 学号 | 202425330217 |
+| 项目 | 复现 *Better by Default: Strong Pre-Tuned MLPs and Boosted Trees on Tabular Data* |
+| 组队方式 | 个人独立完成 |
+
 ## 1. 成员贡献矩阵
 
 个人独立完成，无合作成员。所有工作包由本人承担：

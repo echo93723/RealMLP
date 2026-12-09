@@ -1,0 +1,31 @@
+# 运行依赖锁定快照（2026-12-09，Python 3.12.5 / Windows 11）
+#
+# 用途：指导书 9.1 要求提交"环境文件"，规范 4.1 要求"保留锁定文件或经验证的依赖快照"。
+# pyproject.toml 只声明版本区间，本文件是实测通过的精确版本。
+#
+# 安装：
+#   python -m venv .venv
+#   .venv\Scripts\Activate.ps1
+#   python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+#   python -m pip install -r requirements.txt
+#   python -m pip install -e . --no-deps
+#
+# 注意：torch 必须是 CPU 轮子（本机无 NVIDIA GPU）。若直接 pip install torch 会拉取
+# CUDA 版本，多下载约 2 GB 且无法使用。
+
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.9.1
+PyYAML==6.0.4
+torch==2.15.0
+pytabkit==1.8.0
+xgboost==3.4.1
+lightgbm==4.7.0
+catboost==1.2.10
+matplotlib==3.11.2
+
+# 开发依赖
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.6
