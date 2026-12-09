@@ -9,6 +9,13 @@
 - 效率分析图（SGM 误差 vs CPU 训练时间）
 - 课程报告与六张必备表格
 
+### Fixed
+- 产物写出的换行符统一为 LF（#23）。`make_ablation.py`、`make_e5.py`、
+  `make_report_tables.py` 的 CSV/Markdown 与 `realmlp_repro.utils` 的
+  CSV/JSON 此前在 Windows 上按平台默认写成 CRLF，重跑后 `git status` 显示已修改
+  而 `git diff` 为空；现在四个文件的产物与已提交版本逐字节一致，并新增回归测试
+  锁定换行符
+
 ## [0.1.0] - 2026-12-09
 
 链路贯通版本（对应指导书 G2 闸门）。

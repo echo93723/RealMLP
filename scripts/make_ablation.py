@@ -78,7 +78,7 @@ def write_table(table: list[dict[str, object]], target: Path) -> None:
     ]
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for row in table:
             writer.writerow(
