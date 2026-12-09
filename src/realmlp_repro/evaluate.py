@@ -59,8 +59,8 @@ def summarize(runs: pd.DataFrame, out_dir: Path) -> dict[str, Path]:
     ok["error"] = error_column(ok)
 
     rows: list[dict[str, object]] = []
-    for (dataset, model, variant, task), group in ok.groupby(
-        ["dataset", "model", "variant", "task"]
+    for (config, dataset, model, variant, task), group in ok.groupby(
+        ["config", "dataset", "model", "variant", "task"]
     ):
         metrics = METRICS_BY_TASK[task]
         for metric in metrics:
@@ -69,6 +69,7 @@ def summarize(runs: pd.DataFrame, out_dir: Path) -> dict[str, Path]:
                 continue
             rows.append(
                 {
+                    "config": config,
                     "dataset": dataset,
                     "model": model,
                     "variant": variant,
@@ -83,6 +84,7 @@ def summarize(runs: pd.DataFrame, out_dir: Path) -> dict[str, Path]:
             )
         rows.append(
             {
+                "config": config,
                 "dataset": dataset,
                 "model": model,
                 "variant": variant,
@@ -103,12 +105,13 @@ def summarize(runs: pd.DataFrame, out_dir: Path) -> dict[str, Path]:
     summary.to_csv(summary_path, index=False)
 
     main_rows: list[dict[str, object]] = []
-    for (dataset, model, variant, task), group in ok.groupby(
-        ["dataset", "model", "variant", "task"]
+    for (config, dataset, model, variant, task), group in ok.groupby(
+        ["config", "dataset", "model", "variant", "task"]
     ):
         errors = group["error"].dropna()
         main_rows.append(
             {
+                "config": config,
                 "dataset": dataset,
                 "model": model,
                 "variant": variant,
@@ -122,15 +125,16 @@ def summarize(runs: pd.DataFrame, out_dir: Path) -> dict[str, Path]:
             }
         )
     main_table = pd.DataFrame(main_rows).sort_values(
-        ["dataset", "error_mean", "variant"]
+        ["config", "dataset", "error_mean", "variant"]
     )
 
     sgm_rows: list[dict[str, object]] = []
-    for (model, variant, task), group in main_table.groupby(
-        ["model", "variant", "task"]
+    for (config, model, variant, task), group in main_table.groupby(
+        ["config", "model", "variant", "task"]
     ):
         sgm_rows.append(
             {
+                "config": config,
                 "model": model,
                 "variant": variant,
                 "task": task,
@@ -138,7 +142,7 @@ def summarize(runs: pd.DataFrame, out_dir: Path) -> dict[str, Path]:
                 "n_datasets": int(len(group)),
             }
         )
-    sgm_table = pd.DataFrame(sgm_rows).sort_values(["task", "sgm_error"])
+    sgm_table = pd.DataFrame(sgm_rows).sort_values(["config", "task", "sgm_error"])
 
     main_path = out_dir / "main_table.csv"
     main_table.to_csv(main_path, index=False)
