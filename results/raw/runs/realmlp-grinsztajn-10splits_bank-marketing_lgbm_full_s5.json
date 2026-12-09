@@ -1,0 +1,55 @@
+{
+  "experiment_id": "realmlp-grinsztajn-10splits/bank-marketing/lgbm/full/s5",
+  "timestamp": "2026-12-09T18:47:35",
+  "config": "realmlp-grinsztajn-10splits",
+  "config_hash": "1d92fec380b8",
+  "git_commit": "5ddcb93",
+  "dataset": "bank-marketing",
+  "model": "lgbm",
+  "variant": "full",
+  "seed": 5,
+  "status": "ok",
+  "error": "",
+  "task": "classification",
+  "data_sha256": "2a6d7032a5e03e84",
+  "n_train": 6346,
+  "n_val": 2116,
+  "n_test": 2116,
+  "n_features": 7,
+  "n_classes": 2,
+  "train_time_s": 0.996,
+  "cpu_time_s": 12.109,
+  "cpu_util_pct": 1215.8,
+  "peak_memory_mb": 478.0,
+  "accuracy": 0.7996219281663516,
+  "macro_f1": 0.7995961473168814,
+  "cross_entropy": 0.43649917629987844,
+  "predict_time_s": 0.02,
+  "confusion_matrix": [
+    [
+      834,
+      224
+    ],
+    [
+      200,
+      858
+    ]
+  ],
+  "per_class": [
+    {
+      "label": 0,
+      "precision": 0.8065764023210832,
+      "recall": 0.7882797731568998,
+      "f1": 0.7973231357552581,
+      "support": 1058
+    },
+    {
+      "label": 1,
+      "precision": 0.7929759704251387,
+      "recall": 0.8109640831758034,
+      "f1": 0.8018691588785047,
+      "support": 1058
+    }
+  ],
+  "predictions_path": "results/raw/predictions/realmlp-grinsztajn-10splits_bank-marketing_lgbm_full_s5.csv"
+}

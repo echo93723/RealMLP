@@ -1,0 +1,55 @@
+{
+  "experiment_id": "smoke/bank-marketing/xgb/full/s0",
+  "timestamp": "2026-12-09T17:09:19",
+  "config": "smoke",
+  "config_hash": "8e8f18deca8e",
+  "git_commit": "1573998",
+  "dataset": "bank-marketing",
+  "model": "xgb",
+  "variant": "full",
+  "seed": 0,
+  "status": "ok",
+  "error": "",
+  "task": "classification",
+  "data_sha256": "2a6d7032a5e03e84",
+  "n_train": 6346,
+  "n_val": 2116,
+  "n_test": 2116,
+  "n_features": 7,
+  "n_classes": 2,
+  "train_time_s": 12.941,
+  "cpu_time_s": 50.359,
+  "cpu_util_pct": 389.1,
+  "peak_memory_mb": 456.7,
+  "accuracy": 0.8024574669187146,
+  "macro_f1": 0.8024064517570315,
+  "cross_entropy": 0.44659503278504825,
+  "predict_time_s": 0.134,
+  "confusion_matrix": [
+    [
+      832,
+      226
+    ],
+    [
+      192,
+      866
+    ]
+  ],
+  "per_class": [
+    {
+      "label": 0,
+      "precision": 0.8125,
+      "recall": 0.7863894139886578,
+      "f1": 0.7992315081652258,
+      "support": 1058
+    },
+    {
+      "label": 1,
+      "precision": 0.793040293040293,
+      "recall": 0.8185255198487713,
+      "f1": 0.8055813953488373,
+      "support": 1058
+    }
+  ],
+  "predictions_path": "results/smoke/raw/predictions/smoke_bank-marketing_xgb_full_s0.csv"
+}

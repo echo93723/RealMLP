@@ -24,9 +24,8 @@ htmlcov/
 # 注意：results/raw 是复现证据，必须入库；只忽略体积大的缓存与模型权重。
 data/raw/
 data/processed/
-runs/
-outputs/
-artifacts/
+/outputs/
+/artifacts/
 *.pt
 *.pth
 *.ckpt

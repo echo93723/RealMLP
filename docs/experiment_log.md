@@ -57,6 +57,60 @@
 | 异常与处理 | **异常**：笔记本电脑全程由电池供电（`BatteryStatus=1`，电量 82%）并处于节电模式，CPU 被限频；同时系统反复进入新型待机（Modern Standby），`Microsoft-Windows-Kernel-Power` 事件日志显示 16:01:52、16:07:53、16:07:57、16:14:34 多次退出待机，其中 16:14:34 的原因为 `Lid`（合盖）。`time.perf_counter()` 把待机时间计入训练时长，故 s5 的 958.7 s 不代表模型耗时。<br>**判定**：环境问题，非代码缺陷。同一划分下 MLP 慢 1.7–3 倍而树模型几乎不变（XGB 2.7–4.9 s），符合 CPU 降频特征。<br>**处理**：① 终止训练，本批结果不用于任何结论；② 电源设置改为 AC/DC 下待机与休眠超时为 0、合盖不采取任何操作；③ 插电后整批重跑，新结果写入 `results/raw/runs.csv`。<br>**数据处置**：原始 CSV/JSON/日志共 40 条记录、236 KB，按要求删除以免与重跑结果混淆；删除依据与范围记录于本行，汇总数字一律以重跑后的 `results/raw/runs.csv` 为准。 |
 | 产物 | 无（已删除）。本条记录为该次尝试的唯一留痕 |
 
+## E2-1 / E3-1 基线 + 主方法正式矩阵
+
+| 项目 | 内容 |
+|---|---|
+| 编号 | E2-1（基线）/ E3-1（主方法），合并一次运行 |
+| 日期 | 2026-12-09 18:32–19:01 |
+| 目的 | 在统一 60/20/20 协议下复现 4 个方法的误差与耗时：2 数据集 × 4 方法 × 10 划分 = **80 次** |
+| 唯一变化 | 模型（realmlp / xgb / lgbm / catboost） |
+| 命令 | `python -m realmlp_repro.cli train --config configs/default.yaml`；中断后用 `train --dataset cpu_act --model catboost --seed 4 --seed 5 --seed 6 --seed 7 --seed 8 --seed 9` 定向补齐 |
+| 数据与划分 | bank-marketing（10578 × 7，二分类）、cpu_act（8192 × 21，回归），seed 0–9，60/20/20，索引见 `data/splits/` |
+| 关键超参 | RealMLP：3×256、256 epochs、batch 256、lr 0.04、wd 0.02、`num_emb_type=pbld`、`add_front_scale=True`、label smoothing 0.1、β₂ 0.95；GBDT：全部 TD 默认（1000 棵树、验证集早停 patience 300） |
+| 代码版本 | `5ddcb93`；配置指纹 `1d92fec380b8`；数据指纹 `2a6d7032a5e03e84` / `8efe50fb7618` |
+| 结果摘要 | **80 / 80 全部 `status=ok`，无缺失、无重复**。bank-marketing 错误率：LGBM 0.1968 ± 0.0052、CatBoost 0.1974 ± 0.0052、XGB 0.1977 ± 0.0058、RealMLP 0.2086 ± 0.0072。cpu_act nRMSE：RealMLP 0.1279 ± 0.0070、XGB 0.1321 ± 0.0134、LGBM 0.1330 ± 0.0126、CatBoost 0.1645 ± 0.0151 |
+| 异常与处理 | ① `bank-marketing/realmlp/s0` 首跑墙钟 **188.11 s**、CPU 时间 371.4 s、并行度 **197.5%**，其余 9 条为 62.8–86.8 s / 861–1334 s。判定为执行环境异常（进程首条拟合时线程池未铺开），按指导书 4.3 作废该条并删除其 CSV / JSON / 预测文件。<br>② 重跑前在 `train.py` 增加**一次性预热**：每个 `(数据集, 模型)` 组合的首条先跑 1 epoch 并丢弃（不计时），随后 `seed_everything` 重置随机状态。重跑得 **81.36 s / 1010.8 s / 1242.5%**，误差 **0.2150 与首跑完全一致**，证明预热只修正计时、未改变模型。<br>**未做的对照**：没有"同一进程不加预热再跑一次 s0"的 A/B 实验，因此不能断言 188 s 全部由冷启动造成；只能说预热后该变量被排除，结果落在 s1–s9 的 62.8–86.8 s 区间内。此限制不改写、不隐去。<br>③ 训练到 74/80 时后台进程被中断（日志停在 `Building CatBoost_TD_Regressor`），用定向参数补齐 `cpu_act/catboost/s4–s9` 六条，未重跑前 74 条。 |
+| 产物 | `results/raw/runs.csv`（80 条）、`results/raw/runs/*.json`（80 份）、`results/raw/predictions/*.csv`（80 份逐样本预测）、`results/raw/train.log`、`results/summary/{summary,main_table,sgm_table}.csv`、`results/figures/{main_error,time_vs_error}.png` |
+
+> **补登说明**：本条为**运行结束后补登**。原计划启动前登记，实际因后台启动未同步写入。
+> 此处如实记录滞后事实，不修改运行时间与结果。自 E4-b 起改为**启动前**登记。
+
+## E4-a 效率分析
+
+| 项目 | 内容 |
+|---|---|
+| 编号 | E4-a |
+| 日期 | 2026-12-09 19:01 |
+| 目的 | 回答 C3：RealMLP 的收益是否值得其时间与内存代价 |
+| 唯一变化 | 无（**复用** E2/E3 的 `train_time_s`、`cpu_util_pct`、`peak_memory_mb`，0 次新增拟合） |
+| 命令 | `python -m realmlp_repro.cli summary` + `python scripts/make_figures.py`（只重绘，不重训） |
+| 数据与划分 | 同 E2-1 / E3-1 |
+| 关键超参 | 同 E2-1 / E3-1 |
+| 代码版本 | `5ddcb93` |
+| 结果摘要 | 同机、同 14 线程、同计时口径：bank-marketing RealMLP **73.7 s** vs GBDT 0.75–2.05 s（慢 36–98 倍）；cpu_act RealMLP **58.8 s** vs GBDT 1.90–8.12 s（慢 7–31 倍）。三项资源指标齐备：`train_time_s`、`cpu_util_pct`（NN 1098–1343%，GBDT 707–1377%）、`peak_memory_mb`。 |
+| 异常与处理 | 首次绘图有两处可读性缺陷：数字标签压在误差条上、对数横轴刻度出现 `2×10³` 式重叠加。已修正绘图代码并重绘，**数据未改动**。 |
+| 产物 | `results/figures/time_vs_error.png`、`results/figures/main_error.png`、`results/summary/main_table.csv` 的 `train_time_s_mean` 列 |
+
+## E4-b 组件消融
+
+| 项目 | 内容 |
+|---|---|
+| 编号 | E4-b |
+| 日期 | 2026-12-09 19:10–19:28 |
+| 目的 | 回答 C2：PBLD 数值嵌入与对角缩放层**各自**是否必要 |
+| 唯一变化 | 变体（`full` / `no_num_emb`=`num_emb_type: none` / `no_scale_layer`=`add_front_scale: false`），其余全同 |
+| 命令 | `python -m realmlp_repro.cli ablation --keep-going > results/ablation/train.log`；汇总 `python scripts/make_ablation.py` |
+| 数据与划分 | bank-marketing、cpu_act，**seed 0–2**（3 个划分，非 10 个），60/20/20 |
+| 关键超参 | 2 数据集 × 3 变体 × 3 划分 = **18 次**；其余超参与 E3-1 完全相同（256 epochs、batch 256、lr 0.04 等），**未为变体重调学习率** |
+| 代码版本 | `5ddcb93` + 工作区未提交的 warm-up 补丁（该补丁只对每个 `(数据集, 模型)` 首条做 1 epoch 预热，不影响模型参数，见 E2-1 异常③） |
+| 结果摘要 | `full` bank 0.2100 ± 0.0050 / cpu_act 0.1228 ± 0.0062。去 PBLD：bank **0.2075**（−0.0025，0/3 上升）、cpu_act **0.1276**（+0.0048，3/3 上升）。去缩放层：bank **0.2152**（+0.0052，3/3 上升）、cpu_act **0.1202**（−0.0026，0/3 上升） |
+| 异常与处理 | ① 18 条全部 `status=ok`、`failures=0`；`cpu_util_pct` 1211–1376 %，无首条低并行度现象——预热补丁生效。<br>② **交叉校验**：`full` 变体的 6 条与 E3-1 主矩阵 s0–s2 **逐位相同**（0.21503/0.20510/0.20983、0.12895/0.11664/0.12295），证明消融走同一条训练路径，差异只能来自被移除组件。<br>③ **变体生效核验**：`build_estimator` 对三个变体分别产出 `num_emb_type=None/'none'/None`、`add_front_scale=None/None/False`；`None` 表示沿用 TD 默认（`pbld` / `True`），确认不是"空跑"。<br>④ 消融用 **3 个划分而非 10 个**（`experiments.md` 的 E4-b 行即如此设计）：10 划分需约 80 min，而消融只判方向、不做基准级结论，3 个划分足以看出 3/3 一致与否；代价是 n=3，不能做显著性推断（已写入 `claim_evidence_map.md` 措辞约束第 3 条）。 |
+| 产物 | `results/ablation/raw/runs.csv`（18 条）、`results/ablation/raw/runs/*.json`（18 份）、`results/ablation/raw/predictions/*.csv`（18 份）、`results/ablation/train.log`、`results/summary/ablation_table.csv`、`results/figures/ablation_error.png` |
+
+> **补登说明**：本条同样为运行结束后补登（启动 19:10，登记 19:30）。上文"自 E4-b 起改为启动前登记"
+> 的承诺**未做到**，此处保留事实而非修改时间戳。
+
 ## 模板（后续实验照此登记）
 
 | 项目 | 内容 |

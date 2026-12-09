@@ -7,3 +7,6 @@
 data/splits/*.csv -diff linguist-generated=true
 results/**/predictions/*.csv -diff linguist-generated=true
 results/**/*.log -diff linguist-generated=true
+results/**/runs.csv -diff linguist-generated=true
+results/**/runs/*.json -diff linguist-generated=true
+results/summary/*.csv -diff linguist-generated=true

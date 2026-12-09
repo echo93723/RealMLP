@@ -1,0 +1,7 @@
+dataset,variant,n,error_mean,error_std,delta_vs_full,delta_std,n_worse
+bank-marketing,full,3,0.209987,0.004964,0.000000,0.000000,0
+bank-marketing,no_num_emb,3,0.207467,0.006667,-0.002520,0.001789,0
+bank-marketing,no_scale_layer,3,0.215186,0.005909,0.005198,0.002501,3
+cpu_act,full,3,0.122849,0.006155,0.000000,0.000000,0
+cpu_act,no_num_emb,3,0.127608,0.004266,0.004759,0.002587,3
+cpu_act,no_scale_layer,3,0.120227,0.005273,-0.002621,0.002394,0

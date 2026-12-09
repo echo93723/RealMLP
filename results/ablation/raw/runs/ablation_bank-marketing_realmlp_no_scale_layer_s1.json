@@ -1,0 +1,55 @@
+{
+  "experiment_id": "ablation/bank-marketing/realmlp/no_scale_layer/s1",
+  "timestamp": "2026-12-09T19:18:26",
+  "config": "ablation",
+  "config_hash": "e82ee36ce69f",
+  "git_commit": "5ddcb93",
+  "dataset": "bank-marketing",
+  "model": "realmlp",
+  "variant": "no_scale_layer",
+  "seed": 1,
+  "status": "ok",
+  "error": "",
+  "task": "classification",
+  "data_sha256": "2a6d7032a5e03e84",
+  "n_train": 6346,
+  "n_val": 2116,
+  "n_test": 2116,
+  "n_features": 7,
+  "n_classes": 2,
+  "train_time_s": 66.052,
+  "cpu_time_s": 887.594,
+  "cpu_util_pct": 1343.8,
+  "peak_memory_mb": 487.8,
+  "accuracy": 0.7915879017013232,
+  "macro_f1": 0.791587482777574,
+  "cross_entropy": 0.44884025056896837,
+  "predict_time_s": 0.07,
+  "confusion_matrix": [
+    [
+      836,
+      222
+    ],
+    [
+      219,
+      839
+    ]
+  ],
+  "per_class": [
+    {
+      "label": 0,
+      "precision": 0.7924170616113744,
+      "recall": 0.7901701323251418,
+      "f1": 0.791292001893043,
+      "support": 1058
+    },
+    {
+      "label": 1,
+      "precision": 0.7907634307257304,
+      "recall": 0.7930056710775047,
+      "f1": 0.7918829636621048,
+      "support": 1058
+    }
+  ],
+  "predictions_path": "results/ablation/raw/predictions/ablation_bank-marketing_realmlp_no_scale_layer_s1.csv"
+}

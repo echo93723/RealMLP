@@ -1,0 +1,55 @@
+{
+  "experiment_id": "realmlp-grinsztajn-10splits/bank-marketing/catboost/full/s8",
+  "timestamp": "2026-12-09T18:47:51",
+  "config": "realmlp-grinsztajn-10splits",
+  "config_hash": "1d92fec380b8",
+  "git_commit": "5ddcb93",
+  "dataset": "bank-marketing",
+  "model": "catboost",
+  "variant": "full",
+  "seed": 8,
+  "status": "ok",
+  "error": "",
+  "task": "classification",
+  "data_sha256": "2a6d7032a5e03e84",
+  "n_train": 6346,
+  "n_val": 2116,
+  "n_test": 2116,
+  "n_features": 7,
+  "n_classes": 2,
+  "train_time_s": 1.165,
+  "cpu_time_s": 10.328,
+  "cpu_util_pct": 886.5,
+  "peak_memory_mb": 478.0,
+  "accuracy": 0.80765595463138,
+  "macro_f1": 0.8076507565326249,
+  "cross_entropy": 0.4369194354773606,
+  "predict_time_s": 0.008,
+  "confusion_matrix": [
+    [
+      860,
+      198
+    ],
+    [
+      209,
+      849
+    ]
+  ],
+  "per_class": [
+    {
+      "label": 0,
+      "precision": 0.804490177736202,
+      "recall": 0.8128544423440454,
+      "f1": 0.8086506817113306,
+      "support": 1058
+    },
+    {
+      "label": 1,
+      "precision": 0.8108882521489972,
+      "recall": 0.8024574669187146,
+      "f1": 0.8066508313539191,
+      "support": 1058
+    }
+  ],
+  "predictions_path": "results/raw/predictions/realmlp-grinsztajn-10splits_bank-marketing_catboost_full_s8.csv"
+}
