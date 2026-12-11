@@ -53,6 +53,3 @@ REPORT/latex/archive/
 
 # LaTeX 编译中间文件（续）
 REPORT/latex/*.synctex(busy)
-
-# LaTeX 编译中间文件（续）
-REPORT/latex/*.synctex(busy)
