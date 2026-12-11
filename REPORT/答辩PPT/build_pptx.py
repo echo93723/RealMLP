@@ -323,27 +323,6 @@ def header(slide: Slide, section: str, title: str, page: int):
         60, 84, 1100, 46, title, px=34, color=PRIMARY, bold=True, valign="middle"
     )
     slide.rect(60, 136, 1160, 1, fill=LINE)
-    slide.text(
-        60,
-        672,
-        800,
-        24,
-        "数据分析与数据挖掘实践 · RealMLP 复现",
-        px=14,
-        color=FAINT,
-        valign="middle",
-    )
-    slide.text(
-        1130,
-        672,
-        90,
-        24,
-        f"{page:02d} / 10",
-        px=14,
-        color=PRIMARY,
-        align="right",
-        valign="middle",
-    )
 
 
 def card(slide: Slide, x, y, w, h, title, body, title_px=24, body_px=19, fill=PALE):
@@ -426,64 +405,59 @@ def build_slides() -> list[Slide]:
         color=TEXT,
         line_spacing=1.45,
     )
-    s.text(
-        80,
-        640,
-        1120,
-        36,
-        "完整证据见仓库与提交包：代码 / 配置 / 原始结果 / 图表脚本 / 报告",
-        px=18,
-        color=FAINT,
-        valign="middle",
-    )
     slides.append(s)
 
-    # 2 Agenda
+    # 2 Contents
     s = Slide(2)
-    header(s, "指导书 9.4", "按四段结构控制在 5–8 分钟", 2)
-    rows = [
-        ("1–1.5 分钟", "论文问题与核心主张", "为什么值得复现，目标是什么"),
-        ("1–1.5 分钟", "方法与复现范围", "核心模块、保留和缩减了什么"),
-        ("2.5–3 分钟", "主结果与差异", "原文对照、多种子、差异诊断"),
-        ("1–1.5 分钟", "深入分析与局限收获", "新发现、失败经验、下一步"),
+    header(s, "报告结构", "目录", 2)
+    s.rect(60, 152, 360, 488, fill=DARK, radius=True)
+    s.text(88, 200, 304, 70, "目录", px=52, color=WHITE, bold=True, valign="middle")
+    s.text(
+        88, 278, 304, 40, "CONTENTS", px=20, color=LIGHT, font="Arial", valign="middle"
+    )
+    s.rect(88, 340, 56, 2, fill=LIGHT)
+    s.text(
+        88,
+        372,
+        300,
+        210,
+        "研究问题\n实验设计\n结果与差异\n讨论与边界\n可复现性",
+        px=22,
+        color=WHITE,
+        line_spacing=1.65,
+    )
+    contents = [
+        ("01", "研究问题与判据", "从原文主张到可证伪的判定标准"),
+        ("02", "方法与复现边界", "数据划分、默认配置与实验范围"),
+        ("03", "主结果与差异", "分类与回归结果及归档对照"),
+        ("04", "组件作用与局限", "消融发现、失败经验与后续验证"),
+        ("05", "可复现性与问答", "命令配置对应与常见质询"),
     ]
-    for i, (t, name, focus) in enumerate(rows):
-        y = 152 + i * 100
+    for i, (num, name, desc) in enumerate(contents):
+        y = 152 + i * 98
         s.rect(
-            60, y, 1160, 84, fill=PALE if i % 2 == 0 else WHITE, line=LINE, radius=True
+            460, y, 760, 84, fill=PALE if i % 2 == 0 else WHITE, line=LINE, radius=True
         )
-        s.rect(60, y, 140, 84, fill=PRIMARY, radius=True)
+        s.rect(476, y + 12, 60, 60, fill=PRIMARY, radius=True)
         s.text(
+            476,
+            y + 12,
             60,
-            y,
-            140,
-            84,
-            t,
-            px=22,
+            60,
+            num,
+            px=20,
             color=WHITE,
             bold=True,
             align="center",
             valign="middle",
         )
-        s.text(220, y, 420, 84, name, px=24, color=TEXT, bold=True, valign="middle")
-        s.text(660, y, 530, 84, focus, px=20, color=MUTED, valign="middle")
-    s.rect(60, 566, 1160, 74, fill=LIGHT, line=PRIMARY, radius=True)
-    s.text(
-        80,
-        576,
-        1120,
-        54,
-        "另备 9.3 现场检查：关键命令、配置对应、小规模复跑与独立评测；常见提问见后两页。",
-        px=20,
-        color=DARK,
-        bold=True,
-        valign="middle",
-    )
+        s.text(556, y + 8, 640, 36, name, px=24, color=TEXT, bold=True, valign="middle")
+        s.text(556, y + 44, 640, 32, desc, px=18, color=MUTED, valign="middle")
     slides.append(s)
 
     # 3 Question and claim
     s = Slide(3)
-    header(s, "9.4 · 1–1.5 分钟", "论文问题与核心主张", 3)
+    header(s, "研究背景", "研究问题与可证伪判据", 3)
     card(
         s,
         60,
@@ -520,7 +494,7 @@ def build_slides() -> list[Slide]:
 
     # 4 Method and scope
     s = Slide(4)
-    header(s, "9.4 · 1–1.5 分钟", "方法与复现范围：同划分、同预算、不调参", 4)
+    header(s, "方法设计", "实验设计与复现边界", 4)
     s.rect(60, 152, 560, 430, fill=WHITE, line=LINE, radius=True)
     s.image("method_flow.png", 66, 158, 548, 418)
     s.text(
@@ -568,7 +542,7 @@ def build_slides() -> list[Slide]:
 
     # 5 Main results
     s = Slide(5)
-    header(s, "9.4 · 2.5–3 分钟", "主结果：分类落后，回归最低", 5)
+    header(s, "实验结果", "主结果：分类与回归的不同表现", 5)
     s.rect(60, 152, 720, 318, fill=WHITE, line=LINE, radius=True)
     s.image("main_error.png", 66, 158, 708, 306)
     s.table(
@@ -602,7 +576,7 @@ def build_slides() -> list[Slide]:
 
     # 6 Difference diagnosis
     s = Slide(6)
-    header(s, "9.4 · 2.5–3 分钟", "差异诊断：管线等价，但协议与硬件不可混读", 6)
+    header(s, "差异诊断", "与归档结果的差异及来源", 6)
     s.rect(60, 152, 720, 264, fill=WHITE, line=LINE, radius=True)
     s.image("time_vs_error.png", 66, 158, 708, 252)
     s.table(
@@ -636,7 +610,7 @@ def build_slides() -> list[Slide]:
 
     # 7 Analysis and limits
     s = Slide(7)
-    header(s, "9.4 · 1–1.5 分钟", "深入分析与局限：组件作用随任务反转", 7)
+    header(s, "分析与讨论", "组件贡献、局限与后续验证", 7)
     s.rect(60, 152, 720, 296, fill=WHITE, line=LINE, radius=True)
     s.image("ablation_error.png", 66, 158, 708, 284)
     card(
@@ -689,7 +663,7 @@ def build_slides() -> list[Slide]:
 
     # 8 Reproducibility check
     s = Slide(8)
-    header(s, "9.3 可复现性现场检查", "关键命令、配置与结果一一对应", 8)
+    header(s, "可复现性", "命令、配置与独立评测", 8)
     card(
         s,
         60,
@@ -719,7 +693,7 @@ def build_slides() -> list[Slide]:
         370,
         478,
         "小规模复跑与独立评测",
-        "同一数据与模型流程：bank-marketing，data_id 44126，预处理和划分代码不变。\n\n实测 9.391 s；RealMLP 0.7821；三个 GBDT 0.7987 至 0.8025。\n\n独立评测从 runs.csv 重算指标，不复用训练阶段的输出。",
+        "同一数据与模型流程：bank-marketing，data_id 44126，预处理和划分代码不变。\n\n实测约 9.4 秒；RealMLP 0.7821；三个 GBDT 0.7987 至 0.8025。\n\n独立评测从 runs.csv 重算指标，不复用训练阶段的输出。",
         title_px=22,
         body_px=17,
     )
@@ -727,7 +701,7 @@ def build_slides() -> list[Slide]:
 
     # 9 Q&A
     s = Slide(9)
-    header(s, "备份页", "常见提问：先答结论，再指出处", 9)
+    header(s, "答辩问答", "常见质询与证据位置", 9)
     qas = [
         (
             "为什么选这两个数据集？",
