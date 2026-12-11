@@ -13,16 +13,16 @@ ASSETS = os.path.join(BASE, "assets")
 
 PX = 9525  # 1 CSS px at 96 dpi in EMU
 
-PRIMARY = "1E4FA8"
-DARK = "0E3F8C"
-LIGHT = "E8EFF8"
-PALE = "F0F5FC"
-TEXT = "1A2230"
-MUTED = "4A5568"
-FAINT = "8B97A8"
-LINE = "D6DCE5"
+PRIMARY = "6F7F5A"
+DARK = "3C4733"
+LIGHT = "D8D2A7"
+PALE = "F4EED9"
+TEXT = "3C4733"
+MUTED = "6F7F5A"
+FAINT = "6F7F5A"
+LINE = "A9B482"
 WHITE = "FFFFFF"
-WARN = "D9534F"
+WARN = "6F7F5A"
 
 
 def emu(px: float) -> int:
@@ -103,18 +103,18 @@ THEME = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <a:theme xmlns:a="{a}" name="Academic Blue">
   <a:themeElements>
     <a:clrScheme name="Academic">
-      <a:dk1><a:srgbClr val="1A2230"/></a:dk1>
+      <a:dk1><a:srgbClr val="3C4733"/></a:dk1>
       <a:lt1><a:srgbClr val="FFFFFF"/></a:lt1>
-      <a:dk2><a:srgbClr val="4A5568"/></a:dk2>
-      <a:lt2><a:srgbClr val="F0F5FC"/></a:lt2>
-      <a:accent1><a:srgbClr val="1E4FA8"/></a:accent1>
-      <a:accent2><a:srgbClr val="3D7BD9"/></a:accent2>
-      <a:accent3><a:srgbClr val="0E3F8C"/></a:accent3>
-      <a:accent4><a:srgbClr val="D9534F"/></a:accent4>
-      <a:accent5><a:srgbClr val="FFC107"/></a:accent5>
-      <a:accent6><a:srgbClr val="8B97A8"/></a:accent6>
-      <a:hlink><a:srgbClr val="1E4FA8"/></a:hlink>
-      <a:folHlink><a:srgbClr val="4A5568"/></a:folHlink>
+      <a:dk2><a:srgbClr val="6F7F5A"/></a:dk2>
+      <a:lt2><a:srgbClr val="F4EED9"/></a:lt2>
+      <a:accent1><a:srgbClr val="6F7F5A"/></a:accent1>
+      <a:accent2><a:srgbClr val="A9B482"/></a:accent2>
+      <a:accent3><a:srgbClr val="3C4733"/></a:accent3>
+      <a:accent4><a:srgbClr val="D8D2A7"/></a:accent4>
+      <a:accent5><a:srgbClr val="F4EED9"/></a:accent5>
+      <a:accent6><a:srgbClr val="6F7F5A"/></a:accent6>
+      <a:hlink><a:srgbClr val="6F7F5A"/></a:hlink>
+      <a:folHlink><a:srgbClr val="3C4733"/></a:folHlink>
     </a:clrScheme>
     <a:fontScheme name="Academic">
       <a:majorFont><a:latin typeface="Arial"/><a:ea typeface="Microsoft YaHei"/><a:cs typeface="Arial"/></a:majorFont>
@@ -158,9 +158,9 @@ SLIDE_MASTER = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
   <p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
   <p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst>
   <p:txStyles>
-    <p:titleStyle><a:lvl1pPr algn="l"><a:defRPr sz="3200" b="1"><a:solidFill><a:srgbClr val="1A2230"/></a:solidFill></a:defRPr></a:lvl1pPr></p:titleStyle>
-    <p:bodyStyle><a:lvl1pPr algn="l"><a:defRPr sz="2000"><a:solidFill><a:srgbClr val="1A2230"/></a:solidFill></a:defRPr></a:lvl1pPr></p:bodyStyle>
-    <p:otherStyle><a:lvl1pPr algn="l"><a:defRPr sz="1800"><a:solidFill><a:srgbClr val="1A2230"/></a:solidFill></a:defRPr></a:lvl1pPr></p:otherStyle>
+    <p:titleStyle><a:lvl1pPr algn="l"><a:defRPr sz="3200" b="1"><a:solidFill><a:srgbClr val="3C4733"/></a:solidFill></a:defRPr></a:lvl1pPr></p:titleStyle>
+    <p:bodyStyle><a:lvl1pPr algn="l"><a:defRPr sz="2000"><a:solidFill><a:srgbClr val="3C4733"/></a:solidFill></a:defRPr></a:lvl1pPr></p:bodyStyle>
+    <p:otherStyle><a:lvl1pPr algn="l"><a:defRPr sz="1800"><a:solidFill><a:srgbClr val="3C4733"/></a:solidFill></a:defRPr></a:lvl1pPr></p:otherStyle>
   </p:txStyles>
 </p:sldMaster>
 """.format(**NS)
@@ -440,12 +440,12 @@ def build_slides() -> list[Slide]:
 
     # 2 Agenda
     s = Slide(2)
-    header(s, "指导书 9.4", "按四段结构控制 5 分钟", 2)
+    header(s, "指导书 9.4", "按四段结构控制在 5–8 分钟", 2)
     rows = [
-        ("1 分钟", "论文问题与核心主张", "为什么值得复现，目标是什么"),
-        ("1 分钟", "方法与复现范围", "核心模块、保留和缩减了什么"),
-        ("2 分钟", "主结果与差异", "原文对照、多种子、差异诊断"),
-        ("1 分钟", "深入分析与局限收获", "新发现、失败经验、下一步"),
+        ("1–1.5 分钟", "论文问题与核心主张", "为什么值得复现，目标是什么"),
+        ("1–1.5 分钟", "方法与复现范围", "核心模块、保留和缩减了什么"),
+        ("2.5–3 分钟", "主结果与差异", "原文对照、多种子、差异诊断"),
+        ("1–1.5 分钟", "深入分析与局限收获", "新发现、失败经验、下一步"),
     ]
     for i, (t, name, focus) in enumerate(rows):
         y = 152 + i * 100
@@ -483,7 +483,7 @@ def build_slides() -> list[Slide]:
 
     # 3 Question and claim
     s = Slide(3)
-    header(s, "9.4 · 第 1 分钟", "论文问题与核心主张", 3)
+    header(s, "9.4 · 1–1.5 分钟", "论文问题与核心主张", 3)
     card(
         s,
         60,
@@ -520,7 +520,7 @@ def build_slides() -> list[Slide]:
 
     # 4 Method and scope
     s = Slide(4)
-    header(s, "9.4 · 第 1 分钟", "方法与复现范围：同划分、同预算、不调参", 4)
+    header(s, "9.4 · 1–1.5 分钟", "方法与复现范围：同划分、同预算、不调参", 4)
     s.rect(60, 152, 560, 430, fill=WHITE, line=LINE, radius=True)
     s.image("method_flow.png", 66, 158, 548, 418)
     s.text(
@@ -568,7 +568,7 @@ def build_slides() -> list[Slide]:
 
     # 5 Main results
     s = Slide(5)
-    header(s, "9.4 · 第 2 分钟", "主结果：分类落后，回归最低", 5)
+    header(s, "9.4 · 2.5–3 分钟", "主结果：分类落后，回归最低", 5)
     s.rect(60, 152, 720, 318, fill=WHITE, line=LINE, radius=True)
     s.image("main_error.png", 66, 158, 708, 306)
     s.table(
@@ -602,7 +602,7 @@ def build_slides() -> list[Slide]:
 
     # 6 Difference diagnosis
     s = Slide(6)
-    header(s, "9.4 · 第 2 分钟", "差异诊断：管线等价，但协议与硬件不可混读", 6)
+    header(s, "9.4 · 2.5–3 分钟", "差异诊断：管线等价，但协议与硬件不可混读", 6)
     s.rect(60, 152, 720, 264, fill=WHITE, line=LINE, radius=True)
     s.image("time_vs_error.png", 66, 158, 708, 252)
     s.table(
@@ -636,7 +636,7 @@ def build_slides() -> list[Slide]:
 
     # 7 Analysis and limits
     s = Slide(7)
-    header(s, "9.4 · 第 1 分钟", "深入分析与局限：组件作用随任务反转", 7)
+    header(s, "9.4 · 1–1.5 分钟", "深入分析与局限：组件作用随任务反转", 7)
     s.rect(60, 152, 720, 296, fill=WHITE, line=LINE, radius=True)
     s.image("ablation_error.png", 66, 158, 708, 284)
     card(
