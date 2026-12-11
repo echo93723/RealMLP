@@ -47,7 +47,10 @@ NODES: list[tuple[str, str]] = [
         "3×256 全连接主干\n对角缩放层 + 参数化 SELU + dropout",
         "hidden=[256,256,256]，p_drop=0.15",
     ),
-    ("输出层\n分类：二类 softmax；回归：标准化后的单输出", "分类用 label smoothing 0.1"),
+    (
+        "输出层\n分类：二类 softmax；回归：标准化后的单输出",
+        "分类用 label smoothing 0.1",
+    ),
     (
         "损失与优化\nCE / MSE；AdamW β2=0.95，lr=0.04，wd=0.02",
         "coslog4 学习率 + flat_cos 正则调度",

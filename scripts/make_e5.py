@@ -160,7 +160,9 @@ def plot(table: list[dict[str, object]], out_dir: Path) -> Path:
         "cpu_act": "(b) cpu_act, regression",
     }
     for axis, dataset in zip(axes[0], datasets, strict=True):
-        subset = {str(row["model"]): row for row in table if str(row["dataset"]) == dataset}
+        subset = {
+            str(row["model"]): row for row in table if str(row["dataset"]) == dataset
+        }
         rows = list(MODEL_ORDER)
         positions = list(range(len(rows) - 1, -1, -1))
         low, high = [], []
@@ -213,7 +215,9 @@ def plot(table: list[dict[str, object]], out_dir: Path) -> Path:
         span = max(high) - min(low)
         axis.set_xlim(min(low) - 0.12 * span, max(high) + 0.12 * span)
         axis.set_yticks(positions)
-        axis.set_yticklabels([MODEL_LABELS[name].replace("-TD", "-TD") for name in rows])
+        axis.set_yticklabels(
+            [MODEL_LABELS[name].replace("-TD", "-TD") for name in rows]
+        )
         axis.set_ylim(-0.50, len(rows) - 0.30)
         axis.set_title(titles.get(dataset, dataset))
         axis.set_xlabel(
@@ -284,6 +288,7 @@ def main() -> int:
     table = build_table(load(args.td_runs), load(args.d_runs))
     write_csv(table, args.table)
     write_markdown(table, args.markdown)
+    apply_style()
     figure = plot(table, args.figures)
 
     print(f"{'dataset':<15}{'model':<10}{'TD':>8}{'D':>8}{'delta':>9}{'rel%':>8}  win")

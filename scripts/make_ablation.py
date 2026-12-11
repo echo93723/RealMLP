@@ -111,7 +111,7 @@ def plot(
         1, len(datasets), figsize=(3.45 * len(datasets), 2.95), squeeze=False
     )
     color = MODEL_STYLE["realmlp"]["color"]
-    for index, (axis, dataset) in enumerate(zip(axes[0], datasets, strict=True)):
+    for axis, dataset in zip(axes[0], datasets, strict=True):
         summary = {
             str(row["variant"]): row for row in table if str(row["dataset"]) == dataset
         }
@@ -200,7 +200,9 @@ def plot(
         }.get(dataset, dataset)
         axis.set_title(title)
         axis.set_ylabel(
-            "error (1 - accuracy)" if tasks.get(dataset) == "classification" else "nRMSE"
+            "error (1 - accuracy)"
+            if tasks.get(dataset) == "classification"
+            else "nRMSE"
         )
         axis.margins(y=0.30)
     figure.tight_layout(w_pad=2.0)

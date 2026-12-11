@@ -527,7 +527,9 @@ def plot_confusion(confusion: list[dict[str, object]], target: Path) -> None:
             axis.set_yticks(range(len(labels)))
             axis.set_xticklabels([f"pred {label}" for label in labels], fontsize=7.4)
             if column_index == 0:
-                axis.set_yticklabels([f"true {label}" for label in labels], fontsize=7.4)
+                axis.set_yticklabels(
+                    [f"true {label}" for label in labels], fontsize=7.4
+                )
             else:
                 axis.set_yticklabels([])
             axis.set_title(f"{MODEL_LABEL.get(model, model)}")

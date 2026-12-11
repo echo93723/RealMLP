@@ -42,6 +42,9 @@ REPORT/latex/*.aux
 REPORT/latex/*.log
 REPORT/latex/*.out
 REPORT/latex/*.toc
+REPORT/latex/*.fls
+REPORT/latex/*.fdb_latexmk
+REPORT/latex/*.xdv
 REPORT/latex/*.synctex.gz
 
 # LaTeX 编译产物与旧版归档（成品 PDF 放在仓库根目录）

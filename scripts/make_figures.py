@@ -20,7 +20,6 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.ticker import FixedLocator, NullFormatter, ScalarFormatter
-
 from plot_style import (
     LINE_WIDTH,
     MARKER_SIZE,
@@ -219,7 +218,9 @@ def main() -> int:
 
     written = [plot_time_vs_error(main_table, args.out)]
     if args.runs.exists():
-        written.insert(0, plot_error_curves(_split_errors(pd.read_csv(args.runs)), args.out))
+        written.insert(
+            0, plot_error_curves(_split_errors(pd.read_csv(args.runs)), args.out)
+        )
     else:
         print(f"skip per-split curves: {args.runs} not found")
 
