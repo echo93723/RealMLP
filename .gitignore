@@ -56,3 +56,6 @@ REPORT/latex/*.synctex(busy)
 
 # 页面检查时生成的临时渲染图
 REPORT/latex/main-*.png
+
+# 答辩 PPT 单独交付，不入库
+REPORT/答辩PPT/
