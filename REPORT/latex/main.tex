@@ -35,6 +35,10 @@
 \usepackage{multirow}
 \usepackage{xcolor}
 \usepackage{url}
+% 正文引用编号、图表编号与 URL 可点击跳转，不改变印刷外观
+\usepackage[hidelinks]{hyperref}
+% 正文引用编号排成右上角标，仍保留方括号与可点击跳转
+\newcommand{\supcite}[1]{\textsuperscript{\cite{#1}}}
 \usepackage{float}
 % 表内不跟随正文的双倍行距，否则每行表格等于两行正文的高度
 \usepackage{etoolbox}
@@ -75,12 +79,9 @@
     \else
       \bgroup\par\addvspace{0.3\baselineskip}\centering\singlespacing\@IEEEabskeysecsize\textbf{\abstractname}\par\addvspace{0.15\baselineskip}\egroup\quotation\@IEEEabskeysecsize
     \fi\@IEEEgobbleleadPARNLSP}
-\def\IEEEkeywords{\normalfont
-    \if@twocolumn
-      \@IEEEabskeysecsize\bfseries\textit{\IEEEkeywordsname ：}\hspace{0.15em}\relax
-    \else
-      \bgroup\par\addvspace{0.3\baselineskip}\centering\singlespacing\@IEEEabskeysecsize\textbf{\IEEEkeywordsname}\par\addvspace{0.15\baselineskip}\egroup\quotation\@IEEEabskeysecsize
-    \fi\@IEEEgobbleleadPARNLSP}
+\def\IEEEkeywords{\normalfont\singlespacing
+    \@IEEEabskeysecsize\textbf{\IEEEkeywordsname ：}\hspace{0.15em}\relax
+    \@IEEEgobbleleadPARNLSP}
 \makeatother
 
 % ---- 题注：编号与题名排成一行（IEEE 原式用 \\ 强制分两行）------------------

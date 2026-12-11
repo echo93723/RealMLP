@@ -12,11 +12,11 @@ RealMLP 的主体是一个三层 MLP，隐藏层宽度均为 256。真正决定�
 
 \begin{enumerate}
 \item \textbf{预处理}：对数值列做稳健缩放，用中位数与四分位距而不是均值方差，再做平滑裁剪，抑制长尾与离群点对前几层的影响。
-\item \textbf{数值嵌入}：采用 PBLD 嵌入，把原值与一组带可学习频率和偏置的余弦分量拼接，作为每个数值特征的表示。这是论文相对既有周期性线性嵌入 PL 的改动\cite{gorishniy2022}。
+\item \textbf{数值嵌入}：采用 PBLD 嵌入，把原值与一组带可学习频率和偏置的余弦分量拼接，作为每个数值特征的表示。这是论文相对既有周期性线性嵌入 PL 的改动\supcite{gorishniy2022}。
 \item \textbf{缩放层}：在输入嵌入之后加一个对角缩放层，为每个特征学一个缩放系数，相当于让网络自己决定各特征的相对尺度。
 \item \textbf{参数化与初始化}：线性层用神经正切参数化 NTP，按输入维度缩放权重，避免列数较多时步长过大；激活函数参数化，每个神经元学一个混合系数；初始化依赖数据，权重行按预激活方差重标定，使预激活在训练集上的方差为 1，偏置取 $\mathrm{he}+5$。
 \item \textbf{调度}：学习率用 $\cos\log_4$ 调度，dropout 与权重衰减用 flat-cos 调度，两者在训练结束时都降到零。
-\item \textbf{优化}：AdamW\cite{adamw}，$\beta_2=0.95$，这一取值借自 fastai 的表格 MLP；批大小 256，训练 256 个 epoch，不做早停而是按验证误差回选最优 epoch，并配合 label smoothing 0.1。
+\item \textbf{优化}：AdamW\supcite{adamw}，$\beta_2=0.95$，这一取值借自 fastai 的表格 MLP；批大小 256，训练 256 个 epoch，不做早停而是按验证误差回选最优 epoch，并配合 label smoothing 0.1。
 \end{enumerate}
 
 模型对基数大于 8 的类别列还有可学习的类别嵌入，但 Grinsztajn 基准发布的是已编码的纯数值版本，这一分支在本次复现中不会被触发，PBLD 与缩放层则正常生效。这一点是理解后文消融结果的前提。
@@ -29,6 +29,6 @@ RealMLP 的主体是一个三层 MLP，隐藏层宽度均为 256。真正决定�
 
 \subsection{\mbox{相关工作与局限}}
 
-论文处在两条研究线的交叉处。一条是 GBDT 的工程演进，代表是 XGBoost\cite{xgboost}、LightGBM\cite{lightgbm} 与 CatBoost\cite{catboost}；另一条是表格深度学习，例如 FT-Transformer 一类模型\cite{gorishniy2021}。前者提供了稳定的默认基线，后者提供了结构上的可能性，本文关心的是默认值这一层。
+论文处在两条研究线的交叉处。一条是 GBDT 的工程演进，代表是 XGBoost\supcite{xgboost}、LightGBM\supcite{lightgbm} 与 CatBoost\supcite{catboost}；另一条是表格深度学习，例如 FT-Transformer 一类模型\supcite{gorishniy2021}。前者提供了稳定的默认基线，后者提供了结构上的可能性，本文关心的是默认值这一层。
 
 作者在讨论中自述的、与本复现直接相关的局限有五条：累积消融依赖组件加入的顺序，Figure 1(c) 因此不能读成各组件独立贡献之和；较大的权重衰减使 RealMLP-TD 对 $\beta_2$ 等超参敏感；在 Grinsztajn 基准的分类任务上弱于 CatBoost；指标选择会影响结论，改用 AUROC 会更有利于 GBDT；XGB 在部分数据集上的结果受稀有类别处理缺陷影响。这些局限影响了本复现的设计与对照方式，消融改为逐项移除而不是累积，且不重调学习率，因此结论只能说明该组件在 TD 配置下是否必要。
