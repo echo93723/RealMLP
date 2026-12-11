@@ -1,0 +1,44 @@
+
+
+\section*{\mbox{AI 使用声明}}
+本项目使用生成式 AI 工具 WorkBuddy 辅助完成概念解释、代码排错、绘图与排版脚本编写、LaTeX 版式搭建与语言润色。使用范围为 \texttt{src/} 与 \texttt{scripts/} 的部分实现、\texttt{REPORT/} 的排版文件。所有输出均通过以下方式核验：运行完整测试，48 项通过；用脚本从原始运行记录重算数字并与已提交表格对账，误差与标准差的最大偏差为 $4.6\times10^{-7}$；逐条对照作者归档与官方文档；人工重写关键段落。实验数据、结果筛选、结论判定与最终表述由本人负责；文中所有数字均来自 \texttt{results/raw} 与 \texttt{results/summary}，未由 AI 生成或修改。
+
+\begin{thebibliography}{11}
+\singlespacing
+
+\bibitem{holz2024}
+D.~Holzm{\"u}ller, L.~Grinsztajn, and I.~Steinwart, ``Better by default: Strong pre-tuned MLPs and boosted trees on tabular data,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2024, arXiv:2407.04491.
+
+\bibitem{grinsztajn2022}
+L.~Grinsztajn, E.~Oyallon, and G.~Varoquaux, ``Why do tree-based models still outperform deep learning on typical tabular data?'' in \emph{NeurIPS Datasets and Benchmarks Track}, 2022.
+
+\bibitem{gorishniy2021}
+Y.~Gorishniy, I.~Rubachev, V.~Khrulkov, and A.~Babenko, ``Revisiting deep learning models for tabular data,'' in \emph{NeurIPS}, 2021.
+
+\bibitem{gorishniy2022}
+Y.~Gorishniy, I.~Rubachev, N.~Kartashev, D.~Baranchuk, and A.~Babenko, ``On embeddings for numerical features in tabular deep learning,''
+ in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2022.
+
+\bibitem{adamw}
+I.~Loshchilov and F.~Hutter, ``Decoupled weight decay regularization,'' in \emph{International Conference on Learning Representations (ICLR)}, 2019.
+
+\bibitem{repo}
+本项目代码与结果仓库，2026 年，包含 \texttt{src/realmlp\_repro}、\texttt{configs}、\texttt{results} 与全部图表脚本。 [Online]. Available: \url{https://github.com/echo93723/RealMLP}
+
+\bibitem{pyTabKit}
+D.~Holzm{\"u}ller, \texttt{pytabkit}: Machine learning for tabular data, version 1.8.0, 2025. [Online]. Available: \url{https://github.com/dholzmueller/pytabkit}
+
+\bibitem{darus}
+D.~Holzm{\"u}ller, L.~Grinsztajn, and I.~Steinwart, ``Replication data for: Better by default,'' DaRUS, doi:10.18419/DARUS-4555, 2025.
+
+\bibitem{xgboost}
+T.~Chen and C.~Guestrin, ``XGBoost: A scalable tree boosting system,'' in \emph{Proc. 22nd ACM SIGKDD}, 2016, pp. 785--794.
+
+\bibitem{lightgbm}
+G.~Ke \emph{et al.}, ``LightGBM: A highly efficient gradient boosting decision tree,'' in \emph{NeurIPS}, 2017.
+
+\bibitem{catboost}
+L.~Prokhorenkova, G.~Gusev, A.~Vorobev, A.~Dorogush, and A.~Gulin, ``CatBoost: Unbiased boosting with categorical features,'' in \emph{NeurIPS}, 2018.
+
+\end{thebibliography}
+

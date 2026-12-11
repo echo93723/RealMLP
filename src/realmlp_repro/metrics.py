@@ -64,11 +64,19 @@ def nrmse(y_true: ArrayLike, y_pred: ArrayLike) -> float:
 
 
 def sgm(errors: ArrayLike, eps: float = 0.01) -> float:
-    """Shifted geometric mean of per-dataset errors, as defined in Section 2.2.
+    """Shifted geometric mean of per-dataset errors.
 
     ``SGM_eps = exp(mean(log(error + eps))) - eps``. The shift keeps the mean
     defined for a perfect (zero) error and damps the geometric mean's tendency
     to be dominated by very small values.
+
+    Note two deviations from the formula printed in Section 2.2 of the paper:
+    the paper averages ``log(err_ij + eps)`` over splits *and* datasets inside
+    the exponential and does not subtract ``eps`` afterwards. Here the inputs
+    are already per-dataset errors, and ``eps`` is subtracted so that a
+    constant error is reproduced exactly. Both differences are declared in the
+    report (Section 3.3 and Appendix D); SGM is recorded as a single-dataset
+    readout and is not used for any conclusion.
     """
     values = np.asarray(errors, dtype=float)
     if values.size == 0:

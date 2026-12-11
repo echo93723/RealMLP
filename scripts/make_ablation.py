@@ -11,11 +11,15 @@ from __future__ import annotations
 
 import argparse
 import csv
+import sys
 from collections import defaultdict
 from pathlib import Path
 from statistics import mean, stdev
 
 import matplotlib.pyplot as plt
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from plot_style import MODEL_STYLE, apply_style  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 VARIANT_ORDER = ["full", "no_num_emb", "no_scale_layer"]
@@ -89,73 +93,122 @@ def write_table(table: list[dict[str, object]], target: Path) -> None:
             )
 
 
-def plot(table: list[dict[str, object]], out_dir: Path) -> Path:
-    """Point estimates with error bars.
+def plot(
+    rows: list[dict[str, str]],
+    table: list[dict[str, object]],
+    out_dir: Path,
+) -> Path:
+    """Error along the removal chain, with the three splits drawn on top.
 
-    Bars would encode the value by length, and the differences here (0.002-0.005)
-    are far too small for a zero-based bar chart to show; truncating the axis of a
-    bar chart would exaggerate them.  Points carry no length encoding, so the
-    zoomed axis stays honest.
+    A bar chart would need a truncated axis to make a 0.002-0.005 difference
+    visible, which exaggerates it.  A line plus a min-max band keeps both the
+    point estimate and the spread honest, and the three raw split points show
+    that n = 3 is what it is.
     """
     datasets = sorted({str(row["dataset"]) for row in table})
+    tasks = {str(row["dataset"]): str(row["task"]) for row in rows}
     figure, axes = plt.subplots(
-        1, len(datasets), figsize=(5.4 * len(datasets), 4.0), squeeze=False
+        1, len(datasets), figsize=(3.45 * len(datasets), 2.95), squeeze=False
     )
+    color = MODEL_STYLE["realmlp"]["color"]
     for axis, dataset in zip(axes[0], datasets, strict=True):
-        subset = {
-            str(row["variant"]): row for row in table if row["dataset"] == dataset
+        summary = {
+            str(row["variant"]): row for row in table if str(row["dataset"]) == dataset
         }
-        for position, name in enumerate(VARIANT_ORDER):
-            row = subset[name]
-            value = float(row["error_mean"])
-            std = float(row["error_std"])
-            color = ACCENT_COLOR if name == "full" else BAR_COLOR
-            axis.errorbar(
-                position,
-                value,
-                yerr=std,
-                fmt="o",
-                color=color,
-                markersize=8,
-                capsize=5,
-                linewidth=1.4,
-            )
-            axis.text(
-                position,
-                value + std,
-                f"{value:.4f}",
-                ha="center",
-                va="bottom",
-                fontsize=8,
-                color=color,
-            )
-            if name != "full":
-                delta = float(row["delta_vs_full"])
-                worse = f"{int(row['n_worse'])}/{int(row['n'])} worse"
-                axis.text(
-                    position,
-                    0.02,
-                    f"delta {delta:+.4f}\n({worse})",
-                    transform=axis.get_xaxis_transform(),
-                    ha="center",
-                    va="bottom",
-                    fontsize=7.5,
-                    color=color,
-                )
-        axis.set_xticks(range(len(VARIANT_ORDER)))
-        axis.set_xticklabels(
-            [VARIANT_LABEL[name] for name in VARIANT_ORDER], fontsize=9
+        per_seed: dict[str, list[float]] = defaultdict(list)
+        for row in rows:
+            if str(row["dataset"]) != dataset:
+                continue
+            value = error_of(row)
+            per_seed[str(row["variant"])].append(value)
+
+        positions = list(range(len(VARIANT_ORDER)))
+        means = [float(summary[name]["error_mean"]) for name in VARIANT_ORDER]
+        stds = [float(summary[name]["error_std"]) for name in VARIANT_ORDER]
+
+        axis.fill_between(
+            positions,
+            [m - s for m, s in zip(means, stds, strict=True)],
+            [m + s for m, s in zip(means, stds, strict=True)],
+            color=color,
+            alpha=0.18,
+            linewidth=0,
+            zorder=1,
         )
-        axis.set_xlim(-0.6, len(VARIANT_ORDER) - 0.4)
-        axis.set_title(f"{dataset} (lower is better)")
-        axis.set_ylabel("error (1 - accuracy or nRMSE)")
-        axis.grid(axis="y", alpha=0.25)
-        axis.set_axisbelow(True)
-        axis.margins(y=0.28)
-    figure.tight_layout()
+        axis.plot(
+            positions,
+            means,
+            color=color,
+            marker="o",
+            markersize=5.0,
+            markerfacecolor="white",
+            markeredgewidth=1.3,
+            linewidth=1.7,
+            zorder=3,
+        )
+        for name, values in per_seed.items():
+            label_position = VARIANT_ORDER.index(name)
+            axis.plot(
+                [label_position] * len(values),
+                values,
+                linestyle="none",
+                marker="o",
+                markersize=2.6,
+                color=color,
+                alpha=0.55,
+                zorder=2,
+            )
+        axis.axhline(
+            means[0], color="#A0A0A0", linewidth=0.9, linestyle=(0, (4, 3)), zorder=0
+        )
+        for name, position, value in zip(VARIANT_ORDER, positions, means, strict=True):
+            row = summary[name]
+            if name == "full":
+                text = f"{value:.4f}"
+                axis.annotate(
+                    text,
+                    (position, value),
+                    textcoords="offset points",
+                    xytext=(0, 10),
+                    ha="center",
+                    fontsize=7.2,
+                    color="#333333",
+                )
+                continue
+            delta = float(row["delta_vs_full"])
+            worse = f"{int(row['n_worse'])}/{int(row['n'])}"
+            above = delta > 0
+            axis.annotate(
+                f"{delta:+.4f}\n({worse} worse)",
+                (position, value),
+                textcoords="offset points",
+                xytext=(0, 10 if above else -12),
+                ha="center",
+                va="bottom" if above else "top",
+                fontsize=7.0,
+                color="#4A4A4A",
+            )
+
+        axis.set_xticks(positions)
+        axis.set_xticklabels(
+            [VARIANT_LABEL[name] for name in VARIANT_ORDER], fontsize=8.4
+        )
+        axis.set_xlim(-0.45, len(VARIANT_ORDER) - 0.55)
+        title = {
+            "bank-marketing": "(a) bank-marketing, classification",
+            "cpu_act": "(b) cpu_act, regression",
+        }.get(dataset, dataset)
+        axis.set_title(title)
+        axis.set_ylabel(
+            "error (1 - accuracy)"
+            if tasks.get(dataset) == "classification"
+            else "nRMSE"
+        )
+        axis.margins(y=0.30)
+    figure.tight_layout(w_pad=2.0)
     target = out_dir / "ablation_error.png"
     target.parent.mkdir(parents=True, exist_ok=True)
-    figure.savefig(target, dpi=200)
+    figure.savefig(target)
     plt.close(figure)
     return target
 
@@ -171,10 +224,11 @@ def main() -> int:
     parser.add_argument("--figures", type=Path, default=REPO_ROOT / "results/figures")
     args = parser.parse_args()
 
+    apply_style()
     rows = load(args.runs)
     table = summarize(rows)
     write_table(table, args.table)
-    figure = plot(table, args.figures)
+    figure = plot(rows, table, args.figures)
 
     print(
         f"{'dataset':<15}{'variant':<16}{'n':>2}  {'mean':>8} {'std':>7} "

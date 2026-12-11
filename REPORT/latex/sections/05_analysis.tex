@@ -1,0 +1,137 @@
+\section{\mbox{深入分析与可选扩展}}
+
+\subsection{组件消融：两个组件各自只在一边生效}
+
+原文的 Figure 1(c) 是累积消融且每步重调学习率，本项目改为\emph{逐项移除}：分别去掉 PBLD 数值嵌入与对角缩放层，前者的开关是 \texttt{num\_emb\_type=none}，后者的开关是 \texttt{add\_front\_scale=false}，其余超参沿用 TD 默认值、不重新调参。每个变体在两个数据集上各跑 3 个划分，结果见表~\ref{tab:abl} 与图~\ref{fig:abl}。
+
+\begin{table}[H]
+\caption{移除单个组件后相对完整版的误差变化与配对差}
+\label{tab:abl}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+数据集 & 变体 & 误差 & $\Delta$ & 上升划分\\
+\midrule
+\dsbank & 完整        & 0.2100 & ---      & ---\\
+        & 去 PBLD     & 0.2075 & $-0.0025$ & 0/3\\
+        & 去缩放层    & 0.2152 & $+0.0052$ & 3/3\\
+\midrule
+\dscpu  & 完整        & 0.1228 & ---      & ---\\
+        & 去 PBLD     & 0.1276 & $+0.0048$ & 3/3\\
+        & 去缩放层    & 0.1202 & $-0.0026$ & 0/3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.80\textwidth]{ablation_error.png}
+\caption{移除单个组件后三个划分上的误差均值}
+\label{fig:abl}
+\end{figure}
+
+结果并不支持“每个组件都各自贡献性能”这一强版本。去 PBLD 在 \dscpu{} 上使误差上升 0.0048，3/3 一致，在 \dsbank{} 上反而下降 0.0025，0/3 上升；去缩放层在 \dsbank{} 上上升 0.0052，3/3 一致，在 \dscpu{} 上下降 0.0026，0/3 上升。按冻结标准，两个数据集都上升才算支持，C2 记为\emph{部分支持}。
+
+下降的那一半必须如实写出，不能只报上升的方向。效应量为 0.0025 至 0.0052，配对差的标准差为 0.0018 至 0.0026，效应量约为该标准差的 1.1 至 2.1 倍；$n=3$ 只能说明方向在该数据集上一致，不能写成显著。一个可能的解释是：两个数据集都是纯数值、低维，分别 7 列与 21 列，PBLD 与缩放层的作用高度依赖特征尺度分布，在没有类别嵌入分支的情况下，去掉某一组件后网络仍能靠其余机制拟合。这是推测，本项目没有做超参敏感性实验来验证，不能当作结论。
+
+若要把这一解释从推测推进到结论，至少需要三组对照：在 \dsbank{} 上把隐藏层缩到 128 或 64、把 dropout 从 0.15 提到 0.3、把权重衰减加大一个量级，观察分类误差是否随容量下降而改善；在 \dscpu{} 上做同样的缩减，观察回归是否随之变差；再比较去掉组件与缩小容量两种干预的相对幅度。三组实验各需 3 个划分乘 256 轮，单机成本可控，但不在本次两周预算内，因此本文只把容量解释列为待验证假设。
+
+\subsection{调优默认值与库默认值}
+
+E5 用单划分 seed 0 比较三个 GBDT 的 TD 版本与库默认版本，结果见表~\ref{tab:e5}。合计 3/6 个组合 TD 更优：\dscpu{} 上 2/3 满足，\dsbank{} 上仅 1/3。按冻结标准，三个 GBDT 中至少两个 TD 更低才算支持，\dscpu{} 满足、\dsbank{} 不满足，故 C4 记为\emph{部分支持}。
+
+\begin{table}[H]
+\caption{三个 GBDT 调优默认版本与库默认版本的单划分误差}
+\label{tab:e5}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+数据集 & 模型 & TD & D & D$-$TD\\
+\midrule
+\dsbank & XGB      & 0.1975 & 0.1971 & $-0.0005$\\
+        & LGBM     & 0.1990 & 0.2013 & $+0.0024$\\
+        & CatBoost & 0.2013 & 0.1985 & $-0.0028$\\
+\midrule
+\dscpu  & XGB      & 0.1553 & 0.1607 & $+0.0054$\\
+        & LGBM     & 0.1552 & 0.1580 & $+0.0029$\\
+        & CatBoost & 0.1526 & 0.1156 & $-0.0370$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表中最反常的是 \dscpu{} 上的 CatBoost：库默认版本比 TD 版本低 0.0370，相对低 24.2\%，是全表最大的反向差。这与主矩阵中 CatBoost-TD 在 \dscpu{} 上误差最高、为 0.1645 的方向一致。同一个模型、同一份数据，换回库默认反而更好，说明该数据集上 CatBoost 的 TD 默认值并不合适，而不是本项目把参数配错了。原文归档的 TD 与 D 方向在四个可比的组合上与本复现 4/4 一致，包括这一反转，原文 D 亦低 0.0442，方向相同，说明这是 CatBoost-TD 的固有问题。
+
+两条限制要写清楚。其一，\texttt{pytabkit} 1.8.0 不提供 RealMLP 的库默认版本，只发布 TD 版，所以 C4 只对三个 GBDT 成立，不能外推为 RealMLP 的 TD 也优于其库默认。其二，E5 只有 1 个划分、没有标准差，只能陈述方向，不能判断波动。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.80\textwidth]{e5_td_vs_default.png}
+\caption{三个 GBDT 调优默认版本与库默认版本的误差差异}
+\label{fig:e5}
+\end{figure}
+
+\subsection{误差结构：模型错在哪里}
+
+分类侧先看每类指标。\dsbank{} 上 RealMLP 的类 0 精确率、召回率与 F1 为 0.7969/0.7824/0.7894，类 1 为 0.7865/0.8003/0.7932；三个 GBDT 的同类指标约为 0.80。RealMLP 的落后是\emph{均匀}的，没有出现偏向某一类的结构性偏差，这与图~\ref{fig:conf} 混淆矩阵中两条对角线同时略低一致。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.80\textwidth]{confusion_matrices.png}
+\caption{四个模型在 \dsbank{} 上合并十个划分的混淆矩阵}
+\label{fig:conf}
+\end{figure}
+
+再看置信度。把预测概率的最大值分箱后统计错误率，RealMLP 在最高箱 0.9 至 1.0 的错误率为 0.052，样本量约 482；三个 GBDT 为 0.055 至 0.063，样本量 733 至 790。RealMLP 的高置信预测\emph{更少}，却\emph{并不更差}，它的概率输出整体更保守。校准说的是概率是否可信，判别说的是排序是否正确，两者不是一回事：RealMLP 的置信度分布整体左移，高置信样本更少，见图~\ref{fig:bins}(a)；GBDT 给出更多高置信预测，同时最高置信箱的错误率略高。若下游需要可用作定价的概率输出，RealMLP 的保守倾向反而可能更合适；若只需要分类标签，GBDT 更划算。表~\ref{tab:err} 汇总了这组读数。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.80\textwidth]{error_by_bin.png}
+\caption{\dsbank{} 的置信度分箱与 \dscpu{} 的目标五分位误差结构}
+\label{fig:bins}
+\end{figure}
+
+\begin{table}[H]
+\caption{\dsbank{} 上十个划分的分类误差结构}
+\label{tab:err}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+模型 & 最高置信箱错误率 & 该箱样本数 & 类 1 的 F1\\
+\midrule
+\realmlp & 0.052 & $\approx$482 & 0.7932\\
+\xgb     & 0.063 & $\approx$790 & 0.8021\\
+\lgbm    & 0.055 & $\approx$733 & 0.8032\\
+\cat     & 0.057 & $\approx$747 & 0.8035\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+回归侧按真实目标值的五分位统计 RMSE，见表~\ref{tab:q}。RealMLP 在最低分位 Q1 上明显更好，3.19 对 CatBoost 的 5.82，在最高分位 Q5 上略差，1.39 对 1.25 至 1.30；CatBoost 的问题集中在低端，这与它整体 nRMSE 最高、为 0.1645 一致。低值区的差异可能与 PBLD 嵌入对连续值端点的表示方式有关，但这是推测：本项目没有做单变量响应曲线或特征归因分析，无法把这一优势定位到具体组件上。残差分析显示四个模型十个划分的平均偏差都在正负 0.01 以内，RealMLP 为 $-0.0018$，CatBoost 为 $+0.0091$，残差标准差与各自的 nRMSE 同量级，说明误差主要由随机波动构成，而不是系统性高估或低估。
+
+\begin{table}[H]
+\caption{\dscpu{} 上按真实目标五分位统计的 RMSE}
+\label{tab:q}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+模型 & Q1 & Q2 & Q3 & Q4 & Q5\\
+\midrule
+\realmlp & 3.19 & 2.79 & 2.24 & 1.79 & 1.39\\
+\xgb     & 3.88 & 2.60 & 1.99 & 1.67 & 1.30\\
+\lgbm    & 3.95 & 2.63 & 1.96 & 1.67 & 1.25\\
+\cat     & 5.82 & 2.51 & 1.94 & 1.68 & 1.26\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{小结}
+
+第五章回答的是为什么会这样。消融说明两个组件都不是稳定增益，效应方向随数据集翻转；TD 与 D 的对照说明调优默认值并非在所有数据集上都优于库默认值，CatBoost 在 \dscpu{} 上给出反例；误差分析说明 RealMLP 的劣势是均匀的判别能力差距，不是某类样本或某个区间的崩坏，优势则主要集中在回归的低值区。这三条都不是对方法好坏的判决，而是解释第四章那张表的成因。

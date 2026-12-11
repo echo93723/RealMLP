@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
 from statistics import mean, stdev
@@ -29,6 +30,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from plot_style import CMAP_CONFUSION, MODEL_STYLE, apply_style  # noqa: E402
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 MODEL_ORDER = ["realmlp", "xgb", "lgbm", "catboost"]
 MODEL_LABEL = {
@@ -37,12 +41,8 @@ MODEL_LABEL = {
     "lgbm": "LGBM-TD",
     "catboost": "CatBoost-TD",
 }
-MODEL_COLOR = {
-    "realmlp": "#c0504d",
-    "xgb": "#3b6ea5",
-    "lgbm": "#4f8a5b",
-    "catboost": "#8a6d3b",
-}
+MODEL_COLOR = {key: value["color"] for key, value in MODEL_STYLE.items()}
+MODEL_MARKER = {key: value["marker"] for key, value in MODEL_STYLE.items()}
 CONF_BINS = [0.5, 0.6, 0.7, 0.8, 0.9, 1.0001]
 CONF_EDGES = list(zip(CONF_BINS[:-1], CONF_BINS[1:], strict=True))
 QUINTILES = 5
@@ -483,6 +483,7 @@ def render_markdown(
 
 
 def plot_confusion(confusion: list[dict[str, object]], target: Path) -> None:
+    """Row-normalised confusion matrices, one panel per model, one shared colour bar."""
     datasets = sorted({str(row["dataset"]) for row in confusion})
     models = [
         model
@@ -492,9 +493,10 @@ def plot_confusion(confusion: list[dict[str, object]], target: Path) -> None:
     figure, axes = plt.subplots(
         len(datasets),
         len(models),
-        figsize=(3.1 * len(models), 3.3 * len(datasets)),
+        figsize=(7.2, 2.45 * len(datasets)),
         squeeze=False,
     )
+    image = None
     for row_index, dataset in enumerate(datasets):
         for column_index, model in enumerate(models):
             axis = axes[row_index][column_index]
@@ -509,7 +511,7 @@ def plot_confusion(confusion: list[dict[str, object]], target: Path) -> None:
                 matrix[int(cell["true_label"]), int(cell["pred_label"])] = float(
                     cell["row_fraction"]
                 )
-            image = axis.imshow(matrix, cmap="Blues", vmin=0, vmax=1)
+            image = axis.imshow(matrix, cmap=CMAP_CONFUSION, vmin=0, vmax=1)
             for i in range(len(labels)):
                 for j in range(len(labels)):
                     axis.text(
@@ -518,20 +520,32 @@ def plot_confusion(confusion: list[dict[str, object]], target: Path) -> None:
                         f"{matrix[i, j]:.3f}",
                         ha="center",
                         va="center",
-                        fontsize=9,
-                        color="white" if matrix[i, j] > 0.55 else "#222222",
+                        fontsize=8.4,
+                        color="white" if matrix[i, j] > 0.62 else "#26332A",
                     )
             axis.set_xticks(range(len(labels)))
             axis.set_yticks(range(len(labels)))
-            axis.set_xticklabels([f"pred {label}" for label in labels], fontsize=8)
-            axis.set_yticklabels([f"true {label}" for label in labels], fontsize=8)
-            axis.set_title(f"{MODEL_LABEL.get(model, model)}", fontsize=9)
-            figure.colorbar(image, ax=axis, fraction=0.046, pad=0.04)
-    for row_index, dataset in enumerate(datasets):
-        axes[row_index][0].set_ylabel(dataset, fontsize=9)
-    figure.tight_layout()
+            axis.set_xticklabels([f"pred {label}" for label in labels], fontsize=7.4)
+            if column_index == 0:
+                axis.set_yticklabels(
+                    [f"true {label}" for label in labels], fontsize=7.4
+                )
+            else:
+                axis.set_yticklabels([])
+            axis.set_title(f"{MODEL_LABEL.get(model, model)}")
+            axis.grid(False)
+            axis.tick_params(length=0)
+
+    figure.subplots_adjust(
+        left=0.055, right=0.900, bottom=0.115, top=0.880, wspace=0.26, hspace=0.30
+    )
+    if image is not None:
+        colorbar_axis = figure.add_axes([0.915, 0.115, 0.009, 0.765])
+        colorbar = figure.colorbar(image, cax=colorbar_axis)
+        colorbar.ax.tick_params(labelsize=6.8, length=2)
+        colorbar.outline.set_linewidth(0.6)
     target.parent.mkdir(parents=True, exist_ok=True)
-    figure.savefig(target, dpi=200)
+    figure.savefig(target)
     plt.close(figure)
 
 
@@ -540,7 +554,13 @@ def plot_error_by_bin(
     targets: list[dict[str, object]],
     target: Path,
 ) -> None:
-    figure, axes = plt.subplots(1, 2, figsize=(11.0, 4.0))
+    """Two line panels: calibration by confidence bin, and RMSE by target quintile.
+
+    Both are ordered axes (increasing confidence, increasing target), so lines
+    are the honest encoding: they show the trend across the bins, which bars
+    would break into unrelated columns.
+    """
+    figure, axes = plt.subplots(1, 2, figsize=(7.0, 2.85))
 
     axis = axes[0]
     datasets = sorted({str(row["dataset"]) for row in confidence})
@@ -563,29 +583,32 @@ def plot_error_by_bin(
                 centres,
                 values,
                 yerr=errors,
-                marker="o",
-                markersize=4,
-                linewidth=1.4,
-                capsize=2.5,
                 color=MODEL_COLOR.get(model, "#555555"),
+                marker=MODEL_MARKER.get(model, "o"),
+                markersize=4.2,
+                markerfacecolor="white",
+                markeredgewidth=1.1,
+                linewidth=1.4,
+                capsize=2.2,
+                elinewidth=0.8,
                 label=MODEL_LABEL.get(model, model),
             )
         axis.set_xlabel("max predicted probability (confidence)")
         axis.set_ylabel("error rate")
-        axis.set_title(f"(a) error rate by confidence bin — {dataset}", fontsize=9)
+        axis.set_title(f"(a) error by confidence bin, {dataset}")
         axis.set_xticks([(low + high) / 2 for low, high in CONF_EDGES])
         axis.set_xticklabels([f"{low:.1f}–{high:.1f}" for low, high in CONF_EDGES])
-        axis.grid(alpha=0.25, linestyle="--", linewidth=0.6)
-        axis.legend(fontsize=8, frameon=False)
+        axis.set_xlim(0.50, 1.00)
+        axis.margins(y=0.18)
+        axis.legend(loc="upper right", fontsize=7.2)
 
     axis = axes[1]
     datasets_reg = sorted({str(row["dataset"]) for row in targets})
     if datasets_reg:
         dataset = datasets_reg[0]
         rows = [row for row in targets if row["dataset"] == dataset]
-        width = 0.8 / max(1, len(MODEL_ORDER))
-        positions = np.arange(QUINTILES)
-        for offset, model in enumerate(MODEL_ORDER):
+        positions = list(range(1, QUINTILES + 1))
+        for model in MODEL_ORDER:
             subset = sorted(
                 [row for row in rows if row["model"] == model],
                 key=lambda item: int(item["quintile"]),
@@ -593,24 +616,28 @@ def plot_error_by_bin(
             if not subset:
                 continue
             values = [float(row["rmse_mean"]) for row in subset]
-            axis.bar(
-                positions + (offset - (len(MODEL_ORDER) - 1) / 2) * width,
+            axis.plot(
+                positions,
                 values,
-                width=width * 0.92,
                 color=MODEL_COLOR.get(model, "#555555"),
+                marker=MODEL_MARKER.get(model, "o"),
+                markersize=4.2,
+                markerfacecolor="white",
+                markeredgewidth=1.1,
+                linewidth=1.4,
                 label=MODEL_LABEL.get(model, model),
             )
         axis.set_xticks(positions)
-        axis.set_xticklabels([f"Q{index + 1}" for index in range(QUINTILES)])
+        axis.set_xticklabels([f"Q{index}" for index in positions])
         axis.set_xlabel("quintile of the true target")
         axis.set_ylabel("RMSE")
-        axis.set_title(f"(b) RMSE by target quintile — {dataset}", fontsize=9)
-        axis.grid(axis="y", alpha=0.25, linestyle="--", linewidth=0.6)
-        axis.legend(fontsize=8, frameon=False)
+        axis.set_title(f"(b) RMSE by target quintile, {dataset}")
+        axis.margins(y=0.18)
+        axis.legend(loc="upper right", fontsize=7.2)
 
-    figure.tight_layout()
+    figure.tight_layout(w_pad=2.0)
     target.parent.mkdir(parents=True, exist_ok=True)
-    figure.savefig(target, dpi=200)
+    figure.savefig(target)
     plt.close(figure)
 
 
@@ -635,6 +662,7 @@ def main() -> None:
         help="directory for the generated figures",
     )
     args = parser.parse_args()
+    apply_style()
 
     records = read_json_runs(args.runs_dir)
     if not records:

@@ -1,0 +1,149 @@
+% !TeX program = xelatex
+% ============================================================================
+%  《数据分析与数据挖掘实践》课程项目报告
+%  版式：IEEEtran 投稿初稿规格（单栏 + 12 pt + 双倍行距 + 页码）
+%       发表终稿为双栏，此处按审稿版排版，便于批注与长时间阅读
+%  编译：xelatex main.tex，连编两遍（交叉引用、页码）
+% ============================================================================
+\documentclass[conference,a4paper,onecolumn,12pt]{IEEEtran}
+
+% ---- 中文 ------------------------------------------------------------------
+\usepackage[UTF8, fontset=windows]{ctex}
+
+% ---- 审稿版版式：双倍行距 -----------------------------------------------
+% setspace 的 \doublespacing 按 10 pt 度量换算，12 pt 下只有 1.66 倍，
+% 这里直接用 2.0，即基线 27.84 pt，与 Word 的“双倍行距”一致。
+\usepackage{setspace}
+\setstretch{2.0}
+
+% ---- 版心：A4，左右各 1 in，正文宽 159 mm ----------------------------------
+\IEEEsettextwidth{1in}{1in}
+\IEEEsetsidemargin{c}{0pt}
+\setlength{\emergencystretch}{2em}
+% 浮动体与正文的间距收紧，双倍行距下默认为 12 pt 会额外吃掉版面
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+
+% ---- 数学、图、表 ----------------------------------------------------------
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{capt-of}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{url}
+% 正文引用编号、图表编号与 URL 可点击跳转，不改变印刷外观
+\usepackage[hidelinks]{hyperref}
+% 正文引用编号排成右上角标，仍保留方括号与可点击跳转
+\newcommand{\supcite}[1]{\textsuperscript{\cite{#1}}}
+\usepackage{float}
+% 表内不跟随正文的双倍行距，否则每行表格等于两行正文的高度
+\usepackage{etoolbox}
+\AtBeginEnvironment{table}{\singlespacing}
+\AtBeginEnvironment{figure}{\singlespacing}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\graphicspath{{figures/}}
+
+% ---- 中文题注 --------------------------------------------------------------
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand\IEEEkeywordsname{关键词}
+
+% ---- 常用记号 --------------------------------------------------------------
+\newcommand{\dsbank}{\texttt{bank-marketing}}
+\newcommand{\dscpu}{\texttt{cpu\_act}}
+\newcommand{\realmlp}{RealMLP-TD}
+\newcommand{\xgb}{XGB-TD}
+\newcommand{\lgbm}{LGBM-TD}
+\newcommand{\cat}{CatBoost-TD}
+\newcommand{\pmstd}[2]{#1\,$\pm$\,#2}
+
+% ---- 浮动体：单栏下放宽，避免整页只剩一张图 -------------------------------
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{1}
+\setcounter{totalnumber}{3}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.70}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
+
+% ---- 摘要/关键词标题改中文样式（IEEE 原为 Abstract---text 内联式）---------
+\makeatletter
+\def\abstract{\normalfont
+    \if@twocolumn
+      \@IEEEabskeysecsize\bfseries\textit{\abstractname ：}\hspace{0.15em}\relax
+    \else
+      \bgroup\par\addvspace{0.3\baselineskip}\centering\singlespacing\@IEEEabskeysecsize\textbf{\abstractname}\par\addvspace{0.15\baselineskip}\egroup\quotation\@IEEEabskeysecsize
+    \fi\@IEEEgobbleleadPARNLSP}
+\def\IEEEkeywords{\normalfont\singlespacing
+    \@IEEEabskeysecsize\textbf{\IEEEkeywordsname ：}\hspace{0.15em}\relax
+    \@IEEEgobbleleadPARNLSP}
+\makeatother
+
+% ---- 题注：编号与题名排成一行（IEEE 原式用 \\ 强制分两行）------------------
+\makeatletter
+\long\def\@makecaption#1#2{%
+  \vskip\abovecaptionskip
+  \begingroup
+    \footnotesize\centering\normalfont\singlespacing
+    #1\quad #2\par
+  \endgroup
+  \ifx\@captype\@IEEEtablestring\vskip 8pt plus 2pt\fi
+  \vskip\belowcaptionskip}
+\makeatother
+
+% ---- 页码：IEEEtran 默认把页码放在页眉，会议模式下常被清空；这里统一放到页脚 ----
+\makeatletter
+\def\ps@submission{%
+  \def\@oddhead{\hfil\@IEEEheaderstyle\rightmark\hfil}%
+  \def\@evenhead{\hfil\@IEEEheaderstyle\leftmark\hfil}%
+  \def\@oddfoot{\hfil\@IEEEheaderstyle\thepage\hfil}%
+  \def\@evenfoot{\hfil\@IEEEheaderstyle\thepage\hfil}}
+\pagestyle{submission}
+\makeatother
+
+\begin{document}
+
+% 封面（按附件 1 模板重排）：不带页码
+\input{sections/00_cover}
+\makeatletter\@restonecolfalse\makeatother
+\clearpage
+
+\title{预调优默认配置能否直接比肩 GBDT：\\[2pt]
+《Better by Default》的复现与差异诊断}
+
+\author{}
+
+{\singlespacing
+\maketitle
+}
+\vspace{-2.0\baselineskip}
+\thispagestyle{submission}
+
+\begin{abstract}
+本项目针对表格数据上深度模型是否必须逐数据集调参才能与梯度提升树比肩这一问题，复现《Better by Default: Strong Pre-Tuned MLPs and Boosted Trees on Tabular Data》的核心主张：在固定 60/20/20 划分下，元调优的默认超参足以让 \realmlp{} 与 GBDT 在基准分数上可比，并在 CPU 上取得有利的时间与精度权衡；本文把“可比”操作化为更强的判据，要求 \realmlp{} 的误差不高于默认 GBDT。复现选用 Grinsztajn 基准的两个数据集，分类任务用 \dsbank{}，回归任务用 \dscpu{}，按原文 §2.2 的 10 个随机 60/20/20 划分运行 \realmlp{} 与 \xgb{}、\lgbm{}、\cat{} 四个默认配置，共 80 次拟合，并用逐划分配对比较、组件消融与效率分析检验该主张。结果显示：分类上 \realmlp{} 错误率 \pmstd{0.2086}{0.0072}，在四个模型中排第四，落后最优的 \lgbm{} 0.0118，且 10 个划分无一胜出；回归上 nRMSE \pmstd{0.1279}{0.0070} 为四模型最低，对 \cat{} 10/10 全胜，对 \xgb{} 仅 4/10，领先 0.0042 约为其自身标准差的 0.6 倍。与原文归档数值相比，分类上四个模型的排名 4/4 一致、三个 GBDT 的绝对差均不超过 0.0005，回归上 \realmlp{} 差 $+0.0006$；原文在同一数据集上同样排名第四，说明分类劣势是可重复现象而非实现错误。消融显示两个组件各自只在一个数据集上使误差上升；效率分析显示 \realmlp{} 的训练耗时是 GBDT 的 7.2 至 98.2 倍。上述结论仅对两个数据集、单机 CPU 与 10 个划分成立，不能外推为基准平均排名。
+\end{abstract}
+
+\begin{IEEEkeywords}
+表格数据；RealMLP；默认超参数；复现研究；梯度提升树；差异诊断
+\end{IEEEkeywords}
+
+% 摘要与关键词独占一页，正文从下一页起
+\clearpage
+\makeatletter\@restonecolfalse\makeatother
+
+\input{sections/01_intro}
+\input{sections/02_paper}
+\input{sections/03_design}
+\input{sections/04_results}
+\input{sections/05_analysis}
+\input{sections/06_discussion}
+\input{sections/07_conclusion}
+\input{sections/08_backmatter}
+\input{sections/09_appendix}
+
+\end{document}

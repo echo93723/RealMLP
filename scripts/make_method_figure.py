@@ -20,9 +20,9 @@ OUT = REPO_ROOT / "results" / "figures" / "method_flow.png"
 plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 
-STAGE_COLOR = "#dbe6f2"
-EDGE_COLOR = "#3b6ea5"
-NOTE_COLOR = "#666666"
+STAGE_COLOR = "#E8F1DD"
+EDGE_COLOR = "#7C9F70"
+NOTE_COLOR = "#6E7A6A"
 
 # (节点文字, 右侧旁注)
 NODES: list[tuple[str, str]] = [
@@ -35,7 +35,7 @@ NODES: list[tuple[str, str]] = [
         "两数据集缺失均为 0 行",
     ),
     (
-        "固定划分 60/20/20\n10 个随机种子（0–9），索引落盘",
+        "固定划分 60/20/20\n10 个随机种子 0 至 9，索引落盘",
         "train 6346 / val 2116 / test 2116",
     ),
     ("稳健缩放 + 平滑裁剪\n统计量只取自训练集", "中位数 / IQR，裁剪边界平滑"),
@@ -47,9 +47,12 @@ NODES: list[tuple[str, str]] = [
         "3×256 全连接主干\n对角缩放层 + 参数化 SELU + dropout",
         "hidden=[256,256,256]，p_drop=0.15",
     ),
-    ("输出层\n分类：softmax(2)；回归：标准化后的单输出", "分类用 label smoothing 0.1"),
     (
-        "损失与优化\nCE / MSE；AdamW(β2=0.95)，lr=0.04，wd=0.02",
+        "输出层\n分类：二类 softmax；回归：标准化后的单输出",
+        "分类用 label smoothing 0.1",
+    ),
+    (
+        "损失与优化\nCE / MSE；AdamW β2=0.95，lr=0.04，wd=0.02",
         "coslog4 学习率 + flat_cos 正则调度",
     ),
     (
@@ -65,11 +68,11 @@ NODES: list[tuple[str, str]] = [
 
 def build_figure() -> Path:
     """Render the vertical flow chart with side notes."""
-    height = 0.72
-    gap = 0.28
+    height = 0.66
+    gap = 0.22
     top = len(NODES) * (height + gap)
-    figure, axis = plt.subplots(figsize=(7.6, top * 0.62 + 0.6))
-    axis.set_xlim(0, 10)
+    figure, axis = plt.subplots(figsize=(6.4, (top * 0.58 + 0.55) * 6.4 / 7.6))
+    axis.set_xlim(0, 9.75)
     axis.set_ylim(0, top + 0.2)
     axis.axis("off")
 
@@ -89,7 +92,7 @@ def build_figure() -> Path:
         axis.add_patch(box)
         axis.text(3.45, y + height / 2, text, ha="center", va="center", fontsize=8.4)
         axis.text(
-            6.75,
+            6.72,
             y + height / 2,
             note,
             ha="left",
@@ -112,7 +115,7 @@ def build_figure() -> Path:
     axis.text(
         0.4,
         top + 0.05,
-        "RealMLP-TD 数据流与训练流程（本项目自绘，非论文原图）",
+        "RealMLP-TD 数据流与训练流程",
         ha="left",
         va="bottom",
         fontsize=9.5,
@@ -120,7 +123,7 @@ def build_figure() -> Path:
     )
     figure.tight_layout()
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    figure.savefig(OUT, dpi=220, bbox_inches="tight")
+    figure.savefig(OUT, dpi=260, bbox_inches="tight")
     plt.close(figure)
     return OUT
 

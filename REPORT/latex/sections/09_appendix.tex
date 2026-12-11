@@ -1,0 +1,300 @@
+% ============================================================================
+%  附录 A 至 I：对应指导书附录 A 至 I 的过程材料
+%  表格编号按附录字母前缀，如 A1、C2；附录内表格单倍行距排版，正文仍为双倍
+% ============================================================================
+
+\makeatletter\@restonecolfalse\makeatother
+
+\vspace{6pt}
+\clearpage
+\section*{\mbox{附录 A\quad 论文选题审批表}}
+
+选题阶段的审批记录见表~\ref{tab:A1}，篇幅所限只保留结论性内容，原始填写件与候选论文排序见仓库 \texttt{docs/G1\_选题审批表.md}。两周可行性自评见表~\ref{tab:A2}，阈值为 11 分，且代码、数据、计算三项不得为 0。
+
+\setcounter{table}{0}
+\renewcommand{\thetable}{A\arabic{table}}
+
+\begin{center}
+\singlespacing
+\captionof{table}{论文选题审批表与教师意见}
+\label{tab:A1}
+\singlespacing
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}P{2.05cm}L@{}}
+\toprule
+填写项目 & 填写内容 \\
+\midrule
+项目成员 & 区颖欣，202425330217，个人独立完成 \\
+论文信息 & D.~Holzm{\"u}ller, L.~Grinsztajn, I.~Steinwart. \emph{Better by Default: Strong Pre-Tuned MLPs and Boosted Trees on Tabular Data}. NeurIPS 2024，arXiv:2407.04491 \\
+高水平依据 & NeurIPS 2024 正式录用，CCF-A 类会议，OpenReview 与 arXiv 两处可核验 \\
+官方代码 & \url{https://github.com/dholzmueller/pytabkit}，Apache-2.0 许可，锁定发行版 v1.8.0；训练与评价入口为 \texttt{pytabkit/models/sklearn/sklearn\_interfaces.py} \\
+公开数据 & OpenML \texttt{bank-marketing} 编号 44126，10578 行 8 列，二分类；\texttt{cpu\_act} 编号 44132，8192 行 22 列，回归。两者均为 Grinsztajn 基准所用版本，公开可下载，无需申请 \\
+课程相关性 & 表格数据的分类与回归，覆盖特征预处理、模型选择、默认超参、评价指标与计算效率分析 \\
+核心主张 & 在与原文一致的 60/20/20 随机划分与相同训练预算下，\realmlp{} 与默认 GBDT 在基准分数上可比，且 CPU 上的时间与精度位置更优 \\
+证据位置 & Figure 2 主比较；Table 1 基准规模；Figure 1(c) 组件消融；Table C.1 至 C.3 基线超参；Table C.24 与 C.25 数据集清单 \\
+复现范围 & 主方法 \realmlp{}，基线 \xgb{}、\lgbm{}、\cat{}，2 个数据集，3 个指标，10 个划分，效率分析与组件消融各一项 \\
+可选扩展 & E4-a 效率分析，复现 Figure 2 的横轴关系；E4-b 组件消融，逐项移除 PBLD 嵌入与缩放层；E5 比较调优默认与库默认 \\
+资源估计 & 单机 CPU，14 核 18 线程，32 GB 内存，无独立 GPU；磁盘约 3 GB；4 轮冒烟合计 33.3 s，正式单次 59 至 74 s；合计约 108 次拟合 \\
+主要风险 & 仅 2 个数据集，不能复现基准平均排名；原文已说明分类弱于 CatBoost，复现出同样结果属支持而非失败；CPU 计时受后台负载干扰；库版本升级会改变 TD 默认值 \\
+备用方案 & 组件开关不可用时退回参数敏感性分析；OpenML 不可达时改用作者归档数据 \\
+教师意见 & 待任课教师签署 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\singlespacing
+\captionof{table}{依据指导书量规填写的两周可行性自评}
+\label{tab:A2}
+\singlespacing
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{2.4cm}P{1.1cm}L@{}}
+\toprule
+维度 & 得分 & 依据 \\
+\midrule
+核心主张 & 2 & 对应 Figure 2 的具体比较，可判定 \\
+代码     & 2 & 官方仓库 Apache-2.0，接口入口明确 \\
+数据     & 2 & OpenML 直连，两个数据集均小于 5 MB \\
+计算     & 2 & 基准训练集受 10K 限制，CPU 单机可完成 \\
+基线     & 2 & 三家 GBDT 的 TD 接口在同一库中，公平对照成本低 \\
+分析空间 & 2 & 效率、消融、参数敏感性均可做 \\
+成员准备 & 2 & 具备 Python、scikit-learn 与 PyTorch 基础 \\
+\midrule
+合计     & 14/14 & 阈值 11 分，代码、数据、计算三项均不为 0 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\clearpage
+\section*{\mbox{附录 B\quad 论文事实卡}}
+
+事实卡用于在读完全文后固定对方法的理解，表~\ref{tab:B1} 的每条都标注了信息来源，复现设计以此为准。
+
+\setcounter{table}{0}
+\renewcommand{\thetable}{B\arabic{table}}
+
+\begin{center}
+\singlespacing
+\captionof{table}{从原文提取并核对的论文事实卡}
+\label{tab:B1}
+\singlespacing
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}P{2.05cm}L@{}}
+\toprule
+填写项目 & 内容 \\
+\midrule
+研究问题 & 表格数据上 GBDT 长期占优，深度方法往往需要大量调参且训练更慢。作者要回答的是，能否用预调优的默认超参让 MLP 与 GBDT 直接可比，而不必逐数据集调参 \\
+输入与输出 & 输入为一张表格，含数值列与类别列，样本量在 1K 至 500K 之间；输出为分类标签或回归目标。数值缺失行被删除，类别缺失编码为单独一类 \\
+核心方法 & RealMLP 为 3 层 256 宽的 MLP，外围有六类设计与训练技巧：稳健缩放加平滑裁剪的预处理、PBLD 数值嵌入、对角缩放层、神经正切参数化与参数化激活配合数据依赖初始化、coslog$_4$ 学习率调度与 flat-cos 正则调度、$\beta_2{=}0.95$ 的 AdamW 配合 label smoothing 0.1 与 256 轮训练 \\
+新提出与沿用 & 作者自述属新提出或非标准的部分是组合预处理、PBLD 嵌入、对角缩放层、两条调度与数据依赖初始化。沿用已有的是类别嵌入、参数化激活、dropout、AdamW、$\beta_2{=}0.95$、label smoothing 与按验证误差回选 epoch \\
+损失与优化 & 分类为 softmax 加交叉熵加 label smoothing，回归为 MSE 加目标标准化。AdamW 取 $\beta_1{=}0.9$、$\beta_2{=}0.95$，批量 256，训练 256 轮，不做早停而回选验证最优轮 \\
+三项贡献 & 一是提出可复用的表格 MLP 结构与训练技巧；二是给出在 118 个元训练数据集上调好的默认超参，并在 90 个元测试数据集上验证可迁移；三是证明默认方法的选择与集成比单方法调参有更好的时间与性能权衡 \\
+一项核心主张 & 在固定 60/20/20 划分协议下，一套元调优的默认超参使 \realmlp{} 与 GBDT 在基准分数上可比，并在 CPU 上取得有利的时间与精度权衡 \\
+核心证据 & Figure 2 给出六个基准上的 SGM 误差与 CPU 训练时间；Table 1 给出基准规模与数据集数；Figure 1(c) 为组件累积消融；Table C.1 至 C.3 为基线超参；Table C.24 与 C.25 为数据集清单 \\
+实验假设 & 数据集为中等规模表格，数值缺失行删除，类别基数有限，单机可完成，不依赖预训练，训练预算固定为 256 轮或 1000 棵树 \\
+论文局限 & 累积消融依赖组件加入顺序；大权重衰减使 \realmlp{} 对 $\beta_2$ 敏感；Grinsztajn 基准上分类弱于 CatBoost；指标换成 AUROC 会偏向 GBDT；XGB 在部分数据集上受稀有类别处理缺陷影响 \\
+复现所需信息 & 正文 \S2.2 给出协议与 SGM 定义，\S3 与附录 A 给出结构与超参，附录 C.1 至 C.3 给出基线超参，附录 C.3.3 与 Table C.24、C.25 给出数据集选择规则，官方仓库提供接口与 TD 默认值 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\clearpage
+\section*{\mbox{附录 C\quad 主张与证据映射表}}
+
+本表在正式实验前冻结，判定标准写在看到结果之前，实验后只填状态、不回改标准，原始表格见表~\ref{tab:C1}，事后填写的状态与读数依据见表~\ref{tab:C2}。
+
+\setcounter{table}{0}
+\renewcommand{\thetable}{C\arabic{table}}
+
+\begin{center}
+\singlespacing
+\captionof{table}{实验前冻结的判定标准与最终状态}
+\label{tab:C1}
+\singlespacing
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}P{0.95cm}P{5.25cm}P{2.65cm}P{3.85cm}P{1.6cm}@{}}
+\toprule
+编号 & 待检验主张与原文证据 & 本项目实验 & 判定标准 & 状态 \\
+\midrule
+C1 & 在 60/20/20 划分下，\realmlp{} 的误差不高于默认 GBDT。原文证据为 Figure 2 与 \S5 & E3 与 E2，2 数据集各 10 划分 & 同时低于 XGB 与 LGBM 且相对 CatBoost 的劣势不超过 1 个标准差记为支持；只低于一家记为部分支持 & 部分支持 \\
+C2 & PBLD 嵌入与缩放层各自贡献性能，移除后误差上升。原文证据为 Figure 1(c) & E4-b，2 数据集各 3 划分 & 两个数据集都上升记为支持；只有一个成立记为部分支持 & 部分支持 \\
+C3 & \realmlp{} 在 CPU 上有更优的时间与精度位置，不存在同时更快且更准的 GBDT。原文证据为 Figure 2 横轴 & E4-a，复用 E2 与 E3 的计时字段 & 某数据集上存在同时更快且更准的 GBDT 即在该数据集上被支配；两个数据集都不被支配才记为支持 & 部分支持 \\
+C4 & 调优默认值优于库默认值，同一模型的 TD 版误差不高于 D 版。原文证据为 \S4 & E5，2 数据集各 1 划分 & 三个 GBDT 中至少两个的 TD 版更低记为支持 & 部分支持 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\singlespacing
+\captionof{table}{各项状态对应的读数与结果文件}
+\label{tab:C2}
+\singlespacing
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}P{0.95cm}L P{5.3cm}@{}}
+\toprule
+编号 & 读数依据 & 判定过程 \\
+\midrule
+C1 & \dsbank{}：\realmlp{} 0.2086$\pm$0.0072，\lgbm{} 0.1968，\cat{} 0.1974，\xgb{} 0.1977。\dscpu{}：\realmlp{} 0.1279$\pm$0.0070，\xgb{} 0.1321，\lgbm{} 0.1330，\cat{} 0.1645 & 分类两家都没低于，本数据集不支持；回归两家都高于 \realmlp{}，且领先 \cat{} 远大于 1 个标准差，本数据集支持；合并为部分支持 \\
+C2 & 完整版 \dsbank{} 0.2100$\pm$0.0050、\dscpu{} 0.1228$\pm$0.0062。去 PBLD 后 0.2075 与 0.1276。去缩放层后 0.2152 与 0.1202 & 去 PBLD 只在 \dscpu{} 上 3/3 上升，去缩放层只在 \dsbank{} 上 3/3 上升，各自只在一个数据集成立 \\
+C3 & \dsbank{} 上三个 GBDT 误差 0.1968 至 0.1977 且耗时 0.75 至 2.05 s，\realmlp{} 为 0.2086 与 73.7 s；\dscpu{} 上 \realmlp{} 误差最低 & 分类被严格支配，回归不被支配，合并为部分支持 \\
+C4 & \dsbank{} TD 更优 1/3；\dscpu{} TD 更优 2/3，其中 \cat{} 的库默认版低 0.0370 & 合计 3/6，按至少两个更低的冻结标准只有 \dscpu{} 满足 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+由读数直接推出三条措辞约束，正文与图表均按此执行。第一，回归上 \realmlp{} 领先 \xgb{} 仅 0.0042，约为其自身标准差的 0.6 倍，落在噪声量级内，只能写相当或略优。第二，分类上落后 \lgbm{} 0.0118，约为自身标准差的 1.6 倍，超出噪声，可以写落后，但不做显著性检验，因为 10 个划分共享同一份数据。第三，消融效应量为 0.0025 至 0.0052，配对差标准差为 0.0018 至 0.0026，约为 1.1 至 2.1 倍，$n{=}3$ 只能写方向一致，不得写显著，移除组件后误差下降的那一半同样如实报出。
+
+\clearpage
+\section*{\mbox{附录 D\quad 原文与本项目设置差异表}}
+
+正文表~\ref{tab:diff} 为节选，完整差异见表~\ref{tab:D1}，其中改变原因一列在正文中省略。
+
+\setcounter{table}{0}
+\renewcommand{\thetable}{D\arabic{table}}
+
+\begin{center}
+\singlespacing
+\captionof{table}{本项目与原文设置的全部差异}
+\label{tab:D1}
+\singlespacing
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}P{1.9cm}P{3.1cm}P{3.1cm}P{2.6cm}L@{}}
+\toprule
+项目 & 原论文 & 本项目 & 改变原因 & 可能影响 \\
+\midrule
+代码版本 & v3 版作者代码 & \texttt{pytabkit} 1.8.0 发行版，锁定版本，不手改源码 & 用发行版保证他人可复跑 & TD 默认值若有微调，数值会小幅漂移，方向性结论不受影响 \\
+数据与划分 & 3 个基准共 118、90、46 个数据集，每个 10 个划分 & 仅 Grinsztajn 基准的 2 个数据集，各 10 个划分 & 两周与单机 CPU 的预算约束，该基准训练集上限 10K & 不能复现基准平均排名，只能检验单数据集趋势，这是最主要的边界 \\
+对照数值协议 & 归档结果为 70/9/21，每数据集 3 个划分，GPU 执行，旧版基准 & 60/20/20，10 个划分，纯 CPU，新版基准 & 归档只提供这一种设置，重跑原文管线需 GPU 与 97 GB 参考拟合包 & 绝对差包含协议差异；分类侧三个 GBDT 的差不超过 0.0005，回归侧最大 0.0117，说明管线等价 \\
+预处理 & 删除数值缺失行，类别缺失编码为单独一类，数值列稳健缩放与平滑裁剪 & 同左，缩放与嵌入由库内部完成 & 保持一致 & 若缺失情况与原文不同，样本数会略有差异，实际行数已记入数据卡 \\
+模型规模 & RealMLP 3$\times$256，256 轮，批量 256 & 同左，未缩减 & 规模本就在 CPU 可承受范围 & 无 \\
+训练预算 & GBDT 1000 棵树，网络 256 轮，均按验证集选最佳迭代 & 同左，取库内置 TD 默认 & 保持公平比较 & 无 \\
+硬件与精度 & 报时用 CPU，float32 & 仅 CPU，固定 14 线程，float32 & 本机无独立 GPU & 绝对耗时不可跨机比较，只比较同机内的相对关系 \\
+指标与后处理 & 错误率或 1 减 AUROC，nRMSE，SGM 取 $\varepsilon{=}0.01$ & 主指标同左；SGM 只在数据集层登记，另补 accuracy、交叉熵、RMSE、MAE、$R^2$ & 单数据集下 SGM 无跨数据集聚合，辅助指标只用于差异诊断 & SGM 绝对值不与原文 Figure 2 相减，结论不依赖 SGM \\
+消融方式 & 累积消融，每步重调最佳学习率 & 逐项移除，学习率沿用 TD 默认 & 累积消融需为每步重调，成本超出预算 & 只能说明该组件在 TD 配置下是否必要，不说明加入顺序的贡献 \\
+计时干预 & 未提及 & 每个数据集与模型组合的首条拟合前预热 1 轮并丢弃 & 消除 Windows 上线程池冷启动 & 只影响耗时，不影响误差，预热前后同一次拟合误差均为 0.2150 \\
+E5 覆盖范围 & \S4 对全部模型比较 TD 与库默认 & 只比较三个 GBDT，单划分 & 库未提供 \realmlp{} 的库默认接口，预算只够 1 个划分 & 结论只对三个 GBDT 成立，且单划分无标准差，只陈述方向 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\clearpage
+\section*{\mbox{附录 E\quad 实验记录表}}
+
+每次正式实验在启动前登记，运行后补记结果。表~\ref{tab:E1} 为台账，保留编号、时间、目的、结果与异常，命令、配置指纹与产物路径的完整记录见仓库 \texttt{docs/experiment\_log.md}。
+
+\setcounter{table}{0}
+\renewcommand{\thetable}{E\arabic{table}}
+
+\begin{center}
+\singlespacing
+\captionof{table}{共 108 次拟合与 2 次非训练核对的实验台账}
+\label{tab:E1}
+\singlespacing
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}P{1.75cm}P{2.4cm}L P{3.3cm}P{1.6cm}@{}}
+\toprule
+编号与时间 & 目的与唯一变化 & 结果摘要 & 异常与处理 & 代码版本 \\
+\midrule
+E0\quad 12-09 & 冒烟，验证下载至落盘全链路，只变模型 & 4 轮训练，\realmlp{} acc 0.7821、耗时 9.391 s，三家 GBDT 为 0.7987 至 0.8025 & 抓取接口崩溃，改为自建解析；冒烟结果移出正式目录 & 无提交 \\
+E1\quad 12-09 & 数据与指标核验，不训练 & \dsbank{} 10578$\times$8，两类各 5289；\dscpu{} 8192$\times$22，无缺失无重复 & 规模与原文 Table C.24、C.25 一致 & \texttt{5ddcb93} \\
+E2-0\quad 15:55 至 16:34 & 首次正式矩阵，跑至 40 次中止 & 前 5 条 71.0 至 82.7 s，后 5 条 131.4 至 958.7 s & 全程电池供电并反复进入待机，计时被计入，判定为环境问题，40 条结果作废删除，插电后整批重跑 & 混合 \\
+E2-1 与 E3-1\quad 18:32 至 19:01 & 正式矩阵，2 数据集 4 方法 10 划分，共 80 次 & 80 条全部成功。分类 \lgbm{} 0.1968 至 \realmlp{} 0.2086；回归 \realmlp{} 0.1279 至 \cat{} 0.1645 & 首条拟合墙钟 188.11 s、并行度 197.5\%，加 1 轮预热后重跑为 81.36 s，误差 0.2150 不变；未做不加预热的对照；中断后定向补齐 6 条 & \texttt{5ddcb93} \\
+E4-a\quad 19:01 & 效率分析，复用计时字段，0 次新增拟合 & \dsbank{} \realmlp{} 73.7 s 对 GBDT 0.75 至 2.05 s；\dscpu{} 58.8 s 对 1.90 至 8.12 s & 首次绘图有标签压线与刻度重叠，改绘图代码重绘，数据未动 & \texttt{5ddcb93} \\
+E4-b\quad 19:10 至 19:28 & 组件消融，2 数据集 3 变体 3 划分，共 18 次 & 完整版 0.2100 与 0.1228；去 PBLD 为 0.2075 与 0.1276；去缩放层为 0.2152 与 0.1202 & 18 条全部成功；完整版 6 条与主矩阵逐位相同，确认走同一训练路径；变体开关经构造核验并非空跑 & \texttt{5ddcb93} 加预热补丁 \\
+E5\quad 21:46 & TD 与库默认比较，3 个 GBDT 各 2 数据集单划分，共 6 次 & TD 更优 3/6；\dscpu{} 的 \cat{} 库默认版低 0.0370 & 方向与主矩阵一致，属该模型固有问题；库无 \realmlp{} 的库默认接口，故不覆盖 & \texttt{273dd27} \\
+E6\quad 22:30 至 22:56 & 原文归档逐数据集数值核对，不训练 & 分类排名 4/4 一致，GBDT 绝对差不超过 0.0005，回归 \realmlp{} 差 $+0.0006$ & 首次下载中断，断点续传后校验一致；标准差口径首版有误已修正；两处重复默认值取较晚一条 & \texttt{a3136b0} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+三条补记说明，均保留事实而不改时间戳。第一，E2-1 与 E3-1 为运行结束后补登，原计划启动前登记，实际因后台启动未同步写入。第二，E4-b 与 E5 同样为运行后补登，启动前登记的做法未在本次落实。第三，E6 推翻早期判断。前期曾认定原文未公开单数据集数值、绝对差不可计算，核查作者归档后发现逐数据集结果可得，该判断有误，更正在 \S\ref{sec:compare} 与本节一并完成，原判断在修订记录中保留。
+
+\clearpage
+\section*{\mbox{附录 F\quad 最终提交自查表}}
+
+自查按指导书 9.1 的提交清单与附录 F 的十六条逐项进行，末行另加版本冻结一项，表~\ref{tab:F1} 左侧为检查项，右列给出可核查位置。
+
+\setcounter{table}{0}
+\renewcommand{\thetable}{F\arabic{table}}
+
+\begin{center}
+\singlespacing
+\captionof{table}{提交前的逐项自查与证据位置}
+\label{tab:F1}
+\singlespacing
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}P{0.85cm}L P{4.4cm}P{1.25cm}@{}}
+\toprule
+序号 & 检查项 & 证据位置 & 状态 \\
+\midrule
+1 & 论文年份、发表信息、代码与数据链接已核实并引用 & 附录 A，参考文献第 1 至 3 条 & 满足 \\
+2 & 报告明确指出复现的主张与对应的表或图 & \S1.2，\S2.3，附录 C & 满足 \\
+3 & 主方法与基线使用相同数据、指标与可解释预算 & \S3.4，表~\ref{tab:config} & 满足 \\
+4 & 保留全部种子结果，不只保留最好一次 & \texttt{results/raw/runs.csv} 80 条 & 满足 \\
+5 & 主要数字可在原始记录中找到 & 汇总目录下的数字清单，逐项附公式与字段出处 & 满足 \\
+6 & 至少完成一项消融、效率或鲁棒性分析 & \S5.1 组件消融，\S4.4 资源开销，附录 E & 满足 \\
+7 & 扩展实验已说明事先假设、控制变量与负结果 & \S5.2，附录 C 的 C4 行 & 满足 \\
+8 & 原文与本项目的全部重要差异已列出 & 附录 D & 满足 \\
+9 & 每张图表有编号、标题、单位并在正文解释 & 图 1 至 7，表 I 至 XI & 满足 \\
+10 & README 含环境、数据、命令、耗时与预期输出 & \texttt{README.md}，\texttt{REPRODUCTION.md} & 满足 \\
+11 & 在新目录测试过关键复跑命令 & \texttt{REPRODUCTION.md} 的命令段，\texttt{README.md} 的复跑一节 & 满足 \\
+12 & 外部代码、数据、图片、文字与生成式 AI 均已披露 & \S8 前的 AI 使用声明，附录 D & 满足 \\
+13 & 参考文献逐条核查，正文引用与文末条目对应 & 共 11 条，逐条核对作者与年份 & 满足 \\
+14 & 提交包不含账号、密钥、隐私与缓存文件 & \texttt{.gitignore}，\texttt{SECURITY.md} & 满足 \\
+15 & 组队项目贡献可由记录证明 & 个人独立完成，\texttt{DECLARATION.md} & 满足 \\
+16 & 已准备回答方法、公平性、差异原因与本人贡献 & 附录 C 至 E 为问答依据 & 满足 \\
+17 & 版本冻结，标签对应代码、文档与结果 & 标签 \texttt{v1.0.0}，本地与远端均可查 & 满足 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+四道闸门的完成情况如下。G1 选题自评 14 分且三项非零。G2 链路经 E0 与 E1 验证，数据与版本已固定。G3 证据由 80 次主矩阵、18 次消融与 6 次扩展构成。G4 交付中报告图表、三档汇报材料、口述问答与提交包清单均已齐备，版本冻结见标签 \texttt{v1.0.0}。
+
+\section*{\mbox{附录 G\quad 示例论文与学习资源}}
+
+指导书附录 G 为选题阶段的示例论文与学习资源清单，属参考资料，不属项目交付物，故不在此收录。选题时的六篇候选论文与三轮阅读笔记保留在仓库 \texttt{docs/paper\_reading.md}，排序依据与淘汰理由见同文件末节。
+
+\clearpage
+\section*{\mbox{附录 H\quad 两周任务看板}}
+
+\setcounter{table}{0}
+\renewcommand{\thetable}{H\arabic{table}}
+
+\begin{center}
+\singlespacing
+\captionof{table}{第 15 周与第 16 周各九个课次的任务看板}
+\label{tab:H1}
+\singlespacing
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}P{1.1cm}L P{4.4cm}P{1.55cm}@{}}
+\toprule
+课次 & 计划任务 & 交付物 & 状态 \\
+\midrule
+1 & 读指导书与规范，确认硬性条件；论文初筛 6 篇并排序 & 选题审批表 14/14，候选排序 & 完成 \\
+2 & 论文三轮阅读，定位官方代码与数据 & 事实卡，\texttt{paper\_reading.md}，数据卡 & 完成 \\
+3 & 环境贯通与数据核验，冻结核心主张与判定标准 & 依赖文件，E0 与 E1 记录，附录 C & 完成 \\
+4 & 实现代码骨架与测试，跑正式矩阵 & \texttt{src/}、\texttt{tests/}、\texttt{runs.csv} & 完成 \\
+5 & 汇总主结果表，核对 SGM 表 & \texttt{summary} 与 \texttt{main\_table} & 完成 \\
+6 & 效率分析与组件消融，差异诊断定稿 & 消融表，附录 D & 完成 \\
+7 & 六张必备表与七张图，报告初稿 & 图 1 至 7，表 I 至 XI，本报告 & 完成 \\
+8 & 三层汇报材料，复跑核对与口述问答 & 三档讲稿见 \texttt{REPORT/slides/}，问答见 \texttt{docs/oral\_qa.md}，复跑见 \texttt{REPRODUCTION.md} & 完成 \\
+9 & 冻结版本标签并提交 & 标签 \texttt{v1.0.0}，提交包 ZIP 与 \texttt{docs/SUBMISSION.md} & 完成 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+关键路径为选题、链路、正式矩阵、汇总、分析、成稿、冻结。最耗时的一环是 80 次正式拟合，墙钟约 25 分钟，已跑完并落盘。若日后需重跑，按指导书 \S13.2 的顺序降级：先减数据集，再减非核心基线，再缩模型，最后减轮次，不取消基线，不改判定标准。
