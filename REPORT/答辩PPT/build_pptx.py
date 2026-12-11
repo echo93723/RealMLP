@@ -431,7 +431,7 @@ def build_slides() -> list[Slide]:
         ("02", "方法与复现边界", "数据划分、默认配置与实验范围"),
         ("03", "主结果与差异", "分类与回归结果及归档对照"),
         ("04", "组件作用与局限", "消融发现、失败经验与后续验证"),
-        ("05", "可复现性与问答", "命令配置对应与常见质询"),
+        ("05", "可复现性与证据入口", "命令配置对应与独立评测路径"),
     ]
     for i, (num, name, desc) in enumerate(contents):
         y = 152 + i * 98
@@ -608,9 +608,9 @@ def build_slides() -> list[Slide]:
     )
     slides.append(s)
 
-    # 7 Analysis and limits
+    # 7 Component contribution
     s = Slide(7)
-    header(s, "分析与讨论", "组件贡献、局限与后续验证", 7)
+    header(s, "消融分析", "组件贡献：作用随任务反转", 7)
     s.rect(60, 152, 720, 296, fill=WHITE, line=LINE, radius=True)
     s.image("ablation_error.png", 66, 158, 708, 284)
     card(
@@ -618,32 +618,21 @@ def build_slides() -> list[Slide]:
         810,
         152,
         410,
-        86,
-        "新发现",
-        "分类侧缩放层必要、PBLD 不必要；回归侧相反。",
-        title_px=21,
+        132,
+        "分类侧",
+        "去缩放层 3/3 变差，去 PBLD 3/3 变好。缩放层必要。",
+        title_px=22,
         body_px=17,
     )
     card(
         s,
         810,
-        250,
+        296,
         410,
-        86,
-        "失败经验",
-        "CPU 时间—精度优势未复现，训练时间为 GBDT 的 7.2 至 98.2 倍。",
-        title_px=21,
-        body_px=17,
-    )
-    card(
-        s,
-        810,
-        348,
-        410,
-        100,
-        "下一步",
-        "同协议重跑原文管线；扩展到更多数据集与类别特征。",
-        title_px=21,
+        152,
+        "回归侧",
+        "去 PBLD 3/3 变差，去缩放层 3/3 变好。PBLD 必要。",
+        title_px=22,
         body_px=17,
     )
     s.rect(60, 476, 1160, 164, fill=PRIMARY, radius=True)
@@ -652,7 +641,7 @@ def build_slides() -> list[Slide]:
         486,
         1120,
         144,
-        "结论：实验管线复现成功；原文的强主张在本样本上只得到部分支持。\n可重复出现的负结果有证据价值，不等于复现失败。",
+        "逐项移除回答的是该组件在 TD 配置下是否必要。\n未重调学习率，因此不推断组件在其他配置下的作用。",
         px=22,
         color=WHITE,
         bold=True,
@@ -661,9 +650,51 @@ def build_slides() -> list[Slide]:
     )
     slides.append(s)
 
-    # 8 Reproducibility check
+    # 8 Boundary and next steps
     s = Slide(8)
-    header(s, "可复现性", "命令、配置与独立评测", 8)
+    header(s, "讨论", "研究边界与后续验证", 8)
+    card(
+        s,
+        60,
+        152,
+        560,
+        300,
+        "结论",
+        "实验管线复现成功：分类排名与归档 4/4 一致，三个 GBDT 绝对差不超过 0.0005。\n\n原文强主张在本样本上只得到部分支持，负结果可重复。",
+        title_px=24,
+        body_px=19,
+    )
+    card(
+        s,
+        660,
+        152,
+        560,
+        300,
+        "边界",
+        "只覆盖两个低维纯数值数据集，单机 CPU 与 10 个共享数据的划分。\n\n时间差含硬件、库版本与划分协议因素，不能外推为基准平均排名。",
+        title_px=24,
+        body_px=19,
+    )
+    s.rect(60, 480, 1160, 160, fill=LIGHT, line=PRIMARY, radius=True)
+    s.text(
+        80, 492, 1120, 136, "后续验证", px=22, color=PRIMARY, bold=True, valign="middle"
+    )
+    s.text(
+        80,
+        532,
+        1120,
+        92,
+        "按原文正文协议重跑完整管线；扩展到更多数据集与带类别特征的任务；补足同硬件条件下的时间对照。",
+        px=20,
+        color=TEXT,
+        line_spacing=1.3,
+        valign="middle",
+    )
+    slides.append(s)
+
+    # 9 Reproducibility check
+    s = Slide(9)
+    header(s, "可复现性", "命令、配置与独立评测", 9)
     card(
         s,
         60,
@@ -697,49 +728,6 @@ def build_slides() -> list[Slide]:
         title_px=22,
         body_px=17,
     )
-    slides.append(s)
-
-    # 9 Q&A
-    s = Slide(9)
-    header(s, "答辩问答", "常见质询与证据位置", 9)
-    qas = [
-        (
-            "为什么选这两个数据集？",
-            "OpenML ID 固定、纯数值、低维、万级样本，单机 CPU 可完成；均属 Grinsztajn 基准。",
-        ),
-        (
-            "哪个模块是核心贡献？",
-            "没有新增算法；贡献是冻结判据与可审计复现。技术核心为缩放层、PBLD、NTP 与两项调度。",
-        ),
-        (
-            "怎样保证基线公平？",
-            "同一划分、同一指标、同一预算，四个模型都用 TD 默认值，不逐数据集调参。",
-        ),
-        (
-            "最大差异是什么？",
-            "时间 7.2 至 98.2 倍；回归 LGBM 相对差 +9.6%，需同协议重跑验证。",
-        ),
-        (
-            "再给一周先验证什么？",
-            "先按原文正文协议重跑管线，再扩展到更多数据集和带类别特征的任务。",
-        ),
-        (
-            "你本人具体完成了什么？",
-            "实验设计、脚本编写、运行、逐字核对、报告与答辩材料；AI 使用范围见 DECLARATION.md。",
-        ),
-    ]
-    for i, (q, a) in enumerate(qas):
-        col = i % 2
-        row = i // 2
-        x = 60 + col * 600
-        y = 152 + row * 164
-        s.rect(
-            x, y, 560, 148, fill=PALE if row % 2 == 0 else WHITE, line=LINE, radius=True
-        )
-        s.text(
-            x + 18, y + 12, 524, 34, q, px=21, color=PRIMARY, bold=True, valign="middle"
-        )
-        s.text(x + 18, y + 52, 524, 84, a, px=17, color=TEXT, line_spacing=1.28)
     slides.append(s)
 
     # 10 End
