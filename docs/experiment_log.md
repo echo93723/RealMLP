@@ -18,12 +18,13 @@
 | 数据与划分 | bank-marketing，1 个划分（seed=0），60/20/20 |
 | 关键超参 | 4 epochs、batch 256、CPU、14 线程；基线用 TD 默认 |
 | 代码版本 | `git init` 前的首次冒烟，`git_commit` 字段记录为 `unknown`（已知缺陷，正式实验已修复） |
-| 结果摘要 | realmlp acc 0.7821 / CE 0.4670 / 1.588 s；xgb 0.8025 / 3.463 s；lgbm 0.8010 / 3.353 s；catboost 0.7987 / 2.440 s |
+| 结果摘要 | realmlp acc 0.7821 / CE 0.4670 / 9.391 s；xgb 0.8025 / 12.941 s；lgbm 0.8010 / 7.107 s；catboost 0.7987 / 3.871 s |
 | 异常与处理 | ① `fetch_openml` 崩溃 → 改为自建 ARFF 解析；② 冒烟结果混入 `results/raw/` → 归档到 `results/smoke/` |
 | 产物 | `results/smoke/runs.csv`、`results/smoke/runs_json/*.json` |
 
-> 说明：4 epoch 的指标**不能**用于任何结论，只用于确认链路与估算耗时。按 1.588 s/4 epoch
-> 线性外推，256 epoch 约 100 s/次，80 次正式拟合约 1 小时。
+> 说明：4 epoch 的指标**不能**用于任何结论，只用于确认链路与估算耗时。计时以
+> `results/smoke/raw/runs.csv` 为准；早期草稿中的 1.588 s 系笔误，2026-12-11 对账时按归档记录
+> 更正为 9.391 s。4 epoch 的线性外推不成立，固定开销占主导，正式单次实测 58.8 至 73.7 s。
 
 ## E1 数据与指标核验
 
@@ -138,7 +139,7 @@
 | 数据与划分 | 作者归档 `grinsztajn_results.csv.gz`（91,446,250 B，gzip 校验通过，解压 350,572,008 B，sha256 `603e7671…92b4d74`）。官方描述："Results on the old version of the Grinsztajn et al. (2022) benchmark"，43 个数据集。取 `sweep_name` 以 `_default_0` 结尾的行 = TD 默认配置直接评估，**每数据集 3 个划分**；原文划分为 70/9/21（`train_prop=0.7`、`val_test_prop=0.3`），`model__device=cuda:0` |
 | 关键超参 | 不适用（无训练）。口径换算：`error = 1 − accuracy`、`nRMSE = √(1 − R²)`；回归的 √(1−R²) 与归档自带 RMSE 列表自洽（四个模型反推 `std(y) ≈ 18.59` 一致） |
 | 代码版本 | `a3136b0`（main）+ 工作区未提交的 `extract_paper_reference.py`、`make_comparison.py` |
-| 结果摘要 | 分类：四模型排名 **4/4 一致**，三个 GBDT 绝对差 ≤ 0.0004，RealMLP 复现比原文低 0.0068。回归：RealMLP 原文 0.1273 vs 复现 0.1279（+0.0006），CatBoost 垫底两侧一致，前三名互换但最大差 0.0117 < 10 划分 std。TD/D 方向：**4/4 一致**，含 cpu_act CatBoost 反转（原文 D 低 0.0442、复现低 0.0370） |
+| 结果摘要 | 分类：四模型排名 **4/4 一致**，三个 GBDT 绝对差 ≤ 0.0005，RealMLP 复现比原文低 0.0068。回归：RealMLP 原文 0.1273 vs 复现 0.1279（+0.0006），CatBoost 垫底两侧一致，前三名互换但最大差 0.0117 < 10 划分 std。TD/D 方向：**4/4 一致**，含 cpu_act CatBoost 反转（原文 D 低 0.0442、复现低 0.0370） |
 | 异常与处理 | ① 首次下载中断（EOFError），断点续传后与元数据 `filesize=91446250` 完全一致，gzip 全量解压通过才使用。<br>② `std_test_score` 在回归里是**原始 RMSE 的标准差**（不是 R² 的），首版脚本按 R² 传播得出 ±0.18 的荒谬区间，已改为从 `test_scores` 的 RMSE 列表按 `std(y)` 归一。<br>③ `david_xgboost_regressor` 在 cpu_act 有两条 `_default_0`（2024-02 与 2024-03 两批），脚本按 `_timestamp` 取较晚一条并记录 `n_duplicate_defaults`。<br>④ 归档中 `david_not_simple` / `david_not_simple_regressor` 判为 RealMLP 的**高置信推断**，不是作者明示：依据是其超参空间逐项吻合 RealMLP 的特征（`hidden_sizes ∈ {[256,256,256], [512], [64×5]}`、`num_emb_type ∈ {pl, none, pbld, plr}`、`add_front_scale`、`ls_eps ∈ {0.1, 0.0}`），且 pytabkit 1.8.0 源码中已无此名（全文检索 131 个文本文件 0 命中），作者代码包亦无。命名本身无一手文档佐证，故不作「非猜测」表述；若该映射有误，6.2 中 RealMLP 一行（原文 0.2154 / 0.1273）即为不可用，其余三个 GBDT 行不受影响。<br>⑤ **不改变 C1–C4 的判定**：冻结标准只看本项目 10 划分结果，原文值只用于解释负结果是否合理 |
 | 产物 | `data/external/grinsztajn_results.csv.gz`（不入库）、`results/summary/paper_reference.csv`、`results/summary/paper_vs_repro.csv`、`results/summary/paper_vs_repro.md`、`scripts/extract_paper_reference.py`、`scripts/make_comparison.py` |
 

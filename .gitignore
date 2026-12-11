@@ -36,3 +36,14 @@ data/external/
 .ipynb_checkpoints/
 .DS_Store
 Thumbs.db
+
+# LaTeX 中间文件
+REPORT/latex/*.aux
+REPORT/latex/*.log
+REPORT/latex/*.out
+REPORT/latex/*.toc
+REPORT/latex/*.synctex.gz
+
+# LaTeX 编译产物与旧版归档（成品 PDF 放在仓库根目录）
+REPORT/latex/*.pdf
+REPORT/latex/archive/

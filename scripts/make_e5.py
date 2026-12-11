@@ -12,9 +12,13 @@ from __future__ import annotations
 
 import argparse
 import csv
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from plot_style import MODEL_LABELS, MODEL_STYLE, apply_style  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 MODEL_ORDER = ["xgb", "lgbm", "catboost"]
@@ -137,54 +141,125 @@ def write_markdown(table: list[dict[str, object]], target: Path) -> None:
 
 
 def plot(table: list[dict[str, object]], out_dir: Path) -> Path:
+    """Dumbbell chart: hollow end = tuned default, filled end = library default.
+
+    Grouped bars would need a zero-based axis and every gap here sits in the
+    third decimal, so the bars would look identical; a slope chart hides the
+    left-hand values behind each other because the three TD errors differ by
+    less than 0.004.  A horizontal dumbbell gives each model its own row, so
+    both the size and the direction of the change stay readable.
+    """
+    from matplotlib.lines import Line2D
+
     datasets = sorted({str(row["dataset"]) for row in table})
     figure, axes = plt.subplots(
-        1, len(datasets), figsize=(5.2 * len(datasets), 3.6), squeeze=False
+        1, len(datasets), figsize=(3.2 * len(datasets), 2.55), squeeze=False
     )
-    width = 0.36
+    titles = {
+        "bank-marketing": "(a) bank-marketing, classification",
+        "cpu_act": "(b) cpu_act, regression",
+    }
     for axis, dataset in zip(axes[0], datasets, strict=True):
-        subset = {str(row["model"]): row for row in table if row["dataset"] == dataset}
-        positions = list(range(len(MODEL_ORDER)))
-        for offset, (key, color, label) in enumerate(
-            [("td_error", TD_COLOR, "TD"), ("d_error", D_COLOR, "D")]
-        ):
-            values = [float(subset[name][key]) for name in MODEL_ORDER]
-            axis.bar(
-                [p + (offset - 0.5) * width for p in positions],
-                values,
-                width=width,
-                color=color,
-                label=label,
+        subset = {str(row["model"]): row for row in table if str(row["dataset"]) == dataset}
+        rows = list(MODEL_ORDER)
+        positions = list(range(len(rows) - 1, -1, -1))
+        low, high = [], []
+        for position, model in zip(positions, rows, strict=True):
+            style = MODEL_STYLE[model]
+            row = subset[model]
+            td = float(row["td_error"])
+            d = float(row["d_error"])
+            low.append(min(td, d))
+            high.append(max(td, d))
+            axis.plot(
+                [td, d],
+                [position, position],
+                color=style["color"],
+                linewidth=2.2,
+                alpha=0.45,
+                solid_capstyle="round",
+                zorder=2,
             )
-            for position, value in zip(positions, values, strict=True):
-                axis.text(
-                    position + (offset - 0.5) * width,
-                    value,
-                    f"{value:.4f}",
-                    ha="center",
-                    va="bottom",
-                    fontsize=7,
-                )
-        axis.set_xticks(positions)
-        axis.set_xticklabels([MODEL_LABEL[name] for name in MODEL_ORDER], fontsize=9)
-        axis.set_title(f"{dataset} (lower is better)")
-        axis.set_ylabel("error (1 - accuracy or nRMSE)")
-        axis.grid(axis="y", alpha=0.25)
-        axis.set_axisbelow(True)
-        axis.set_ylim(
-            0,
-            max(
-                float(subset[name][key])
-                for name in MODEL_ORDER
-                for key in ("td_error", "d_error")
+            axis.plot(
+                td,
+                position,
+                linestyle="none",
+                marker="o",
+                markersize=6.4,
+                markerfacecolor="white",
+                markeredgecolor=style["color"],
+                markeredgewidth=1.5,
+                zorder=3,
             )
-            * 1.22,
+            axis.plot(
+                d,
+                position,
+                linestyle="none",
+                marker="o",
+                markersize=6.4,
+                color=style["color"],
+                zorder=3,
+            )
+            axis.annotate(
+                f"{d - td:+.4f}",
+                (0.5 * (td + d), position),
+                textcoords="offset points",
+                xytext=(0, 8),
+                ha="center",
+                va="bottom",
+                fontsize=6.8,
+                color="#5F5F5F",
+            )
+        span = max(high) - min(low)
+        axis.set_xlim(min(low) - 0.12 * span, max(high) + 0.12 * span)
+        axis.set_yticks(positions)
+        axis.set_yticklabels([MODEL_LABELS[name].replace("-TD", "-TD") for name in rows])
+        axis.set_ylim(-0.50, len(rows) - 0.30)
+        axis.set_title(titles.get(dataset, dataset))
+        axis.set_xlabel(
+            "error (1 - accuracy)" if dataset == "bank-marketing" else "nRMSE"
         )
-        axis.legend(frameon=False, fontsize=8, loc="upper right")
-    figure.tight_layout()
+        axis.grid(axis="x", alpha=0.7)
+        axis.grid(axis="y", visible=False)
+        if dataset == datasets[0]:
+            handles = [
+                Line2D(
+                    [],
+                    [],
+                    marker="o",
+                    linestyle="none",
+                    markersize=6.0,
+                    markerfacecolor="white",
+                    markeredgecolor="#5A5A5A",
+                    markeredgewidth=1.3,
+                    label="TD (tuned)",
+                ),
+                Line2D(
+                    [],
+                    [],
+                    marker="o",
+                    linestyle="none",
+                    markersize=6.0,
+                    color="#5A5A5A",
+                    label="D (library)",
+                ),
+            ]
+            legend_handles = handles
+    figure.legend(
+        legend_handles,
+        [handle.get_label() for handle in legend_handles],
+        loc="lower center",
+        ncol=2,
+        frameon=False,
+        bbox_to_anchor=(0.5, -0.02),
+        fontsize=7.6,
+        handletextpad=0.5,
+        columnspacing=1.6,
+    )
+    figure.tight_layout(rect=(0, 0.10, 1, 1), w_pad=3.0)
     target = out_dir / "e5_td_vs_default.png"
     target.parent.mkdir(parents=True, exist_ok=True)
-    figure.savefig(target, dpi=200)
+    figure.savefig(target)
     plt.close(figure)
     return target
 

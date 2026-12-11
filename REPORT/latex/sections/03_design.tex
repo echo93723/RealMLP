@@ -1,0 +1,129 @@
+\section{\mbox{复现设计}}
+
+\subsection{复现目标与判定标准}
+
+复现目标按指导书 \S3.4 的句式写为：在 Grinsztajn 基准的两个数据集、各 10 个随机 60/20/20 划分上，按原论文的实验协议比较 RealMLP-TD 与 XGB-TD、LGBM-TD、CatBoost-TD 四个默认配置，检验“TD 默认值使 MLP 的误差不高于默认 GBDT”这一核心变量是否带来预期变化，并分析资源开销与失败情形。
+
+为避免看到结果再定标准，判定标准在正式实验前写入主张与证据对照表并冻结，事后只填状态、不改标准\cite{repo}。与本文相关的四条如下。C1：误差均值同时低于 XGB 与 LGBM、且与 CatBoost 的差值不超过 1 个标准差记为支持，只低于其中一家记为部分支持，两家都不低于记为不支持。C2：移除组件后两个数据集的误差都上升记为支持，只有一个数据集成立记为部分支持。C3：若某数据集上存在同时更快且更准的 GBDT，则 RealMLP 在该数据集上被严格支配。C4：三个 GBDT 中至少两个的调优默认值优于库默认值记为支持。这些标准只使用本项目的数据，不引用原文数值；完整表格与事后填写状态见附录 C。
+
+\subsection{数据与划分}
+
+两个数据集均取自 Grinsztajn 等人整理的表格基准，通过 OpenML 以固定 \texttt{data\_id} 下载，\dsbank{} 为 44126，\dscpu{} 为 44132，并记录文件 SHA-256 以便核对。两者都不含类别列，也不含缺失值，原始行数等于清洗后行数；RealMLP 的类别嵌入分支在本复现中不会被触发，这是理解后文消融结果的前提。
+
+划分按原文 \S2.2 的协议独立抽取 10 次，比例为 60/20/20，分类任务按标签分层，回归任务不分层。与用同一种子重新算一遍不同，本项目把 20 份划分的行号落盘为索引文件，覆盖全部样本且无重复，第三方可以逐行核对某个样本落在哪个子集。数据规模与划分结果见表~\ref{tab:data}。
+
+\begin{table}[H]
+\caption{两个数据集各按 60/20/20 抽取十个划分}
+\label{tab:data}
+\centering
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+数据集 & 任务 & 行数 & 数值特征 & train/val/test\\
+\midrule
+\dsbank & 二分类 & 10578 & 7 & 6346/2116/2116\\
+\dscpu   & 回归   & 8192  & 21 & 4914/1639/1639\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{评价指标}
+
+分类主指标为错误率，回归主指标为归一化 RMSE：
+\begin{equation}
+\mathrm{err}=1-\mathrm{accuracy},\qquad
+\mathrm{nRMSE}=\frac{\mathrm{RMSE}(y,\hat y)}{\mathrm{std}(y)} .
+\end{equation}
+其中 $\mathrm{std}(y)$ 取测试集上的总体标准差，故 nRMSE 与 $\sqrt{1-R^{2}}$ 等价，与原文 \S2.2 的写法一致。两者都是越低越好，量纲与数据集尺度无关，因此可以跨数据集比较方向。跨数据集聚合时，原文用平移几何平均 SGM$_{\varepsilon=0.01}$，先对每个数据集的 10 个划分取对数平均，再按数据集加权：
+\begin{equation}
+\mathrm{SGM}_{\varepsilon}=\exp\!\Big(\sum_{m=1}^{M}\frac{w_m}{N}\sum_{j=1}^{N}\ln(\mathrm{err}_{mj}+\varepsilon)\Big),\qquad
+w_m=\frac{1}{M},\ \varepsilon=0.01 .
+\end{equation}
+本项目每个任务只有 $M=1$ 个数据集，外层权重不起作用，剩下的只是单个数据集内 10 个划分的几何平均。汇总以数据集为单位，表~\ref{tab:main} 的数值一律是 10 个划分的算术平均；若严格按上式逐划分计算，读数会比算术平均高 0.0094 至 0.0099，差额来自 $\varepsilon$ 留在对数内，与模型差异无关。本文因此只把 SGM 作为与原文同名的读数登记，判断一律基于算术平均与配对胜负。
+
+所有指标先在每个划分上单独计算，再报告 10 个划分的均值与样本标准差，$\mathrm{ddof}$ 取 1。标准差描述划分间的波动，不是置信区间；本文也不做显著性检验，因为 10 个划分共享同一份数据，不构成 10 次独立重复。
+
+\subsection{方法与配置}
+
+四个模型全部通过 \texttt{pytabkit} 的 TD 类构造，本项目\emph{不手写任何超参数}，只传入设备、随机种子、训练轮数、批量、线程数与日志级别这 6 个运行参数，其余交给库内置的默认值。这一点由单元测试固定下来：若有人显式传入 \texttt{num\_emb\_type} 一类开关，而它的默认值是 \texttt{None}，就会覆盖 TD 配置，测试即失败。关键预算见表~\ref{tab:config}。
+
+\begin{table}[H]
+\caption{四个模型的默认配置与训练预算}
+\label{tab:config}
+\centering
+\footnotesize
+\begin{tabular}{@{}lp{5.2cm}@{}}
+\toprule
+方法 & 关键预算，均取自库内置 TD 默认值\\
+\midrule
+RealMLP-TD & 3$\times$256，256 轮，批量 256，学习率 0.04，权重衰减 0.02，$\beta_2{=}0.95$\\
+XGB-TD     & 1000 棵树，早停 patience 300\\
+LGBM-TD    & 同预算，叶子数与正则取 TD 默认\\
+CatBoost-TD& 1000 棵树，\texttt{od\_wait} 300，深度 7/9\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+RealMLP 的实际训练轮数可以核对。以 \dsbank{} 的 seed 0 复跑并打开逐轮日志，256 轮全部执行、没有早停；验证错误率在第 67 轮达到最低 0.1957，随后持续上升，到第 254 至 256 轮为 0.2514 至 0.2519。最终结果依靠按验证集回选最佳 epoch 拉回到 0.1957 附近。这组观测排除了训练不足这一解释，也提示后段存在过拟合。
+
+\subsection{运行环境}
+
+全部实验在一台没有独立 GPU 的笔记本上完成，环境见表~\ref{tab:env}。三个关键约束是：PyTorch 必须安装 CPU 轮子；线程数固定为 14 并\emph{串行}执行，避免并发抢核破坏计时的可比性；RealMLP 在每个数据集与模型组合的首条拟合前先跑 1 个 epoch 并丢弃，用来消除 Windows 上线程池冷启动的影响。该干预只改变耗时记录，不改变任何误差值，预热前后同一次拟合的误差都是 0.2150。
+
+\begin{table}[H]
+\caption{实验所用软硬件环境的实测版本}
+\label{tab:env}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{2.45cm}p{4.75cm}@{}}
+\toprule
+项目 & 实测值\\
+\midrule
+操作系统 & Windows 11 家庭版，10.0.26200\\
+CPU & Intel Core Ultra 5 125H，14 核 18 线程\\
+内存 / GPU & 31.6 GiB / 无独立 GPU\\
+Python & 3.12.5，虚拟环境\\
+PyTorch & 2.15.0+cpu，未装 CUDA\\
+pytabkit & 1.8.0 官方发行版，未改源码\\
+scikit-learn & 1.9.1\\
+XGB / LGBM / CatBoost & 3.4.1 / 4.7.0 / 1.2.10\\
+线程与并发 & 14 线程，串行执行\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{与原文的差异}
+
+任何与原文不同的设置都在表~\ref{tab:diff} 中声明，并写明可能影响，未列入节选的预处理、模型规模与训练预算三项见附录 D。最需要读者注意的一行是对照数值的协议：作者归档的逐数据集结果使用 70/9/21 划分、每个数据集 3 个划分、GPU 执行，本项目则是 60/20/20、10 个划分、纯 CPU。两侧协议不同，绝对差里必然包含协议差异，不能全部归因于实现；但第四章会显示，分类侧三个 GBDT 的绝对差不超过 0.0005，回归侧最大 0.0117 与该侧 10 个划分的标准差同量级，说明管线本身是等价的。
+
+\begin{table}[H]
+\caption{本项目与原文在关键设置上的差异}
+\label{tab:diff}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{2.3cm}p{4.0cm}p{4.2cm}p{3.9cm}@{}}
+\toprule
+项目 & 原论文 & 本项目 & 可能影响\\
+\midrule
+代码版本 & v3 版作者代码 & \texttt{pytabkit} 1.8.0，锁定版本 & TD 默认值微调会带来漂移\\
+数据与划分 & 3 个基准，118/90/46 个数据集 & 2 个数据集，各 10 个划分 & 不能复现基准平均排名\\
+对照数值协议 & 70/9/21，3 个划分，GPU & 60/20/20，10 个划分，纯 CPU & 绝对差含协议差异\\
+硬件与精度 & CPU 报时，float32 & CPU 14 线程，float32 & 秒数不可跨机比较\\
+消融方式 & 累积消融，每步重调学习率 & 逐项移除，沿用 TD 默认 & 只说明 TD 下是否必要\\
+计时干预 & 未提及 & 首条拟合前预热 1 轮 & 只影响耗时，不影响误差\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{工程实现与可复跑}
+
+整条链路见图~\ref{fig:flow}。数据经 OpenML 下载并按 \texttt{data\_id} 固定版本，解析后写入 \texttt{data/raw}；划分模块按种子生成索引并落盘；训练器按配置逐次拟合，每次运行记录 commit、配置指纹、种子、指标、耗时与资源占用，失败也记录；最后由脚本从原始记录重建汇总表、对照表与图表。所有表格与图都能用一条命令重建，报告中的数字不手工录入。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{method_flow.png}
+\caption{本项目从数据下载到测试集评估的完整流程}
+\label{fig:flow}
+\end{figure}
