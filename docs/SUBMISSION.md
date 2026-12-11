@@ -26,7 +26,7 @@ ZIP 内顶层即为下列材料，`data/raw/` 的 92 MB 原始数据不打包，
 | 图表 | 由结果文件生成 | `results/figures/` 7 张 PNG |
 | 数字出处 | 正文每个数字字段级溯源 | `results/summary/chapter4_numbers.md` |
 | 提交自查 | 附录 F 十六条 + 版本冻结 | `docs/final_checklist.md`、报告附录 F |
-| 汇报材料 | 5/10/15 分钟三档 | `REPORT/slides/{README,5min,10min,15min}.md` |
+| 汇报材料 | 5 分钟答辩 PPT + 5/10/15 分钟三档讲稿 | `REPORT/答辩PPT/答辩PPT.pptx`、`REPORT/slides/{README,5min,10min,15min}.md` |
 | 口述问答 | 3 题预案与复跑核对点 | `docs/oral_qa.md` |
 | 分工与 AI 声明 | 按 §12.4 模板 | `DECLARATION.md`、`docs/statement_audit.md` |
 | 数据说明 | 来源、许可证、规模、下载与校验 | `data/README.md`、`docs/data_card.md` |
